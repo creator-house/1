@@ -133,7 +133,7 @@ h2{margin:0;font-size:16px;font-weight:800}
   <section class="card"><div class="head-row"><h2>오늘 릴스 올린 사람 <span class="num" id="today-n" style="color:var(--violet)"></span></h2></div><div class="chips" id="today-chips"></div></section>
   <section class="card" id="top-card"><div class="head-row"><h2 id="top-title">누적 점수 TOP 3</h2><button type="button" class="more" data-go="rank">카테고리별 순위 →</button></div><div class="ttabs" id="ttabs"><button type="button" data-tt="pts" aria-pressed="true">점수</button><button type="button" data-tt="views" aria-pressed="false">조회수</button><button type="button" data-tt="fol" aria-pressed="false">팔로워 증가</button></div><ol class="rank" id="top3"></ol><p class="sub top-note" id="top-note" hidden></p></section>
   <button type="button" class="linkcard" data-go="refs"><div><b>터진 레퍼런스 모아보기</b><div class="sub">멤버들이 찾은 카테고리별 레퍼런스</div></div><span>→</span></button>
-  <nav class="acts"><button type="button" id="b-cert">릴스<br>출석체크</button><button type="button" id="b-ref">레퍼런스<br>올리기</button><a id="l-worry">고민<br>보내기</a></nav>
+  <nav class="acts"><button type="button" id="b-cert">릴스<br>출석체크</button><button type="button" id="b-ref">레퍼런스<br>올리기</button><button type="button" id="l-worry">고민<br>보내기</button></nav>
 </main>
 
 <style>
@@ -177,6 +177,7 @@ h2{margin:0;font-size:16px;font-weight:800}
 .sheet-box{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 18px 28px;display:flex;flex-direction:column;gap:12px}
 .sheet-top{display:flex;justify-content:space-between;align-items:center;font-size:17px}.sheet-top button{background:none;border:none;font-size:18px;cursor:pointer;padding:4px 8px}
 .sheet-fields{display:flex;flex-direction:column;gap:10px}.sheet-fields label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--sub)}
+.sheet-fields textarea{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:16px;color:var(--ink);resize:vertical}.sheet-fields label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:14px}.sheet-fields label.chk input{width:18px;height:18px}
 .sheet-fields input,.sheet-fields select{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px;color:var(--ink)}
 .sheet-msg{font-size:14px;font-weight:600;min-height:20px;color:#1F7A63}.sheet-msg.bad{color:#C2185B}
 </style>
@@ -259,7 +260,7 @@ function draw(){
   $('name').innerHTML=esc(D.name).replace(/(\d+기)$/,'<em>$1</em>');
   $('wk').textContent=(D.started?D.cur+'주차 · ':'시작 전 · ')+D.range;
   $('eye').innerHTML='<i></i>'+(D.started?'WEEK '+(D.cur<10?'0':'')+D.cur+' 진행 중':'곧 시작해요');
-  if(D.links.worry){$('l-worry').href=D.links.worry;$('l-worry').style.opacity=''}else{$('l-worry').removeAttribute('href');$('l-worry').style.opacity=.45}
+
   $('views-btn').hidden=!(D.next&&D.next.isToday);
   var pct=D.total?Math.round(D.ach/D.total*100):0;
   $('pct').textContent=pct+'%';$('pct-count').innerHTML='<b>'+fmt(D.ach)+'</b> / '+fmt(D.total)+'명 달성';$('pct-bar').style.width=pct+'%';
@@ -358,12 +359,14 @@ function openSheet(mode){
   else{MODE=mode;$('sheet-who').innerHTML=esc(ID.nick)+' 님으로 제출해요 · <button type="button" class="linkbtn" id="sheet-reset">내가 아니에요</button>';$('sheet-go').textContent='제출';
     if(mode==='cert'){$('sheet-title').textContent='릴스 출석체크';f=field('f-link','업로드한 릴스 링크','type="url" inputmode="url" placeholder="인스타에서 공유 → 링크 복사 → 붙여넣기"')}
     if(mode==='ref'){$('sheet-title').textContent='레퍼런스 올리기';f=field('f-link','레퍼런스 릴스 링크','type="url" inputmode="url" placeholder="인스타 릴스 링크 붙여넣기"')+field('f-date','그 영상이 인스타에 올라온 날짜','type="date"')+'<div class="sub" id="f-date-h" style="margin-top:-6px;font-size:12px">링크를 넣으면 날짜가 자동으로 채워져요.</div>'+'<label>영상 카테고리<select id="f-cat"><option value="">선택</option>'+D.cats.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></label>'+field('f-v','오늘 자 조회수','type="text" inputmode="text" autocomplete="off" placeholder="예: 12.5만 또는 125000"')}
+    if(mode==='worry'){$('sheet-title').textContent='고민 보내기';f='<div class="sub" style="font-size:12.5px">한 주에 1번 보낼 수 있어요. 헬리만 볼 수 있어요.</div><label>고민 카테고리<select id="f-wcat"><option value="">선택</option>'+["계정 주제","프로필","릴스 주제","후킹","대본","촬영","편집","조회수 정체","팔로워 전환","찐팬","멘탈·동기부여","수익화","기타"].map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></label><label>고민 내용<textarea id="f-wtext" maxlength="500" rows="5" placeholder="지금 막힌 부분을 구체적으로 적어주세요 (10~500자)"></textarea></label>'+field('f-wlink','관련 링크 (선택)','type="url" inputmode="url" placeholder="고민하는 릴스나 계정 링크"')+'<label>이미 해본 것 (선택)<textarea id="f-wtried" maxlength="300" rows="2" placeholder="예: 후킹을 바꿔봤는데 3초 이탈률이 그대로예요"></textarea></label><label class="chk"><input type="checkbox" id="f-wok"> 계정 해부 콘텐츠로 다뤄져도 괜찮아요</label>'}
     if(mode==='views'){$('sheet-title').textContent='조회수 입력';f='<div class="sub">'+D.next.from+' ~ '+D.next.to+'에 올린 릴스의 조회수를 모두 더해서 적어주세요.</div>'+field('f-views','조회수 합계','type="number" inputmode="numeric" min="0" placeholder="예: 48200"')+field('f-fol','현재 팔로워 수','type="number" inputmode="numeric" min="0" placeholder="예: 3100"')}
   }
   $('sheet-fields').innerHTML=f;$('sheet').hidden=false;
 }
 $('b-cert').addEventListener('click',function(){openSheet('cert')});
 $('b-ref').addEventListener('click',function(){openSheet('ref')});
+$('l-worry').addEventListener('click',function(){openSheet('worry')});
 $('views-btn').addEventListener('click',function(){openSheet('views')});
 $('sheet-x').addEventListener('click',function(){$('sheet').hidden=true});
 $('sheet').addEventListener('click',function(e){if(e.target.id==='sheet-reset'){ID=null;set('rc-id','null');openSheet(MODE)}});
@@ -378,6 +381,7 @@ $('sheet-form').addEventListener('submit',function(e){e.preventDefault();
   if(MODE==='cert')o.link=val('f-link');
   if(MODE==='ref'){o.link=val('f-link');o.date=val('f-date');o.cat=val('f-cat');o.v=pv(val('f-v'));if(o.v===null){say('오늘 자 조회수를 숫자로 입력해주세요. 예: 12.5만',1);go.disabled=false;return}}
   if(MODE==='views'){o.views=val('f-views');o.fol=val('f-fol')}
+  if(MODE==='worry'){o.cat=val('f-wcat');o.text=val('f-wtext');o.link=val('f-wlink');o.tried=val('f-wtried');o.ok=$('f-wok').checked;if(!o.cat){say('고민 카테고리를 선택해 주세요.',1);go.disabled=false;return}if(o.text.length<10){say('고민 내용을 10자 이상 적어주세요.',1);go.disabled=false;return}}
   post(o,function(r){go.disabled=false;say(r.msg||(r.ok?'완료!':'다시 시도해 주세요.'),!r.ok);
     if(r.who===false){ID=null;set('rc-id','null')}
     if(r.ok){$('sheet-fields').innerHTML='';go.textContent='닫기';MODE='done';refresh()}});
