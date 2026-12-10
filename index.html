@@ -329,7 +329,7 @@ $('sheet-form').addEventListener('submit',function(e){e.preventDefault();
 $('gate-form').addEventListener('submit',function(e){e.preventDefault();CODE=$('gate-in').value.trim();if(CODE){$('gate-msg').textContent='불러오는 중이에요';load()}});
 if(CODE){try{var c0=JSON.parse(get('rc-data')||'null');if(c0&&c0.ok)show(c0)}catch(e){}load()}else ask('멤버 전용 페이지예요. 오카방 공지의 비밀코드를 입력해 주세요.');
 $('me-start').addEventListener('click',function(){openSheet('cert')});
-function fit(){var r=document.documentElement.style,hr=$('hero'),dk=document.querySelector('.acts');if(!hr||!hr.offsetHeight)return;r.setProperty('--hv',Math.max(0,hr.offsetHeight-60)+'px');r.setProperty('--dk',dk.offsetHeight+'px')}
+function fit(){var r=document.documentElement.style,hr=$('hero'),dk=document.querySelector('.acts');if(!hr||!hr.offsetHeight)return;r.setProperty('--hv',(hr.offsetHeight+14)+'px');r.setProperty('--dk',dk.offsetHeight+'px')}
 window.addEventListener('resize',fit);
 route();
 </script>
