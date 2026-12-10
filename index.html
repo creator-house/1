@@ -384,7 +384,6 @@ $('sheet-form').addEventListener('submit',function(e){e.preventDefault();
 });
 
 $('gate-form').addEventListener('submit',function(e){e.preventDefault();CODE=$('gate-in').value.trim();if(CODE){$('gate-msg').textContent='불러오는 중이에요';load()}});
-if(PV==='gate')ask('멤버 전용 페이지에요.\n비밀코드를 입력해주세요. 🪄✨');else if(CODE){try{var c0=JSON.parse(get('rc-data')||'null');if(c0&&c0.ok)show(c0)}catch(e){}load()}else ask('멤버 전용 페이지에요.\n비밀코드를 입력해주세요. 🪄✨');
 $('me-start').addEventListener('click',function(){openSheet('none')});
 function fit(){var r=document.documentElement.style,hr=$('hero'),dk=document.querySelector('.acts');if(!hr||!hr.offsetHeight)return;r.setProperty('--hv',(hr.offsetHeight+14)+'px');r.setProperty('--dk',dk.offsetHeight+'px')}
 window.addEventListener('resize',fit);
@@ -439,6 +438,7 @@ function drawCal(){
   }
   $('cal').innerHTML=out;
 }
+if(PV==='gate')ask('멤버 전용 페이지에요.\n비밀코드를 입력해주세요. 🪄✨');else if(CODE){try{var c0=JSON.parse(get('rc-data')||'null');if(c0&&c0.ok)show(c0)}catch(e){}load()}else ask('멤버 전용 페이지에요.\n비밀코드를 입력해주세요. 🪄✨');
 route();
 </script>
 </body>
