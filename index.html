@@ -133,7 +133,7 @@ h2{margin:0;font-size:16px;font-weight:800}
   <section class="card"><div class="head-row"><h2>오늘 릴스 올린 사람 <span class="num" id="today-n" style="color:var(--violet)"></span></h2></div><div class="chips" id="today-chips"></div></section>
   <section class="card" id="top-card"><div class="head-row"><h2 id="top-title">누적 점수 TOP 3</h2><button type="button" class="more" data-go="rank">카테고리별 순위 →</button></div><div class="ttabs" id="ttabs"><button type="button" data-tt="pts" aria-pressed="true">점수</button><button type="button" data-tt="views" aria-pressed="false">조회수</button><button type="button" data-tt="fol" aria-pressed="false">팔로워 증가</button></div><ol class="rank" id="top3"></ol><p class="sub top-note" id="top-note" hidden></p></section>
   <button type="button" class="linkcard" data-go="refs"><div><b>터진 레퍼런스 모아보기</b><div class="sub">멤버들이 찾은 카테고리별 레퍼런스</div></div><span>→</span></button>
-  <nav class="acts"><button type="button" id="b-cert">릴스<br>출석체크</button><button type="button" id="b-ref">레퍼런스<br>올리기</button><button type="button" id="l-worry">릴스<br>고민상담소</button></nav>
+  <nav class="acts"><button type="button" id="b-cert">릴스<br>출석체크</button><button type="button" id="b-ref">레퍼런스<br>올리기</button><button type="button" id="l-worry">릴스<br>고민상담소<span class="wbadge" id="wbadge" hidden>1회 남음</span></button></nav>
 </main>
 
 <style>
@@ -178,7 +178,8 @@ h2{margin:0;font-size:16px;font-weight:800}
 .sheet-top{display:flex;justify-content:space-between;align-items:center;font-size:17px}.sheet-top button{background:none;border:none;font-size:18px;cursor:pointer;padding:4px 8px}
 .sheet-fields{display:flex;flex-direction:column;gap:10px}.sheet-fields label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--sub)}
 .sheet-box{max-height:88vh;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}.sheet-top{position:sticky;top:-20px;margin-top:-20px;padding:20px 0 8px;background:#fff;z-index:3}
-.sheet-msg{white-space:pre-line}.sheet-box>*{flex-shrink:0}
+.sheet-msg{white-space:pre-line}
+#l-worry{position:relative;overflow:visible}.wbadge{position:absolute;top:-9px;right:-4px;background:var(--mint);color:var(--mint-ink);font-size:10.5px;font-weight:800;line-height:1;padding:4px 7px;border-radius:99px;box-shadow:0 2px 6px rgba(15,79,63,.25);white-space:nowrap}.sheet-box>*{flex-shrink:0}
 .sheet-fields textarea{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:16px;color:var(--ink);resize:vertical}.sheet-fields label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:14px}.sheet-fields label.chk input{width:18px;height:18px}
 .sheet-fields input,.sheet-fields select{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px;color:var(--ink)}
 .sheet-msg{font-size:14px;font-weight:600;min-height:20px;color:#1F7A63}.sheet-msg.bad{color:#C2185B}
@@ -387,7 +388,7 @@ $('sheet-form').addEventListener('submit',function(e){e.preventDefault();
   if(MODE==='worry'){o.cat=val('f-wcat');o.text=val('f-wtext');o.link=val('f-wlink');o.tried=val('f-wtried');o.ok=$('f-wok').checked;if(!o.cat){say('고민 카테고리를 선택해 주세요.',1);go.disabled=false;return}if(o.text.length<10){say('고민 내용을 10자 이상 적어주세요.',1);go.disabled=false;return}if(!o.ok){say('맨 아래 체크박스에 동의해야 보낼 수 있어요.',1);go.disabled=false;return}}
   post(o,function(r){go.disabled=false;say(r.msg||(r.ok?'완료!':'다시 시도해 주세요.'),!r.ok);
     if(r.who===false){ID=null;set('rc-id','null')}
-    if(MODE==='worry'&&(r.ok||/한 주에 1번/.test(r.msg||'')))set('rc-worry',D.cur+':'+ID.ig);
+    if(MODE==='worry'&&(r.ok||/한 주에 1번/.test(r.msg||''))){set('rc-worry',D.cur+':'+ID.ig);drawWB()}
     if(r.ok){$('sheet-fields').innerHTML='';go.textContent='닫기';MODE='done';refresh()}});
 });
 
@@ -425,7 +426,8 @@ function drawTop(){
 }
 $('ttabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;TT=b.getAttribute('data-tt');drawTop()});
 $('rtabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;RT=b.getAttribute('data-tt');drawRank()});
-function drawBan(){
+function drawWB(){var b=$('wbadge');if(!b||!D)return;b.hidden=!!(ID&&get('rc-worry')===D.cur+':'+ID.ig)}
+function drawBan(){drawWB();
   var el=$('vban'),r=D.rinfo,on=r&&D.todayY&&(PV==='banner'||(dnum(D.todayY)-dnum(r.day)>=0&&dnum(D.todayY)-dnum(r.day)<=2));
   if(!on){el.hidden=true;return}
   var top=M.filter(function(m){return m.views!=null}).sort(function(a,b){return b.views-a.views})[0];if(!top){el.hidden=true;return}
