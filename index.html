@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>릴스 챌린지 1기</title>
+</head>
+<body>
+<p id="boot" style="font-family:sans-serif;text-align:center;margin-top:40vh;color:#888">불러오는 중이에요</p>
+<script>
+var API='https://script.google.com/macros/s/AKfycbzOC4CqFNZE_YKtkxWkPOH34x_PbR-ICMP9lsG2UEonBxXA7dTnfezbEaSEhdZ03rp8Gg/exec';
+(function go(n){
+  fetch(API,{method:'POST',body:JSON.stringify({a:'page'})})
+  .then(function(r){return r.json()})
+  .then(function(p){document.head.insertAdjacentHTML('beforeend',p.head);document.body.innerHTML=p.body;(new Function('API',p.js))(API)})
+  .catch(function(){if(n<3)setTimeout(function(){go(n+1)},1000);else document.getElementById('boot').textContent='연결이 안 됐어요. 새로고침해 주세요.'});
+})(0);
+</script>
+</body>
+</html>
