@@ -34,7 +34,7 @@ h2{margin:0;font-size:16px;font-weight:800}
 .rank li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .rank li:first-child{border-top:none}
 .rk{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:var(--lav);color:var(--plum)}
-.rank li:nth-child(1) .rk{background:var(--plum);color:#fff}.rank li:nth-child(2) .rk{background:var(--violet);color:#fff}.rank li:nth-child(3) .rk{background:var(--mint);color:var(--mint-ink)}
+.rank li:nth-child(1) .rk{background:#3E0F52;color:#fff}.rank li:nth-child(2) .rk{background:#7B3FC4;color:#fff}.rank li:nth-child(3) .rk{background:#C7B0EE;color:#3E0F52}
 .rn{font-weight:700;min-width:0;overflow-wrap:anywhere}.rn small{color:var(--sub);font-weight:500;font-size:13px}.rp{font-weight:800}
 .cats{display:flex;gap:6px;overflow-x:auto;margin:0 -18px 10px;padding:0 18px 4px;scrollbar-width:none}
 .cats button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;font-size:13px;font-weight:600;color:var(--sub)}
@@ -50,6 +50,12 @@ h2{margin:0;font-size:16px;font-weight:800}
 .gate-box input{padding:14px;border-radius:14px;border:none;text-align:center;font-size:20px;letter-spacing:.2em;color:var(--ink)}
 .gate-box .btn{background:var(--mint);color:var(--mint-ink);padding:14px}
 .cal-range{margin:-4px 0 12px}
+.dots{display:flex;gap:2px}
+.rc{border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:12px}.rc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.rc-top b{font-size:15px}.rc-nav{border:none;background:var(--lav);color:var(--plum);width:32px;height:32px;border-radius:50%;font-size:18px;font-weight:800;cursor:pointer}
+.rd{display:grid;grid-template-columns:repeat(7,1fr);flex:1;text-align:center;font-size:13px}.rc-wd{font-size:11px;color:var(--sub);padding:0 52px 4px 8px}
+.rw{display:flex;align-items:center;gap:6px;width:100%;border:none;background:none;border-radius:12px;padding:7px 8px;cursor:pointer;color:var(--ink)}.rw b{width:40px;text-align:right;font-size:12.5px;color:var(--violet)}.rw.zero b{color:var(--sub);font-weight:500}.rw .om{opacity:.3}
+.rw.on{background:var(--plum);color:#fff}.rw.on b{color:var(--mint)}
+.rc-all{display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer}.rc-all.on{border-color:var(--plum);color:var(--plum)}
 </style>
 <div class="gate" id="gate"><form class="gate-box" id="gate-form"><div class="t">크리에이터 하우스</div><div class="sub" id="gate-msg">불러오는 중이에요</div><input id="gate-in" maxlength="12" placeholder="비밀코드" aria-label="비밀코드" hidden><button class="btn" type="submit" id="gate-btn" hidden>들어가기</button></form></div>
 
@@ -82,7 +88,7 @@ h2{margin:0;font-size:16px;font-weight:800}
 .ov-cnt{font-size:14px;color:var(--sub);padding-bottom:6px}.ov-cnt b{color:var(--ink);font-size:19px}
 .ov-foot{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--sub);margin-top:8px}
 .wide{width:100%;border:none;border-radius:14px;padding:14px;font-weight:800;background:var(--mint);color:var(--mint-ink);cursor:pointer}
-.linkcard{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:none;text-align:left;cursor:pointer;background:linear-gradient(120deg,#E4F8F1,#F0E8FB);border-radius:20px;padding:18px}
+.linkcard{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:2px solid var(--violet);text-align:left;cursor:pointer;background:linear-gradient(120deg,#E4F8F1,#F0E8FB);border-radius:20px;padding:18px}
 .linkcard b{font-size:15px}.linkcard>span{font-size:22px;color:var(--violet);font-weight:800}
 .acts{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px max(16px,calc(50% - 244px)) calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 -6px 24px rgba(60,20,90,.1)}
 .acts button,.acts a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:6px 4px;border-radius:16px;font-weight:800;font-size:14px;line-height:1.3;border:none;cursor:pointer;text-decoration:none}
@@ -120,8 +126,8 @@ h2{margin:0;font-size:16px;font-weight:800}
   </section>
   <div class="tiles"><div class="tile"><b class="num" id="t-up"></b><span>함께 올린 릴스</span></div><div class="tile"><b class="num" id="t-view"></b><span id="t-view-l">누적 조회수</span></div><div class="tile"><b class="num" id="t-rate"></b><span>주 평균 달성률</span></div></div>
   </div>
-  <section class="card"><div class="head-row"><h2>오늘 릴스 출석한 사람 <span class="num" id="today-n" style="color:var(--violet)"></span></h2></div><div class="chips" id="today-chips"></div></section>
-  <section class="card"><div class="head-row"><h2>누적 점수 TOP 3</h2><button type="button" class="more" data-go="rank">전체 순위 →</button></div><ol class="rank" id="top3"></ol></section>
+  <section class="card"><div class="head-row"><h2>오늘 릴스 올린 사람 <span class="num" id="today-n" style="color:var(--violet)"></span></h2></div><div class="chips" id="today-chips"></div></section>
+  <section class="card"><div class="head-row"><h2>누적 점수 TOP 3</h2><button type="button" class="more" data-go="rank">카테고리별 순위 →</button></div><ol class="rank" id="top3"></ol></section>
   <button type="button" class="linkcard" data-go="refs"><div><b>터진 레퍼런스 모아보기</b><div class="sub">멤버들이 찾은 카테고리별 레퍼런스</div></div><span>→</span></button>
   <nav class="acts"><button type="button" id="b-cert">릴스<br>출석체크</button><button type="button" id="b-ref">레퍼런스<br>올리기</button><a id="l-worry">고민<br>보내기</a></nav>
 </main>
@@ -150,7 +156,7 @@ h2{margin:0;font-size:16px;font-weight:800}
 <main id="view-rank" class="col" hidden>
   <div class="subhead"><button type="button" class="back" data-go="">← 홈</button><h1>전체 순위</h1></div>
   <section class="card"><div class="head-row"><h2>우수 멤버</h2></div><div class="awards"><div class="aw"><h3>성실상</h3><div class="sub">지난주 점수 상위</div><ol id="aw-dil"></ol></div><div class="aw"><h3>성과상</h3><div class="sub" id="aw-view-l">조회수 상위</div><ol id="aw-view"></ol></div></div></section>
-  <section class="card"><div class="head-row"><h2>누적 점수 상위 10명</h2></div><div class="cats" id="rank-cats"></div><ol class="rank" id="rank"></ol><p class="sub" style="margin:10px 0 0">릴스 1개 3점(주 3개까지), 레퍼런스 1개 1점(주 3개까지)</p></section>
+  <section class="card"><div class="head-row"><h2>누적 점수 상위 10명</h2></div><div class="cats" id="rank-cats"></div><ol class="rank" id="rank"></ol><p class="sub" style="margin:10px 0 0">릴스 1개: 3점, 레퍼런스 1개: 1점<br>(최대 3개까지 업로드 가능)</p></section>
 </main>
 <main id="view-mine" class="col" hidden>
   <div class="subhead"><button type="button" class="back" data-go="">← 홈</button><h1>내 업로드 달력</h1></div>
@@ -158,7 +164,7 @@ h2{margin:0;font-size:16px;font-weight:800}
 </main>
 <main id="view-refs" class="col" hidden>
   <div class="subhead"><button type="button" class="back" data-go="">← 홈</button><h1>터진 레퍼런스</h1></div>
-  <section class="card"><p class="sub" style="margin:0 0 12px">원본 영상이 올라온 날짜 최신순</p><div class="cats" id="ref-cats"></div><div class="refs" id="refs"></div>
+  <section class="card"><p class="sub" style="margin:0 0 12px">원본 영상이 올라온 날짜 최신순 · 주를 누르면 그 주에 올라온 영상만 보여요</p><div class="cats" id="ref-cats"></div><div id="ref-cal" class="rc"></div><div class="refs" id="refs"></div>
     <p class="sub" id="ref-count" style="text-align:center;margin:14px 0 10px"></p><div style="display:flex;justify-content:center"><button class="btn" id="ref-more" type="button">12개 더 보기</button></div></section>
 </main>
 </div></div>
@@ -257,7 +263,7 @@ function draw(){
   $('pct-last').textContent=D.lastRate===null?'한 주에 2개 이상 올리면 달성':'지난 주 달성률 '+D.lastRate+'%';
   var sun=String(D.range).split(' ~ ')[1]||'일요일';$('left').textContent=D.daysLeft===0?sun+' 오늘 마감':sun+' 마감까지 '+D.daysLeft+'일';
   $('today-n').textContent=D.today.length+'명';
-  $('today-chips').innerHTML=D.today.length?D.today.slice(0,14).map(function(n){return '<span class="chip">'+esc(n)+'</span>'}).join('')+(D.today.length>14?'<span class="chip">+'+(D.today.length-14)+'명</span>':''):'<span class="sub">아직 없어요. 오늘 첫 출석을 해보세요.</span>';
+  $('today-chips').innerHTML=D.today.length?D.today.slice(0,14).map(function(n){return '<span class="chip">'+esc(n)+'</span>'}).join('')+(D.today.length>14?'<span class="chip">+'+(D.today.length-14)+'명</span>':''):'<span class="sub">아직 없어요. 오늘 첫 릴스를 올려보세요.</span>';
   $('top3').innerHTML=R.length?R.slice(0,3).map(li).join(''):empty('아직 등록한 멤버가 없어요');
   drawMe();setTimeout(fit,0);
   $('t-up').textContent=fmt(D.totalUp)+'개';$('t-view').textContent=D.round?man(D.viewsTot!=null?D.viewsTot:D.viewsSum):'-';$('t-rate').textContent=D.avgRate===null?'-':D.avgRate+'%';
@@ -303,13 +309,32 @@ function drawRankView(){
 
 function code(u){var p=String(u).split('?')[0].split('/');for(var i=0;i<p.length-1;i++)if(p[i]==='reel'||p[i]==='reels'||p[i]==='p')return p[i+1];return ''}
 function md(s){var p=String(s).split('-');return p.length===3?(+p[1])+'/'+(+p[2]):''}
+var refMon='',refWk='';
+function wkS(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return '';var p=s.split('-'),x=Date.UTC(+p[0],+p[1]-1,+p[2]);return new Date(x-((new Date(x).getUTCDay()+6)%7)*864e5).toISOString().slice(0,10)}
+function drawRefCal(base){
+  var el=$('ref-cal');if(!REFS||!REFS.length){el.innerHTML='';return}
+  if(!refMon)refMon=(REFS[0].d||'').slice(0,7);
+  var y=+refMon.slice(0,4),m=+refMon.slice(5,7),cnt={};base.forEach(function(r){var k=wkS(r.d);if(k)cnt[k]=(cnt[k]||0)+1});
+  var F=Date.UTC(y,m-1,1),Lt=Date.UTC(y,m,0),w=F-((new Date(F).getUTCDay()+6)%7)*864e5,rows='';
+  for(;w<=Lt;w+=7*864e5){var k=new Date(w).toISOString().slice(0,10),c=cnt[k]||0,ds='';
+    for(var i=0;i<7;i++){var dd=new Date(w+i*864e5);ds+='<span'+(dd.getUTCMonth()+1!==m?' class="om"':'')+'>'+dd.getUTCDate()+'</span>'}
+    rows+='<button type="button" class="rw'+(k===refWk?' on':'')+(c?'':' zero')+'" data-wk="'+k+'"><span class="rd">'+ds+'</span><b class="num">'+c+'개</b></button>'}
+  el.innerHTML='<div class="rc-top"><button type="button" class="rc-nav" data-mv="-1" aria-label="이전 달">‹</button><b>'+y+'년 '+m+'월</b><button type="button" class="rc-nav" data-mv="1" aria-label="다음 달">›</button></div>'
+    +'<div class="rd rc-wd"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div>'+rows
+    +'<button type="button" class="rc-all'+(refWk?'':' on')+'" data-wk="">전체 기간 보기</button>';
+}
+$('ref-cal').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-mv')){var y=+refMon.slice(0,4),m=+refMon.slice(5,7)+(+b.getAttribute('data-mv'));if(m<1){m=12;y--}if(m>12){m=1;y++}refMon=y+'-'+(m<10?'0':'')+m;drawRefs();return}
+  var k=b.getAttribute('data-wk');refWk=(k&&k!==refWk)?k:'';refN=12;drawRefs()});
 function drawRefs(){
-  if(!REFS){$('refs').innerHTML='';$('ref-count').textContent='불러오는 중이에요';$('ref-more').hidden=true;return}
-  var list=REFS.filter(function(r){return refCat==='전체'||r.c===refCat}),showL=list.slice(0,refN);
+  if(!REFS){$('refs').innerHTML='';$('ref-cal').innerHTML='';$('ref-count').textContent='불러오는 중이에요';$('ref-more').hidden=true;return}
+  var base=REFS.filter(function(r){return refCat==='전체'||r.c===refCat}),list=refWk?base.filter(function(r){return wkS(r.d)===refWk}):base,showL=list.slice(0,refN);
+  drawRefCal(base);
   $('refs').innerHTML=showL.map(function(r){var k=code(r.u);
     return '<div class="ref">'+(k?'<iframe loading="lazy" scrolling="no" src="https://www.instagram.com/reel/'+encodeURIComponent(k)+'/embed/" title="레퍼런스 영상"></iframe>':'')
      +'<div class="ref-meta"><b class="num">'+md(r.d)+' 업로드</b> · '+esc(r.c)+(r.v!=null?'<br><b class="num">조회수 '+man(r.v)+'</b> <span class="sub">('+md(r.s)+' 기준)</span>':'')+'<br><span class="sub">'+esc(r.by)+' 님이 올림</span></div></div>'}).join('');
-  $('ref-count').textContent=list.length?list.length+'개 중 '+showL.length+'개 보는 중':'아직 올라온 레퍼런스가 없어요';
+  var wl=refWk?md(refWk)+' ~ '+md(new Date(Date.parse(refWk)+6*864e5).toISOString().slice(0,10))+' 업로드 ':'';
+  $('ref-count').textContent=list.length?wl+list.length+'개 중 '+showL.length+'개 보는 중':(refWk?'이 주에 업로드된 레퍼런스가 없어요':'아직 올라온 레퍼런스가 없어요');
   $('ref-more').hidden=showL.length>=list.length;
 }
 $('ref-more').addEventListener('click',function(){refN+=12;drawRefs()});
@@ -334,7 +359,7 @@ function openSheet(mode){
     f=field('f-ig','내 인스타그램 아이디','type="text" autocapitalize="off" autocomplete="off" placeholder="@ 없이 아이디만"');$('sheet-go').textContent='확인'}
   else{MODE=mode;$('sheet-who').innerHTML=esc(ID.nick)+' 님으로 제출해요 · <button type="button" class="linkbtn" id="sheet-reset">내가 아니에요</button>';$('sheet-go').textContent='제출';
     if(mode==='cert'){$('sheet-title').textContent='릴스 출석체크';f=field('f-link','업로드한 릴스 링크','type="url" inputmode="url" placeholder="인스타에서 공유 → 링크 복사 → 붙여넣기"')}
-    if(mode==='ref'){$('sheet-title').textContent='레퍼런스 올리기';f=field('f-link','레퍼런스 릴스 링크','type="url" inputmode="url" placeholder="인스타 릴스 링크 붙여넣기"')+field('f-date','그 영상이 인스타에 올라온 날짜','type="date"')+'<div class="sub" id="f-date-h" style="margin-top:-6px;font-size:12px">링크를 넣으면 날짜가 자동으로 채워져요.</div>'+'<label>영상 카테고리<select id="f-cat"><option value="">선택</option>'+D.cats.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></label>'+field('f-v','오늘 자 조회수','type="text" inputmode="decimal" placeholder="예: 12.5만"')}
+    if(mode==='ref'){$('sheet-title').textContent='레퍼런스 올리기';f=field('f-link','레퍼런스 릴스 링크','type="url" inputmode="url" placeholder="인스타 릴스 링크 붙여넣기"')+field('f-date','그 영상이 인스타에 올라온 날짜','type="date"')+'<div class="sub" id="f-date-h" style="margin-top:-6px;font-size:12px">링크를 넣으면 날짜가 자동으로 채워져요.</div>'+'<label>영상 카테고리<select id="f-cat"><option value="">선택</option>'+D.cats.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></label>'+field('f-v','오늘 자 조회수','type="text" inputmode="text" autocomplete="off" placeholder="예: 12.5만 또는 125000"')}
     if(mode==='views'){$('sheet-title').textContent='조회수 입력';f='<div class="sub">'+D.next.from+' ~ '+D.next.to+'에 올린 릴스의 조회수를 모두 더해서 적어주세요.</div>'+field('f-views','조회수 합계','type="number" inputmode="numeric" min="0" placeholder="예: 48200"')+field('f-fol','현재 팔로워 수','type="number" inputmode="numeric" min="0" placeholder="예: 3100"')}
   }
   $('sheet-fields').innerHTML=f;$('sheet').hidden=false;
@@ -382,7 +407,7 @@ function drawCal(){
   var y=+s[0],mo=+s[1],ey=y+Math.floor((mo+1)/12),em=(mo+1)%12+1,out='<p class="sub cal-range">멤버십 기간 '+md(MINE.start)+' ~ '+md(iso(E))+'</p>';
   while(y<ey||(y===ey&&mo<=em)){
     var A=Math.max(Date.UTC(y,mo-1,1),S),B=Math.min(Date.UTC(y,mo,0),E),nr=0,nf=0,cells='';
-    for(var x=A;x<=B;x+=DAY){var k=iso(x);nr+=cR[k]||0;nf+=cF[k]||0;cells+='<span class="dc'+(k===MINE.today?' td':'')+(k>MINE.today?' off':'')+'"><em'+(cR[k]?' class="on"':'')+'>'+new Date(x).getUTCDate()+'</em>'+(cF[k]?'<i></i>':'')+'</span>'}
+    for(var x=A;x<=B;x+=DAY){var k=iso(x);nr+=cR[k]||0;nf+=cF[k]||0;cells+='<span class="dc'+(k===MINE.today?' td':'')+(k>MINE.today?' off':'')+'"><em'+(cR[k]?' class="on"':'')+'>'+new Date(x).getUTCDate()+'</em>'+(cF[k]?'<span class="dots">'+'<i></i>'.repeat(Math.min(cF[k],3))+'</span>':'')+'</span>'}
     var lead=(new Date(A).getUTCDay()+6)%7,g='<div class="mon"><b>'+y+'년 '+mo+'월<small>릴스 '+nr+'개 · 레퍼런스 '+nf+'개</small></b><div class="cal-g">'+['월','화','수','목','금','토','일'].map(function(w){return '<span class="wd">'+w+'</span>'}).join('');
     for(var i=0;i<lead;i++)g+='<span></span>';
     out+=g+cells+'</div></div>';mo++;if(mo>12){mo=1;y++}
