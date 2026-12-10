@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 /* 보라 여러 톤 + 민트 포인트 + 흰 카드. 홈은 내 현황 → 기수 달성률 → 오늘 인증 → TOP3 → 버튼 */
-:root{--bg:#F1FAF6;--card:#FFFFFF;--ink:#1E1430;--sub:#7A7090;--line:#ECE6F3;--plum:#5B1A5E;--violet:#7B3FC4;--lav:#EFE7FA;--mint:#A6E8D5;--mint-ink:#0F4F3F;--flame:#FF7A3D;
+:root{--bg:#F7F4F9;--card:#FFFFFF;--ink:#1E1430;--sub:#7A7090;--line:#ECE6F3;--plum:#5B1A5E;--violet:#7B3FC4;--lav:#EFE7FA;--mint:#A6E8D5;--mint-ink:#0F4F3F;--flame:#FF7A3D;
 --body:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
@@ -28,7 +28,7 @@ h2{margin:0;font-size:16px;font-weight:800}
 .linkbtn{background:none;border:none;color:var(--sub);font-size:12px;text-decoration:underline;cursor:pointer;padding:0}
 .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
 .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--plum),var(--violet))}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:12.5px;padding:5px 10px;border-radius:99px;background:#D3F2E7;color:var(--mint-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:12.5px;padding:5px 10px;border-radius:99px;background:var(--lav);color:#4B2A6B}
 .rank{list-style:none;margin:0;padding:0}
 .rank li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .rank li:first-child{border-top:none}
@@ -58,7 +58,7 @@ h2{margin:0;font-size:16px;font-weight:800}
 .eye i{width:6px;height:6px;border-radius:50%;background:var(--mint)}
 .hero h1{font-size:27px;font-weight:800;margin:12px 0 4px;letter-spacing:-.01em;text-wrap:balance}.hero h1 em{font-style:normal;color:var(--mint)}
 .hero .sub{color:rgba(255,255,255,.72)}
-.ov{margin-top:-60px;position:relative}
+.me{margin-top:-60px;position:relative}
 .me-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
 .me-name{font-size:19px;font-weight:800}.me-name small{font-size:13px;color:var(--sub);font-weight:600}
 .me-main{display:grid;grid-template-columns:128px 1fr;gap:18px;align-items:center}
@@ -89,9 +89,26 @@ h2{margin:0;font-size:16px;font-weight:800}
 #l-worry{background:#fff;color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--plum)}
 </style>
 <main id="view-home" class="col">
-  <header class="hero"><span class="eye" id="eye"></span><h1 id="name">크리에이터 하우스 1기</h1><div class="sub" id="wk"></div></header>
+  <header class="hero" id="hero"><span class="eye" id="eye"></span><h1 id="name">크리에이터 하우스 1기</h1><div class="sub" id="wk"></div></header>
   
   <button type="button" class="wide" id="views-btn" hidden>오늘은 조회수 입력일! 입력하기</button>
+  <div class="first">
+  <section class="card me">
+    <div id="me-empty" class="me-hint"><span class="sub">이번 주 내 달성률</span><b>릴스를 한 번 인증하면 내 달성률이 여기 보여요</b><button type="button" id="me-start">인증하고 내 달성률 보기</button></div>
+    <div id="me-box" hidden>
+      <div class="me-top"><div class="me-name" id="me-name"></div><span class="sub">이번 주 내 달성률</span></div>
+      <div class="me-main">
+        <div class="ring"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="52" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12"/><circle id="ring-p" cx="64" cy="64" r="52" fill="none" stroke="#A6E8D5" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400"/></svg>
+          <div class="ring-c"><b class="num"><span id="ring-n">0</span><small>/3</small></b><span>이번 주 인증</span></div></div>
+        <div class="stats">
+          <div class="stat"><span>누적 점수</span><b class="num"><span id="me-pts"></span><small>점</small></b></div>
+          <div class="stat"><span>연속 달성</span><b class="num"><span id="me-streak"></span><small>주</small></b></div>
+          <div class="stat"><span>전체 순위</span><b class="num"><span id="me-rank"></span><small>위</small></b></div>
+        </div>
+      </div>
+      <div id="me-goal" hidden></div>
+    </div>
+  </section>
   <section class="card ov">
     <div class="head-row"><span class="pill">이번 주 우리 기수 달성률</span><button type="button" class="more" data-go="weeks">자세히 →</button></div>
     <div class="ov-row"><span class="big num" id="pct"></span><span class="ov-cnt num" id="pct-count"></span></div>
@@ -99,6 +116,7 @@ h2{margin:0;font-size:16px;font-weight:800}
     <div class="ov-foot"><span id="pct-last"></span><span id="left"></span></div>
   </section>
   <div class="tiles"><div class="tile"><b class="num" id="t-up"></b><span>함께 올린 릴스</span></div><div class="tile"><b class="num" id="t-view"></b><span id="t-view-l">조회수</span></div><div class="tile"><b class="num" id="t-rate"></b><span>평균 달성률</span></div></div>
+  </div>
   <section class="card"><div class="head-row"><h2>오늘 인증한 사람 <span class="num" id="today-n" style="color:var(--violet)"></span></h2></div><div class="chips" id="today-chips"></div></section>
   <section class="card"><div class="head-row"><h2>누적 점수 TOP 3</h2><button type="button" class="more" data-go="rank">전체 순위 →</button></div><ol class="rank" id="top3"></ol></section>
   <button type="button" class="linkcard" data-go="refs"><div><b>터진 레퍼런스 모아보기</b><div class="sub">멤버들이 찾은 카테고리별 레퍼런스</div></div><span>→</span></button>
@@ -146,6 +164,29 @@ h2{margin:0;font-size:16px;font-weight:800}
 .sheet-fields input,.sheet-fields select{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px;color:var(--ink)}
 .sheet-msg{font-size:14px;font-weight:600;min-height:20px;color:#1F7A63}.sheet-msg.bad{color:#C2185B}
 </style>
+<style>
+/* B 시안: 내 달성률 카드만 진한 보라 + 민트 포인트, 첫 화면을 꽉 채우기 */
+.me{background:linear-gradient(150deg,#3A1048,#5B1A5E 60%,#6E2378);color:#fff;box-shadow:0 12px 28px rgba(60,20,90,.25)}
+.me .sub,.me .me-name small,.me .ring-c b small,.me .ring-c>span,.me .stat>span,.me .stat b small{color:rgba(255,255,255,.68)}
+.me .me-main{grid-template-columns:148px 1fr;gap:16px}
+.me .ring{width:148px;height:148px}
+.me .ring-c b{font-size:48px;color:var(--mint)}
+.me .stat{border-bottom-color:rgba(255,255,255,.14)}
+.me .stat b{color:#fff;font-size:29px}
+#me-goal{display:none!important}
+.me-hint{display:flex;flex-direction:column;gap:10px;padding:6px 0}
+.me-hint b{font-size:18px;line-height:1.4}
+.me-hint button{align-self:flex-start;border:none;border-radius:12px;padding:11px 16px;font-weight:800;background:var(--mint);color:var(--mint-ink);cursor:pointer}
+.first{display:flex;flex-direction:column;gap:14px;min-height:calc(100vh - var(--hv,130px) - var(--dk,80px) - 14px);min-height:calc(100svh - var(--hv,130px) - var(--dk,80px) - 14px)}
+.first .ov{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.first .big{font-size:76px}
+.ov .pill{background:#E9FAF4;color:#1F6E58;box-shadow:inset 0 0 0 1px var(--mint)}
+.ov .bar{height:10px}.ov .bar i{background:var(--plum)}
+.first .tile{background:#fff;border-top:3px solid var(--mint);box-shadow:0 4px 16px rgba(60,20,90,.06);min-height:96px;display:flex;flex-direction:column;justify-content:center}
+.first .tile b{font-size:25px}.first .tile span{color:var(--sub)}
+#b-cert{background:var(--plum)}
+#l-worry{box-shadow:inset 0 0 0 1.5px #D9C9E2}
+</style>
 <div class="sheet" id="sheet" hidden><form class="sheet-box" id="sheet-form"><div class="sheet-top"><b id="sheet-title"></b><button type="button" id="sheet-x" aria-label="닫기">✕</button></div><div class="sub" id="sheet-who"></div><div id="sheet-fields" class="sheet-fields"></div><div class="sheet-msg" id="sheet-msg"></div><button class="btn" type="submit" id="sheet-go">제출</button></form></div>
 
 <script>
@@ -185,6 +226,7 @@ function draw(){
   $('today-n').textContent=D.today.length+'명';
   $('today-chips').innerHTML=D.today.length?D.today.slice(0,14).map(function(n){return '<span class="chip">'+esc(n)+'</span>'}).join('')+(D.today.length>14?'<span class="chip">+'+(D.today.length-14)+'명</span>':''):'<span class="sub">아직 없어요. 오늘 첫 인증을 해보세요.</span>';
   $('top3').innerHTML=R.length?R.slice(0,3).map(li).join(''):empty('아직 등록한 멤버가 없어요');
+  drawMe();setTimeout(fit,0);
   $('t-up').textContent=fmt(D.totalUp);$('t-view').textContent=D.round?man(D.viewsSum):'-';$('t-view-l').textContent=D.round?'조회수 ('+D.round+' 입력)':'조회수';$('t-rate').textContent=D.avgRate===null?'-':D.avgRate+'%';
   if(!$('view-weeks').hidden)drawWeeks();if(!$('view-rank').hidden)drawRankView();
 }
@@ -286,6 +328,9 @@ $('sheet-form').addEventListener('submit',function(e){e.preventDefault();
 
 $('gate-form').addEventListener('submit',function(e){e.preventDefault();CODE=$('gate-in').value.trim();if(CODE){$('gate-msg').textContent='불러오는 중이에요';load()}});
 if(CODE){try{var c0=JSON.parse(get('rc-data')||'null');if(c0&&c0.ok)show(c0)}catch(e){}load()}else ask('멤버 전용 페이지예요. 오카방 공지의 비밀코드를 입력해 주세요.');
+$('me-start').addEventListener('click',function(){openSheet('cert')});
+function fit(){var r=document.documentElement.style,hr=$('hero'),dk=document.querySelector('.acts');if(!hr||!hr.offsetHeight)return;r.setProperty('--hv',Math.max(0,hr.offsetHeight-60)+'px');r.setProperty('--dk',dk.offsetHeight+'px')}
+window.addEventListener('resize',fit);
 route();
 </script>
 </body>
