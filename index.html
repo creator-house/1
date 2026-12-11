@@ -130,7 +130,7 @@ h2{margin:0;font-size:16px;font-weight:800}
   </section>
   <div class="tiles"><div class="tile"><b class="num" id="t-up"></b><span>함께 올린 릴스</span></div><div class="tile"><b class="num" id="t-view"></b><span id="t-view-l">누적 조회수</span></div><div class="tile"><b class="num" id="t-rate"></b><span>주 평균 달성률</span></div></div>
   </div>
-  <section class="card"><div class="head-row"><h2>오늘 릴스 올린 사람 <span class="num" id="today-n" style="color:var(--violet)"></span></h2></div><div class="chips" id="today-chips"></div></section>
+  <section class="card" id="today-card"><div class="head-row"><h2>오늘 릴스 올린 사람 <span class="num" id="today-n" style="color:var(--violet)"></span></h2></div><div class="chips" id="today-chips"></div></section>
   <section class="card" id="top-card"><div class="head-row"><h2 id="top-title">누적 점수 TOP 3</h2><button type="button" class="more" data-go="rank">카테고리별 순위 →</button></div><div class="ttabs" id="ttabs"><button type="button" data-tt="pts" aria-pressed="true">점수</button><button type="button" data-tt="views" aria-pressed="false">조회수</button><button type="button" data-tt="fol" aria-pressed="false">팔로워 증가</button></div><ol class="rank" id="top3"></ol><p class="sub top-note" id="top-note" hidden></p></section>
   <button type="button" class="linkcard" data-go="refs"><div><b>터진 레퍼런스 모아보기</b><div class="sub">멤버들이 찾은 카테고리별 레퍼런스</div></div><span>→</span></button>
   <nav class="acts"><button type="button" id="b-cert">릴스<br>출석체크</button><button type="button" id="b-ref">레퍼런스<br>올리기</button><button type="button" id="l-worry">릴스<br>고민상담소<span class="wbadge" id="wbadge" hidden>💌 1회 남음</span></button></nav>
@@ -269,7 +269,7 @@ function draw(){
   $('pct').textContent=pct+'%';$('pct-count').innerHTML='<b>'+fmt(D.ach)+'</b> / '+fmt(D.total)+'명 달성';$('pct-bar').style.width=pct+'%';
   $('pct-last').textContent=D.lastRate===null?'한 주에 2개 이상 올리면 달성':'지난 주 달성률 '+D.lastRate+'%';
   var sun=String(D.range).split(' ~ ')[1]||'일요일';$('left').textContent=D.daysLeft===0?sun+' 오늘 마감':sun+' 마감까지 '+D.daysLeft+'일';
-  $('today-n').textContent=D.today.length+'명';
+  $('today-card').hidden=!D.today.length;$('today-n').textContent=D.today.length+'명';
   $('today-chips').innerHTML=D.today.length?D.today.slice(0,14).map(function(n){return '<span class="chip">'+esc(n)+'</span>'}).join('')+(D.today.length>14?'<span class="chip">+'+(D.today.length-14)+'명</span>':''):'<span class="sub">아직 없어요. 오늘 첫 릴스를 올려보세요.</span>';
   drawTop();drawBan();
   drawMe();setTimeout(fit,0);
