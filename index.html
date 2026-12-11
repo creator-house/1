@@ -8,6 +8,7 @@
 <base target="_blank">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="sky.css?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
 <style>
 /* 보라 여러 톤 + 민트 포인트 + 흰 카드. 홈은 내 현황 → 기수 달성률 → 오늘 인증 → TOP3 → 버튼 */
 :root{--bg:#F7F4F9;--card:#FFFFFF;--ink:#1E1430;--sub:#7A7090;--line:#ECE6F3;--plum:#5B1A5E;--violet:#7B3FC4;--lav:#EFE7FA;--mint:#A6E8D5;--mint-ink:#0F4F3F;--flame:#FF7A3D;
@@ -132,7 +133,7 @@ h2{margin:0;font-size:16px;font-weight:800}
   </div>
   <section class="card" id="today-card"><div class="head-row"><h2>오늘 릴스 올린 사람 <span class="num" id="today-n" style="color:var(--violet)"></span></h2></div><div class="chips" id="today-chips"></div></section>
   <section class="card" id="top-card"><div class="head-row"><h2 id="top-title">누적 점수 TOP 3</h2><button type="button" class="more" data-go="rank">카테고리별 순위 →</button></div><div class="ttabs" id="ttabs"><button type="button" data-tt="pts" aria-pressed="true">점수</button><button type="button" data-tt="views" aria-pressed="false">조회수</button><button type="button" data-tt="fol" aria-pressed="false">팔로워 증가</button></div><ol class="rank" id="top3"></ol><p class="sub top-note" id="top-note" hidden></p></section>
-  <button type="button" class="linkcard" data-go="refs"><div><b>터진 레퍼런스 모아보기</b><div class="sub">멤버들이 찾은 카테고리별 레퍼런스</div></div><span>→</span></button>
+  <button type="button" class="linkcard" data-go="refs"><div><b>터진 레퍼런스 모아보기</b><div class="sub">주간별, 카테고리별 터진 영상</div></div><span>→</span></button>
   <nav class="acts"><button type="button" id="b-cert">릴스<br>출석체크</button><button type="button" id="b-ref">레퍼런스<br>올리기</button><button type="button" id="l-worry">릴스<br>고민상담소<span class="wbadge" id="wbadge" hidden>💌 1회 남음</span></button></nav>
 </main>
 
@@ -179,6 +180,7 @@ h2{margin:0;font-size:16px;font-weight:800}
 .sheet-fields{display:flex;flex-direction:column;gap:10px}.sheet-fields label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--sub)}
 .sheet-box{max-height:88vh;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}.sheet-top{position:sticky;top:-20px;margin-top:-20px;padding:20px 0 8px;background:#fff;z-index:3}
 .sheet-msg{white-space:pre-line}
+#sheet-who .mail{display:block;font-family:"Gowun Batang",serif;font-size:15px;color:var(--ink);line-height:1.6}#sheet-who .mail b{display:inline-block;width:46px;color:var(--plum);font-weight:800}#sheet-who .linkbtn{margin-top:2px;padding:0}
 #l-worry{position:relative;overflow:visible}.wbadge{position:absolute;top:-17px;right:-6px;background:var(--mint);color:var(--mint-ink);font-size:10.5px;font-weight:800;line-height:1;padding:5px 8px;border-radius:10px;box-shadow:0 2px 6px rgba(15,79,63,.2);white-space:nowrap}.wbadge:after{content:"";position:absolute;bottom:-5px;left:12px;border-style:solid;border-width:6px 6px 0 0;border-color:var(--mint) transparent transparent transparent}.sheet-box>*{flex-shrink:0}
 .sheet-fields textarea{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:16px;color:var(--ink);resize:vertical}.sheet-fields label.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:14px}.sheet-fields label.chk input{width:18px;height:18px}
 .sheet-fields input,.sheet-fields select{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px;color:var(--ink)}
@@ -363,7 +365,7 @@ function openSheet(mode){
     if(mode==='cert'){$('sheet-title').textContent='릴스 출석체크';f=field('f-link','업로드한 릴스 링크','type="url" inputmode="url" placeholder="인스타에서 공유 → 링크 복사 → 붙여넣기"')}
     if(mode==='ref'){$('sheet-title').textContent='레퍼런스 올리기';f=field('f-link','레퍼런스 릴스 링크','type="url" inputmode="url" placeholder="릴스 링크 붙여넣기"')+field('f-date','그 영상이 인스타에 올라온 날짜','type="date"')+'<div class="sub" id="f-date-h" style="margin-top:-6px;font-size:12px">링크를 넣으면 날짜가 자동으로 채워져요.</div>'+'<label>영상 카테고리<select id="f-cat"><option value="">선택</option>'+D.cats.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></label>'+field('f-v','오늘 자 조회수','type="text" inputmode="text" autocomplete="off" placeholder="예: 12.5만 또는 125000"')}
     if(mode==='worry'&&get('rc-worry')===D.cur+':'+ID.ig){$('sheet-title').textContent='고민을 부탁해 💌';$('sheet-fields').innerHTML='';say('고민은 한 주에 1번까지 보낼 수 있어요.\n다음 주 월요일에 다시 보내주세요 😊',1);$('sheet-go').textContent='닫기';MODE='done';$('sheet').hidden=false;return}
-    if(mode==='worry'){$('sheet-title').textContent='고민을 부탁해 💌';f='<div class="sub" style="font-size:12.5px">한 주에 1번씩 보낼 수 있어요. 다른 사람은 볼 수 없어요.</div><label>고민 카테고리<select id="f-wcat"><option value="">선택</option>'+["계정 주제","프로필","릴스 주제","후킹","대본","촬영","편집","조회수 정체","팔로워 전환","찐팬","멘탈·동기부여","수익화","기타"].map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></label><label>고민 내용<textarea id="f-wtext" maxlength="500" rows="5" placeholder="지금 막힌 부분을 구체적으로 적어주세요 (10~500자)"></textarea></label>'+field('f-wlink','관련 링크 (선택)','type="url" inputmode="url" placeholder="고민하는 릴스나 계정 링크"')+'<label>이미 해본 것 (선택)<textarea id="f-wtried" maxlength="300" rows="2" placeholder="예: 후킹을 바꿔봤는데 3초 이탈률이 그대로예요"></textarea></label><label class="chk"><input type="checkbox" id="f-wok"> 제 계정을 피드백 사례로 활용해도 괜찮아요!</label>'}
+    if(mode==='worry'){$('sheet-who').innerHTML='<span class="mail"><b>From.</b> '+esc(ID.nick)+'</span><span class="mail"><b>To.</b> 헬리</span><button type="button" class="linkbtn" id="sheet-reset">내가 아니에요</button>';$('sheet-title').textContent='고민을 부탁해 💌';f='<div class="sub" style="font-size:12.5px">한 주에 1번씩 보낼 수 있어요. 다른 사람은 볼 수 없어요.</div><label>고민 카테고리<select id="f-wcat"><option value="">선택</option>'+["계정 주제","프로필","릴스 주제","후킹","대본","촬영","편집","조회수 정체","팔로워 전환","찐팬","멘탈·동기부여","수익화","기타"].map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></label><label>고민 내용<textarea id="f-wtext" maxlength="500" rows="5" placeholder="지금 막힌 부분을 구체적으로 적어주세요 (10~500자)"></textarea></label>'+field('f-wlink','관련 링크 (선택)','type="url" inputmode="url" placeholder="고민하는 릴스나 계정 링크"')+'<label>이미 해본 것 (선택)<textarea id="f-wtried" maxlength="300" rows="2" placeholder="예: 후킹을 바꿔봤는데 3초 이탈률이 그대로예요"></textarea></label><label class="chk"><input type="checkbox" id="f-wok"> 제 계정을 피드백 사례로 활용해도 괜찮아요!</label>'}
     if(mode==='views'){$('sheet-title').textContent='조회수 입력';f='<div class="sub">'+D.next.from+' ~ '+D.next.to+'에 올린 릴스의 조회수를 모두 더해서 적어주세요.</div>'+field('f-views','조회수 합계','type="number" inputmode="numeric" min="0" placeholder="예: 48200"')+field('f-fol','현재 팔로워 수','type="number" inputmode="numeric" min="0" placeholder="예: 3100"')}
   }
   $('sheet-fields').innerHTML=f;$('sheet').hidden=false;
@@ -418,7 +420,7 @@ function rows(tab,cat,n){
     :M.filter(function(m){return f(m)&&m.fol!=null&&m.startFol!=null}).map(function(m){return {m:m,g:m.fol-m.startFol}}).sort(function(a,b){return b.g-a.g}).map(function(x){return {m:x.m,v:(x.g>=0?'+':'')+fmt(x.g)+'명'}});
   return L.slice(0,n).map(function(x,i){return '<li><span class="rk num">'+(i+1)+'</span><span class="rn">'+label(x.m)+'</span><span class="rp num">'+x.v+'</span></li>'}).join('')||empty('아직 입력한 멤버가 없어요');
 }
-function noteHtml(tab){if(tab==='pts'||!D.rinfo)return '';return (tab==='fol'?'시작할 때 대비 팔로워 증가 · ':'')+D.rinfo.from+' ~ '+D.rinfo.to+' 업로드 기준<br>멤버가 직접 입력한 값이에요'}
+function noteHtml(tab){if(tab==='pts'||!D.rinfo)return '';return (tab==='fol'?'시작할 때 대비 팔로워 증가':D.rinfo.from+' ~ '+D.rinfo.to+' 업로드 기준')+'<br>멤버가 직접 입력한 값이에요'}
 function press(el,tab){[].forEach.call(el.children,function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-tt')===tab))})}
 function drawTop(){
   press($('ttabs'),TT);$('top-title').textContent=TTL[TT]+' TOP 3';
