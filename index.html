@@ -500,7 +500,7 @@ var HELP={
  team:['우리 기수 달성률',['룸메이트 전체의 이번 주 달성률을 평균 낸 숫자예요.','1개 올린 사람은 50%, 2개 이상은 100%, 안 올린 사람은 0%로 계산해요.','터진 릴스 조회수는 1만 회를 넘긴 릴스만 더한 숫자예요.']],
  plan:['이렇게 진행돼요',['1주차에는 계정 주제를 정해요.','2주차에는 프로필을 세팅해요.','3주차부터 매주 릴스를 2개씩 올려요.']],
  today:['오늘 릴스 올린 사람',['오늘 릴스 출석체크를 한 룸메이트예요.','자정이 지나면 새로 시작해요.','🔥는 이번 주에 릴스를 3개 이상 올린 룸메이트예요.']],
- top:['순위',['점수: 지금까지 모은 점수예요. 점수가 같으면 순위도 같고, 먼저 채운 사람이 위에 보여요.','주간 조회수: 2주 전에 올린 릴스의 조회수 순위예요. 조회수가 쌓일 시간을 주고 비교해서, 무슨 요일에 올려도 괜찮아요.','팔로워 증가: 프로필을 등록한 뒤 늘어난 팔로워 수예요. 릴스를 올릴 때마다 업데이트돼요.']],
+ top:['순위',['점수: 지금까지 모은 점수예요. 점수가 같으면 순위도 같고, 먼저 채운 사람이 위에 보여요.','주간 조회수: 2주 전에 올린 릴스의 조회수 순위예요. 조회수가 쌓일 시간을 주고 비교해서, 무슨 요일에 올려도 괜찮아요.','팔로워 증가: 프로필을 등록한 뒤 늘어난 팔로워 수예요. 2주에 한 번, 릴스를 올릴 때 업데이트돼요.']],
  weeks:['주차별 달성률',['막대는 그 주에 올라온 릴스 개수예요.','%는 룸메이트 전체의 달성률이에요.']],
  reels:['룸메이트 릴스 모아보기',['조회수 1만 회를 넘긴 룸메이트 릴스만 모았어요.','조회수, 기간, 카테고리로 골라볼 수 있어요.','인스타에서 밖으로 보여주지 않는 릴스는 인스타에서 보기를 누르면 볼 수 있어요.']],
  myl:['내가 올린 릴스',['올린 지 5일이 지나면 조회수 적기 버튼이 자동으로 생겨요.','1만 회를 넘은 릴스만 적으면 돼요.','조회수는 나중에 고칠 수 있어요.','지웠다가 다시 올리면 처음 올린 날로 기록돼요.']],
@@ -561,7 +561,7 @@ $('sheet-form').addEventListener('submit',function(e){e.preventDefault();
     if(n===1||n===3){$('sheet').hidden=true;cheer({g:g,n:n})}
     else if(n===2){$('sheet-title').textContent='이번 주 목표 달성! 🎉';say('릴스 2개를 모두 올렸어요.\n이번 주 100% 달성이에요!'+(up?'\n+5점 올라갔어요!':'\n릴스 점수는 1월 셋째 주('+md(D.upDay)+')부터 올라갑니다.'));party()}
     else{$('sheet-title').textContent='릴스 출석체크 완료';say('인증 완료! 이번 주 '+n+'개째예요.'+(up?'\n점수는 한 주에 15점까지 받을 수 있어요.':''))}
-    save(o,function(r){if(!r.ok&&r.dup!=='me'){unparty();oops(r.msg);return}refresh();if(me.reg)post({a:'fsync'},function(f){if(f&&f.ask){NEEDF=1;if($('sheet').hidden)setTimeout(needF,1200)}else if(f&&f.ok)refresh()})});return}
+    save(o,function(r){if(!r.ok&&r.dup!=='me'){unparty();oops(r.msg);return}refresh();if(me.reg)post({a:'fsync'},function(f){if(f&&f.ask){NEEDF=1;if($('sheet').hidden)setTimeout(needF,1200)}else if(f&&f.ok&&!f.skip)refresh()})});return}
   if(MODE==='fol'){go.disabled=false;$('sheet-2').hidden=true;MODE='done';$('sheet-fields').innerHTML='';go.textContent='닫기';say('저장했어요!');if(me){me.fol=o.fol;local()}save(o);return}
   if(MODE==='worry'){go.disabled=false;$('sheet-2').hidden=true;MODE='done';$('sheet-fields').innerHTML='';go.textContent='닫기';say('고민이 접수됐어요! 이번 주 고민은 다 보냈어요.');set('rc-worry',D.cur+':'+ID.id);drawWB();save(o);return}
   if(MODE==='rv'&&RV&&MINE){go.disabled=false;var x=RV,a1=dnum(MINE.today)-dnum(x.d),dl1=13-(((dnum(x.d)-dnum(MINE.start))%7+7)%7),on=x.d>=D.upDay&&a1<=dl1,was=x.v;x.v=o.v;if(me&&!was&&me.due)me.due--;RS++;set('rc-data',JSON.stringify(D));draw();drawCal();MODE='done';$('sheet-fields').innerHTML='';go.textContent='닫기';
