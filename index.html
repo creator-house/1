@@ -320,8 +320,8 @@ function draw(){
   $('views-btn').hidden=!(D.next&&D.next.isToday);
   var prep=D.cur<D.upW||!D.started,pct=D.rate;drawPrep(prep);
   $('pct').textContent=pct+'%';$('pct-count').innerHTML='<b>'+fmt(D.upN)+'명</b> / '+fmt(D.total)+'명 업로드';$('pct-bar').style.width=pct+'%';
-  $('pct-last').textContent=D.lastRate===null?'1개 올리면 50%, 2개면 100%':'지난 주 달성률 '+D.lastRate+'%';
-  var sun=String(D.range).split(' ~ ')[1]||'일요일';$('left').textContent=D.daysLeft===0?sun+' 오늘 마감':sun+' 마감까지 '+D.daysLeft+'일';
+  $('pct-last').textContent=D.last?'이번 주는 1개만 올려도 100%':D.lastRate===null?'1개 올리면 50%, 2개면 100%':'지난 주 달성률 '+D.lastRate+'%';
+  var sun=String(D.range).split(' ~ ')[1]||'일요일';$('left').textContent=D.ended?'챌린지가 끝났어요':D.daysLeft===0?sun+' 오늘 마감':sun+' 마감까지 '+D.daysLeft+'일';
   $('today-card').hidden=!D.today.length;$('today-n').textContent=D.today.length+'명';
   $('today-chips').innerHTML=D.today.length?D.today.slice(0,14).map(function(n){return '<span class="chip">'+esc(n)+(M.some(function(x){return x.nick===n&&x.fire})?' '+FLAME:'')+'</span>'}).join('')+(D.today.length>14?'<span class="chip">+'+(D.today.length-14)+'명</span>':''):'<span class="sub">아직 없어요. 오늘 첫 릴스를 올려보세요.</span>';
   drawTop();drawBan();
@@ -374,7 +374,7 @@ var TD='';function todo(m){var pre=D.cur<D.upW||!D.started,L=[],sun=String(D.ran
   $('due').hidden=!due;$('due').innerHTML='<span><b>조회수를 적을 수 있는 릴스 '+m.due+'개</b>1만 회 이상만 적어주세요</span><em>조회수 적기 ›</em>';
   var ck=function(k,t,s){var d=!!get('rc-ck-'+k);if(D.cur<2||!d)L.push({t:t,s:s,k:k,done:d})},rg={t:'프로필 등록하기',s:'인스타 아이디와 카테고리를 적어요',p:2,done:m.reg,b:'등록',a:'ig'};
   if(pre){ck('topic','계정 주제 정하기','다 정했으면 동그라미를 눌러요');ck('pro','프로페셔널 계정으로 전환하기','인스타에서 바꾼 뒤 동그라미를 눌러요');L.push(rg);if(D.cur>1)L.push({t:'첫 릴스 올리기',s:'먼저 올려보면 시작이 쉬워요',done:m.cur>0,b:'올리기',a:'cert'})}
-  else{if(!m.reg)L.push(rg);L.push({t:'이번 주 릴스 2개 올리기',s:m.cur+'/2개 · '+sun+'까지',done:m.cur>1,b:'올리기',a:'cert'})}
+  else{if(!m.reg)L.push(rg);if(!D.ended)L.push({t:'이번 주 릴스 '+(D.goal||2)+'개 올리기',s:m.cur+'/'+(D.goal||2)+'개 · '+sun+'까지',done:m.cur>=(D.goal||2),b:'올리기',a:'cert'})}
   if(due)L.push({t:'조회수 입력하기',s:'릴스 '+m.due+'개 · '+m.dueBy+'까지<br><b>1만 회 이상만 적어주세요</b>',b:'입력',a:'due',x:1});
   var n=L.filter(function(x){return !x.done&&!x.lock}).length;
   $('td-open').innerHTML='<span>이번 주 내 할 일</span><b>'+(n?n+'개 남았어요 ›':'다 했어요 🎉 ›')+'</b>';
@@ -393,13 +393,13 @@ function drawMe(){
   if(!$('me-box'))return;
   var s=PV==='guest'?'':get('rc-me'),m=null;M.forEach(function(x){if(x.nick===s)m=x});
   $('me-empty').hidden=!!m;$('pt0w').hidden=false;if(!m&&!get('rc-hi')){set('rc-hi','1');setTimeout(function(){hold(0);fan([{t:'첫 입장',from:0,to:1}])},0)}$('me-box').hidden=!m;if(!m)return;
-  var C=2*Math.PI*52,c=Math.min(m.cur,2),prep=D.cur<D.upW||!D.started;
+  var C=2*Math.PI*52,gl=D.goal||2,c=Math.min(m.cur,gl),prep=D.cur<D.upW||!D.started;
   todo(m);
   if(prep){prepMe(m,C);return}
   var fr=document.querySelector('#me-stats .fol-r');if(fr)fr.remove();$('me-stats').insertAdjacentHTML('beforeend',folRow(m));
-  $('me-stats').hidden=false;$('prep-stats').hidden=true;document.querySelectorAll('#me-box .me-title').forEach(function(x){x.textContent='이번 주 내 달성률'});$('ring-u').textContent='%';$('ring-l').textContent='릴스 '+c+'/2개';
-  $('ring-p').setAttribute('stroke-dasharray',(C*c/2)+' '+C);$('ring-p').style.opacity=c?1:0;
-  $('ring-n').textContent=c*50;$('ring-n').parentNode.style.fontSize=c===2?'29px':'';$('me-cnt').textContent=m.cur;$('me-cnt').nextElementSibling.textContent=m.cur>2?'개':'/2개';$('me-reg').hidden=!!m.reg;$('me-name').innerHTML=esc(m.nick)+(m.fire?' '+FLAME:'');$('me-streak').innerHTML=m.streak?'연속 <b class="me-hl">'+m.streak+'주</b> 달성 중':''+['릴스 1개 올리면 50%, 2개면 100%','릴스 1개만 더 올리면 100%','이번 주 릴스 2개, 100% 달성!','목표보다 더 올렸어요!'][Math.min(3,m.cur)];
+  $('me-stats').hidden=false;$('prep-stats').hidden=true;document.querySelectorAll('#me-box .me-title').forEach(function(x){x.textContent='이번 주 내 달성률'});$('ring-u').textContent='%';$('ring-l').textContent='릴스 '+c+'/'+gl+'개';
+  $('ring-p').setAttribute('stroke-dasharray',(C*c/gl)+' '+C);$('ring-p').style.opacity=c?1:0;
+  $('ring-n').textContent=c/gl*100;$('ring-n').parentNode.style.fontSize=c===gl?'29px':'';$('me-cnt').textContent=m.cur;$('me-cnt').nextElementSibling.textContent=m.cur>gl?'개':'/'+gl+'개';$('me-reg').hidden=!!m.reg;$('me-name').innerHTML=esc(m.nick)+(m.fire?' '+FLAME:'');$('me-streak').innerHTML=m.streak?'연속 <b class="me-hl">'+m.streak+'주</b> 달성 중':''+(gl===1?['이번 주는 1개만 올려도 100%','이번 주 릴스 1개, 100% 달성!','목표보다 더 올렸어요!','목표보다 더 올렸어요!']:['릴스 1개 올리면 50%, 2개면 100%','릴스 1개만 더 올리면 100%','이번 주 릴스 2개, 100% 달성!','목표보다 더 올렸어요!'])[Math.min(3,m.cur)];
   $('me-pts').firstChild.nodeValue=m.pts;$('me-rank').textContent=rkOf(m);
   var f=m.fol===null?m.startFol:m.fol,p=m.goalN?Math.min(100,Math.round(f/m.goalN*100)):0;
   $('me-goal').hidden=!m.goalN;
@@ -484,7 +484,7 @@ function openSheet(mode){
   else{MODE=mode;$('sheet-who').innerHTML=esc(ID.nick)+' 님으로 제출해요 · <button type="button" class="linkbtn" id="sheet-reset">내가 아니라면!</button>';$('sheet-go').textContent='제출';
     if(mode==='cert'){$('sheet-title').textContent='릴스 출석체크';f=field('f-link','업로드한 릴스 링크','type="text" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="인스타에서 공유 → 링크 복사 → 붙여넣기"')}
     if(mode==='ig'){$('sheet-title').textContent='프로필 등록하기';var me0=M.filter(function(x){return x.nick===ID.nick})[0]||{};f='<div class="note"><b>🔓 계정을 꼭 "공개"로 해주세요!</b><span>비공개면 내 릴스 조회수가 집계되지 않아요.</span></div>'+field('f-ig','인스타그램 아이디','type="text" autocapitalize="off" autocomplete="off" placeholder="@ 없이 아이디만"')+'<label>계정 카테고리<select id="f-cat"><option value="">선택</option>'+D.cats.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></label>'+field('f-fol','지금 팔로워 수','type="number" inputmode="numeric" min="0" placeholder="새 계정이면 0"')}
-    if(mode==='worry'&&get('rc-worry')===D.cur+':'+ID.id){$('sheet-title').textContent='고민을 부탁해 💌';$('sheet-fields').innerHTML='';say('고민은 한 주에 1번까지 보낼 수 있어요.\n다음 주 월요일에 다시 보내주세요 😊',1);$('sheet-go').textContent='닫기';MODE='done';$('sheet').hidden=false;return}
+    if(mode==='worry'&&get('rc-worry')===D.cur+':'+ID.id){$('sheet-title').textContent='고민을 부탁해 💌';$('sheet-fields').innerHTML='';say(D.last?'이번 주 고민은 이미 보냈어요.':'고민은 한 주에 1번까지 보낼 수 있어요.\n다음 주 월요일에 다시 보내주세요 😊',1);$('sheet-go').textContent='닫기';MODE='done';$('sheet').hidden=false;return}
     if(mode==='worry'){$('sheet-who').innerHTML='<span class="mail"><b>From.</b> '+esc(ID.nick)+'<button type="button" class="linkbtn" id="sheet-reset">내가 아니라면!</button></span><span class="mail"><b>To.</b> 헬리</span>';$('sheet-title').textContent='고민을 부탁해 💌';f='<div class="sub" style="font-size:12.5px">한 주에 1번씩 보낼 수 있어요. 다른 사람은 볼 수 없어요.</div><label>고민 카테고리<select id="f-wcat"><option value="">선택</option>'+["계정 주제","프로필","릴스 주제","후킹","대본","촬영","편집","조회수 정체","팔로워 전환","찐팬","멘탈·동기부여","수익화","멤버십","기타"].map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></label><label>고민 내용<textarea id="f-wtext" maxlength="500" rows="5" placeholder="지금 막힌 부분을 구체적으로 적어주세요 (10~500자)"></textarea></label>'+field('f-wlink','관련 링크 (선택)','type="text" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="고민하는 릴스나 계정 링크"')+'<label>이미 해본 것 (선택)<textarea id="f-wtried" maxlength="300" rows="2" placeholder="예: 후킹을 바꿔봤는데 3초 이탈률이 그대로예요"></textarea></label><label class="chk"><input type="checkbox" id="f-wok"> 제 계정을 피드백 사례로 활용해도 괜찮아요!</label>'}
     if(mode==='views'){$('sheet-title').textContent='조회수 입력';f='<div class="sub">'+D.next.from+' ~ '+D.next.to+'에 올린 릴스의 조회수를 모두 더해서 적어주세요.</div>'+field('f-views','조회수 합계','type="number" inputmode="numeric" min="0" placeholder="예: 48200"')+field('f-fol','현재 팔로워 수','type="number" inputmode="numeric" min="0" placeholder="예: 3100"')}
   }
@@ -498,7 +498,7 @@ function party(){var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion
 var GUIDE='https://app.notion.com/p/4330e463d24281a1bfa3f810378d5e42';
 var HELP={
  me0:['내 준비 현황',['D-숫자는 첫 릴스를 올리는 날까지 남은 날이에요.','프로필을 등록하면 준비 끝이에요.','1/18 전에 올린 릴스도 달성률에는 들어가요. 릴스 점수는 1월 셋째 주(1/18)부터 올라갑니다.','이번 주 내 할 일을 누르면 지금 해야 할 일이 보여요.','내 점수를 누르면 무엇으로 받았는지 볼 수 있어요.']],
- me:['이번 주 내 달성률',['한 주에 릴스 2개가 목표예요.','1개 올리면 50%, 2개 올리면 100%예요.','월요일마다 새로 시작해요.','이번 주 내 할 일을 누르면 해야 할 일이 보여요.','릴스 1개에 5점, 한 주에 15점까지 받을 수 있어요.','누적 점수를 누르면 내역을 볼 수 있어요.']],
+ me:['이번 주 내 달성률',['한 주에 릴스 2개가 목표예요.','1개 올리면 50%, 2개 올리면 100%예요.','마지막 주(3/29~3/31)는 3일이라 1개만 올려도 100%예요.','월요일마다 새로 시작해요.','이번 주 내 할 일을 누르면 해야 할 일이 보여요.','릴스 1개에 5점, 한 주에 15점까지 받을 수 있어요.','누적 점수를 누르면 내역을 볼 수 있어요.']],
  prep:['프로필 등록한 룸메이트',['프로필 등록을 끝낸 룸메이트 수예요.','계정이 이미 있어도 등록해야 숫자에 들어가요.']],
  team:['우리 기수 달성률',['룸메이트 전체의 이번 주 달성률을 평균 낸 숫자예요.','1개 올린 사람은 50%, 2개 이상은 100%, 안 올린 사람은 0%로 계산해요.','터진 릴스 조회수는 1만 회를 넘긴 릴스만 더한 숫자예요.']],
  plan:['이렇게 진행돼요',['1주차에는 계정 주제를 정해요.','2주차에는 프로필을 세팅해요.','3주차부터 매주 릴스를 2개씩 올려요.']],
@@ -528,7 +528,7 @@ function openRv(k){var x=MINE.list.filter(function(r){return r.k===k})[0];if(!x)
 var DELK='';
 function drawMyl(){var el=$('myl'),L=MINE&&MINE.list||[];el.hidden=!L.length;if(!L.length)return;if(TOMYL){TOMYL=0;setTimeout(function(){el.scrollIntoView({block:'start'})},60)}
   el.innerHTML='<h2 style="margin:0 0 4px">내가 올린 릴스<button type="button" class="qb" data-h="myl" aria-label="도움말">?</button></h2><p class="sub" style="margin:0 0 10px;line-height:1.5">올린 지 5일이 지나면 조회수 적기 버튼이 생겨요.<br><b>1만 회 이상인 릴스만 적어주세요!</b><br>주간 조회수 성적과 모아보기에 올라가요.</p>'+L.slice().reverse().map(function(r){var a=dnum(MINE.today)-dnum(r.d),dl=13-(((dnum(r.d)-dnum(MINE.start))%7+7)%7),dd=new Date((dnum(r.d)+5)*864e5),de=new Date((dnum(r.d)+7)*864e5),D2=function(x){return (x.getUTCMonth()+1)+'/'+x.getUTCDate()};
-    if(DELK===r.k)return '<div class="mr mq"><p><b>이 릴스를 정말 지울까요?</b>지우면 그 주 달성률과 점수에서도 빠져요.'+(r.v?'<br>룸메이트 릴스 모아보기에서도 내려가요.':'')+'<br>인스타에 올린 릴스는 그대로 있어요.</p><div class="mb"><button type="button" class="dn">아니요</button><button type="button" class="dy" data-k="'+esc(r.k)+'">네, 지울게요</button></div></div>';return '<div class="mr"><div><b><a target="_blank" rel="noopener" href="'+esc(r.u||'https://www.instagram.com/reel/'+r.k+'/')+'">'+md(r.d)+' 릴스 <i>보기 ↗</i></a></b><span>'+(r.v?'모아보기에 올라갔어요':a>=5?(r.d>=D.upDay&&a<=dl?'1만 회를 넘었다면 '+D2(new Date((dnum(r.d)+dl)*864e5))+'(일)까지 적어주세요':'지금 적으면 모아보기에만 올라가요'):D2(dd)+'부터 조회수를 적을 수 있어요')+'</span></div>'+(r.v?'<b class="vv num">'+man(r.v)+'회</b>':a<5?'<button type="button" class="dl" data-k="'+esc(r.k)+'">지우기</button>':'')+'</div>'+(a>=5||r.v?'<div class="ma"><button type="button" class="'+(r.v?'rve':'rvb')+'" data-k="'+esc(r.k)+'">조회수 '+(r.v?'수정하기':'적기')+'</button><button type="button" class="dl" data-k="'+esc(r.k)+'">지우기</button></div>':'')}).join('')}
+    if(DELK===r.k)return '<div class="mr mq"><p><b>이 릴스를 정말 지울까요?</b>지우면 그 주 달성률과 점수에서도 빠져요.'+(r.v?'<br>룸메이트 릴스 모아보기에서도 내려가요.':'')+'<br>인스타에 올린 릴스는 그대로 있어요.</p><div class="mb"><button type="button" class="dn">아니요</button><button type="button" class="dy" data-k="'+esc(r.k)+'">네, 지울게요</button></div></div>';return '<div class="mr"><div><b><a target="_blank" rel="noopener" href="'+esc(r.u||'https://www.instagram.com/reel/'+r.k+'/')+'">'+md(r.d)+' 릴스 <i>보기 ↗</i></a></b><span>'+(r.v?'모아보기에 올라갔어요':a>=5?(r.d>=D.upDay&&r.d<=(D.vend||'9')&&a<=dl?'1만 회를 넘었다면 '+D2(new Date((dnum(r.d)+dl)*864e5))+'(일)까지 적어주세요':'지금 적으면 모아보기에만 올라가요'):D2(dd)+'부터 조회수를 적을 수 있어요')+'</span></div>'+(r.v?'<b class="vv num">'+man(r.v)+'회</b>':a<5?'<button type="button" class="dl" data-k="'+esc(r.k)+'">지우기</button>':'')+'</div>'+(a>=5||r.v?'<div class="ma"><button type="button" class="'+(r.v?'rve':'rvb')+'" data-k="'+esc(r.k)+'">조회수 '+(r.v?'수정하기':'적기')+'</button><button type="button" class="dl" data-k="'+esc(r.k)+'">지우기</button></div>':'')}).join('')}
 $('myl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');if(b.className==='rvb'||b.className==='rve'){openRv(k);return}
   if(b.className==='dl'){DELK=k;drawMyl();return}if(b.className==='dn'){DELK='';drawMyl();return}DELK='';var x=MINE.list.filter(function(r){return r.k===k})[0],i=MINE.reels.indexOf(x.d);MINE.list=MINE.list.filter(function(r){return r.k!==k});if(i>-1)MINE.reels.splice(i,1);RS++;drawCal();save({a:'del',k:k},function(r){REELS=null;if(r.ok)refresh();else oops(r.msg)})});
 $('sheet-2').addEventListener('click',function(){var d=DRAFT;if(MODE==='ig2'){openSheet('ig');$('f-ig').value=d.ig;$('f-cat').value=d.cat;$('f-fol').value=d.fol}else if(MODE==='cert2')openSheet('cert')});
@@ -559,11 +559,11 @@ $('sheet-form').addEventListener('submit',function(e){e.preventDefault();
   if(MODE==='ig2'&&me){go.disabled=false;$('sheet-2').hidden=true;var f1=!me.reg,p0=me.pts;if(f1){D.prep++;me.pts+=2;me.startFol=+o.fol}else if(me.ig!==o.ig.toLowerCase())me.startFol=+o.fol;me.fol=+o.fol;me.reg=true;me.ig=o.ig.toLowerCase();me.cat=o.cat;local();MODE='done';
     if(f1){$('sheet').hidden=true;hold(p0);fan([{t:'프로필 등록',from:p0,to:p0+2}])}else{$('sheet-title').textContent='내 정보';$('sheet-fields').innerHTML='';go.textContent='닫기';say('새 정보로 바꿨어요.')}
     save(o,function(r){if(r.ok)refresh();else oops(r.msg)});return}
-  if(MODE==='cert2'&&me&&!o.old){go.disabled=false;$('sheet-2').hidden=true;var up=D.cur>=D.upW,n=me.cur+1,g=up&&n<=3?5:0;
+  if(MODE==='cert2'&&me&&!o.old){go.disabled=false;$('sheet-2').hidden=true;var up=D.cur>=D.upW,gl=D.goal||2,n=me.cur+1,g=up&&n<=3?5:0;
     me.cur=n;me.reels++;me.pts+=g;me.fire=n>2;D.totalUp++;if(n===1)D.upN++;if(D.today.indexOf(me.nick)<0)D.today.unshift(me.nick);LK=null;local();MODE='done';$('sheet-fields').innerHTML='';$('sheet-who').textContent='';go.textContent='닫기';
-    if(n===1||n===3){$('sheet').hidden=true;cheer({g:g,n:n})}
-    else if(n===2){$('sheet-title').textContent='이번 주 목표 달성! 🎉';say('릴스 2개를 모두 올렸어요.\n이번 주 100% 달성이에요!'+(up?'\n+5점 올라갔어요!':'\n릴스 점수는 1월 셋째 주('+md(D.upDay)+')부터 올라갑니다.'));party()}
-    else{$('sheet-title').textContent='릴스 출석체크 완료';say('인증 완료! 이번 주 '+n+'개째예요.'+(up?'\n점수는 한 주에 15점까지 받을 수 있어요.':''))}
+    if(n!==gl&&(n===1||n===3)){$('sheet').hidden=true;cheer({g:g,n:n})}
+    else if(n===gl){$('sheet-title').textContent='이번 주 목표 달성! 🎉';say((gl===1?'이번 주 릴스를 올렸어요.':'릴스 2개를 모두 올렸어요.')+'\n이번 주 100% 달성이에요!'+(up?'\n+5점 올라갔어요!':'\n릴스 점수는 1월 셋째 주('+md(D.upDay)+')부터 올라갑니다.'));party()}
+    else{$('sheet-title').textContent='릴스 출석체크 완료';say('인증 완료! 이번 주 '+n+'개째예요.'+(g?'\n+5점 올라갔어요!':up?'\n점수는 한 주에 15점까지 받을 수 있어요.':''))}
     save(o,function(r){if(!r.ok&&r.dup!=='me'){unparty();oops(r.msg);return}refresh();if(me.reg)post({a:'fsync'},function(f){if(f&&f.ask){NEEDF=1;if($('sheet').hidden)setTimeout(needF,1200)}else if(f&&f.ok&&!f.skip)refresh()})});return}
   if(MODE==='fol'){go.disabled=false;$('sheet-2').hidden=true;MODE='done';$('sheet-fields').innerHTML='';go.textContent='닫기';say('저장했어요!');if(me){me.fol=o.fol;local()}save(o);return}
   if(MODE==='worry'){go.disabled=false;$('sheet-2').hidden=true;MODE='done';$('sheet-fields').innerHTML='';go.textContent='닫기';say('고민이 접수됐어요! 이번 주 고민은 다 보냈어요.');set('rc-worry',D.cur+':'+ID.id);drawWB();save(o);return}
@@ -606,7 +606,7 @@ function rows(tab,cat,n){
     :M.filter(function(m){return f(m)&&m.fol!=null&&m.startFol!=null}).map(function(m){return {m:m,g:m.fol-m.startFol}}).sort(function(a,b){return b.g-a.g}).map(function(x){return {m:x.m,v:(x.g>=0?'+':'')+fmt(x.g)+'명'}});
   return L.slice(0,n).map(function(x,i){return '<li><span class="rk num">'+(i+1)+'</span><span class="rn">'+label(x.m)+'</span><span class="rp num">'+x.v+'</span></li>'}).join('')||empty(tab==='views'?(D.vw?'이 주에는 1만 회를 넘은 릴스가 없어요':'첫 성적은 '+(D.vfirst||'')+'에 나와요'):'아직 늘어난 기록이 없어요');
 }
-function noteHtml(tab){return tab==='pts'?'':tab==='fol'?'<span class="must"><b>릴스를 안 올리면 팔로워 수 자동 업뎃이 멈춰요.</b></span>':'2주 전에 올린 릴스의 조회수 순위예요<br>월요일마다 바뀌어요'}
+function noteHtml(tab){return tab==='pts'?'':tab==='fol'?'<span class="must"><b>릴스를 안 올리면 팔로워 수 자동 업뎃이 멈춰요.</b></span>':D.last?'3/15~3/21에 올린 릴스의 조회수 순위예요<br>이번 기수의 마지막 성적이에요':'2주 전에 올린 릴스의 조회수 순위예요<br>월요일마다 바뀌어요'}
 function press(el,tab){[].forEach.call(el.children,function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-tt')===tab))})}
 function drawTop(){
   press($('ttabs'),TT);$('top-title').innerHTML=TT==='views'?vwk()+'주간 조회수 성적':TTL[TT]+' TOP 3';
