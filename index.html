@@ -42,8 +42,43 @@ h2{margin:0;font-size:16px;font-weight:800}
 .cats button[aria-pressed="true"]{background:var(--plum);color:#fff;border-color:var(--plum)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.rl-row{display:flex;gap:8px;align-items:center;margin:10px 0 12px}.seg{display:flex;flex:1;background:var(--lav);border-radius:12px;padding:3px}.seg button{flex:1;border:none;background:none;border-radius:10px;padding:8px 2px;font-size:13px;font-weight:700;color:#6B4A8C;cursor:pointer;white-space:nowrap}.seg button[aria-pressed="true"]{background:#fff;color:var(--plum);box-shadow:0 1px 5px rgba(60,20,90,.14)}
+#rl-day{border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 6px;font-size:13px;font-weight:600}.rl-note{margin:0 0 12px;font-size:12.5px}
+.rl-th{position:relative}.rl-no{position:absolute;left:8px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--plum);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.rl-v{font-size:18px;font-weight:800;color:var(--ink)}.ref.hot .rl-v{color:var(--violet)}.ref-meta{line-height:1.5!important}
+.big small{font-size:.42em;margin-left:4px;-webkit-text-stroke:0}.plan{list-style:none;margin:0;padding:0}.plan li{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}.plan li:first-child{border:none}.plan span{width:74px;color:var(--sub);font-size:13px}.plan b{font-weight:600}.plan .on b{font-weight:800;color:var(--plum)}.plan em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;background:var(--mint);color:var(--mint-ink);border-radius:99px;padding:3px 9px}
+.me .stat b.ps{font-size:14.5px;letter-spacing:0;text-align:right;overflow-wrap:anywhere}.me .stat b.ok{color:var(--mint)}.me .stat>span{white-space:nowrap}.ps-btn{border:none;border-radius:11px;padding:10px;margin-top:6px;font-size:13.5px;font-weight:800;background:var(--mint);color:var(--mint-ink);cursor:pointer}
+.dd{font-style:normal;font-size:27px}.ps-ed{border:none;background:none;color:rgba(255,255,255,.75);font-size:12px;text-decoration:underline;padding:4px 0 4px 6px;cursor:pointer}.who-q{margin:6px 0 8px;font-size:14px;font-weight:600;color:var(--ink)}.who-b{display:flex;justify-content:space-between;align-items:center;width:100%;border:1.5px solid var(--violet);background:#fff;border-radius:14px;padding:14px;margin-bottom:8px;font-weight:800;font-size:16px;cursor:pointer}.who-b span{font-size:13px;color:var(--violet)}
+</style>
+<style>.first .go3{border:none;border-top:3px solid var(--mint);align-items:center;text-align:center;font:inherit;text-decoration:none;cursor:pointer;gap:5px;padding:11px 4px 9px}.first .go3 b{font-size:14.5px!important;letter-spacing:0}
+.note{background:#E3F8F0;border:1.5px solid #A6E8D5;border-radius:14px;padding:12px 14px;color:#0F4F3F}.note b{display:block;font-size:15.5px;line-height:1.4}.note span{display:block;font-size:13.5px;margin-top:3px;line-height:1.5}
+.btn2{border:1.5px solid #CFC4DD;background:#fff;color:var(--plum);border-radius:12px;padding:12px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:center;text-decoration:none}.btn2[hidden]{display:none}
+.look{width:212px;margin:0 auto;border-radius:14px;overflow:hidden;border:1px solid #E3DAEC;height:290px;position:relative}.look iframe{border:none;width:360px;height:492px;transform:scale(.589);transform-origin:0 0}.em{position:relative;aspect-ratio:9/13.2;overflow:hidden;border-radius:14px;background:var(--lav)}.ref .em iframe{position:absolute;left:0;top:0;width:400px;height:590px;aspect-ratio:auto;border-radius:0;transform-origin:0 0;transform:scale(var(--s,.39))}.look .fk{height:100%;aspect-ratio:auto;border-radius:0}
+.cf{text-align:center;font-size:15px;line-height:1.6;color:var(--ink)}.cf b{color:#C2185B}.cf .idn{display:block;font-size:24px;font-weight:800;color:var(--plum);letter-spacing:-.02em;overflow-wrap:anywhere;margin:8px 0}
+.mr{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.mr>div{flex:1;min-width:0}.mr>div b{font-size:15px;display:block}.mr>div span{font-size:12.5px;color:var(--sub)}.mr .rvb{border:none;background:var(--plum);color:#fff;font:inherit;font-weight:700;font-size:13.5px;border-radius:99px;padding:10px 14px;white-space:nowrap;cursor:pointer}.mr .dl{border:1px solid #CFC4DD;background:#fff;color:var(--sub);font:inherit;font-size:13px;border-radius:99px;padding:8px 13px;white-space:nowrap;cursor:pointer}.ma{display:flex;gap:8px;margin:-2px 0 14px}.ma button{font:inherit;font-weight:700;font-size:14px;border-radius:12px;padding:10px 14px;cursor:pointer}.ma .rvb{flex:1;border:none;background:var(--plum);color:#fff}.ma .rve{flex:1;border:1.5px solid var(--violet);background:#fff;color:var(--violet)}.ma .dl{border:1px solid #CFC4DD;background:#fff;color:var(--sub);font-weight:600}.mr.mq{display:block;background:#FFF5F8;border:1.5px solid #F3C4D5;border-radius:14px;padding:14px;margin:8px 0}.mq p{margin:0 0 12px;font-size:13.5px;line-height:1.55;color:var(--sub)}.mq p b{display:block;font-size:15.5px;color:var(--ink);margin-bottom:3px}.mr.mq .mb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mb button{font:inherit;font-weight:700;font-size:14.5px;border-radius:12px;padding:11px;cursor:pointer;border:1.5px solid #CFC4DD;background:#fff;color:var(--ink)}.mb .dy{border-color:#C2185B;background:#C2185B;color:#fff}.mr a{color:inherit;text-decoration:none}.mr a i{font-style:normal;font-weight:600;font-size:12px;color:var(--violet);margin-left:3px}.mr strong{color:#C2185B;font-weight:700}.mr .vv{color:var(--violet);font-size:17px;font-weight:800;white-space:nowrap}</style>
+<style>.noemb{aspect-ratio:9/14;border-radius:14px;background:#F3ECFB;border:1.5px dashed #CDB8E6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:10px;font-size:13.5px;line-height:1.45;color:var(--sub)}.noemb a{background:var(--plum);color:#fff;text-decoration:none;font-weight:700;font-size:13px;border-radius:99px;padding:10px 13px;white-space:nowrap}.look .noemb{height:100%;aspect-ratio:auto;border:none;border-radius:0}</style>
+<style>.party{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}.sky{position:absolute;inset:0;background:rgba(9,3,18,.88);animation:sk 1.5s both}.sky canvas{position:absolute;inset:0;width:100%;height:100%}@keyframes sk{0%{opacity:0}9%,84%{opacity:1}100%{opacity:0}}.calm .sky{display:none}
+.stamp{position:absolute;left:50%;top:40%;width:min(62vw,250px);margin:calc(min(62vw,250px)/-2) 0 0 calc(min(62vw,250px)/-2);border-radius:50%;box-shadow:0 0 0 7px rgba(255,214,120,.22);animation:st 1.5s both}@keyframes st{0%{opacity:0;transform:rotate(-14deg) scale(2.4)}14%{opacity:1;transform:rotate(-14deg) scale(.92)}20%,84%{opacity:1;transform:rotate(-14deg) scale(1)}100%{opacity:0;transform:rotate(-14deg) scale(1)}}.calm .stamp{animation:none;transform:rotate(-14deg)}</style>
+<style>.ps-btn em{font-style:normal;font-weight:800;background:rgba(15,79,63,.14);border-radius:99px;padding:3px 8px;font-size:.86em;margin-left:4px}.qn{font-weight:800;color:var(--violet);font-size:17px}.ql{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.qc{border:1.5px dashed #D3C3E6;background:#FBF9FD;border-radius:16px;padding:12px 4px 11px;text-align:center;font:inherit;color:var(--sub);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}.qc b{font-size:23px;font-weight:900;letter-spacing:-.02em;color:#A795BD;line-height:1.1}.qc b small{font-size:13px;margin-left:1px}.qc span{font-size:13px;font-weight:700;color:var(--ink)}.qc em{font-style:normal;font-size:12px;font-weight:700;color:var(--violet)}.qc.ok{border:1.5px solid transparent;background:linear-gradient(150deg,#D9F6EC,#BDEEDF);cursor:default}.qc.ok b{color:var(--plum)}.qc.ok em{color:#1F6E58}
+.ptn{display:inline-block}.ptn.pop{animation:pp 1.5s both}@keyframes pp{0%{transform:scale(1)}14%{transform:scale(2.1) rotate(-6deg);color:#FFD76A;text-shadow:0 0 22px rgba(255,215,106,.9)}34%{transform:scale(1.55) rotate(3deg);color:#FFD76A}60%{transform:scale(1.75);color:#A6E8D5}100%{transform:scale(1)}}.pt0{font-size:14.5px;color:rgba(255,255,255,.75)}.pt0 b{font-size:22px;color:#fff;margin-left:6px}.pt0 b small{font-size:14px}
+.fan{position:fixed;inset:0;z-index:28;pointer-events:none;overflow:hidden;background:rgba(9,3,18,.86);animation:fd 1.5s both}@keyframes fd{0%{opacity:0}9%,76%{opacity:1}100%{opacity:0}}.fan canvas{position:absolute;inset:0;width:100%;height:100%}.fan>b{position:absolute;transform:translate(-50%,-50%);font-size:66px;font-weight:900;color:#fff;letter-spacing:-.03em;white-space:nowrap;text-shadow:0 0 14px rgba(255,190,70,.95),0 0 44px rgba(255,120,30,.8);animation:fb 1.5s both}.fan>b small{font-size:27px;margin-left:3px}@keyframes fb{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{transform:translate(-50%,-50%) scale(1.28);opacity:1}26%,74%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(.34);opacity:0}}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tie{font-weight:800;color:var(--violet);font-size:11.5px}.rank .tmore{display:block;text-align:center;color:var(--sub);font-size:13px;padding:11px 0 2px}</style>
+<style>.ptrow{cursor:pointer}.ptrow u{text-decoration:none;font-weight:700;color:var(--mint);font-size:11.5px;margin-left:3px;white-space:nowrap}.lgt{display:flex;justify-content:space-between;align-items:center;background:var(--plum);color:#fff;border-radius:16px;padding:14px 18px}.lgt span{font-size:14.5px;opacity:.85}.lgt b{font-size:30px;font-weight:900;color:var(--mint)}.lgt small{font-size:15px;margin-left:2px}.lg{list-style:none;margin:0;padding:0}.lg li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;border-top:1px solid var(--line)}.lg li:first-child{border-top:none}.lg b{display:block;font-size:15px}.lg span{font-size:12.5px;color:var(--sub)}.lg em{font-style:normal;font-weight:800;font-size:16px;color:var(--violet);white-space:nowrap}.lg .mi{color:#C2185B}.lg .ze{color:var(--sub);font-weight:600}</style>
+<style>.must{display:block;background:#F3ECFB;border-radius:14px;padding:12px 14px;margin-top:4px;color:var(--sub);font-size:13.5px;line-height:1.5}.must b{display:block;font-size:15px;color:var(--plum)}</style>
+<style>.qb{position:relative;display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;border:1.5px solid #CDB8E6;background:#fff;color:var(--violet);font:800 12.5px/1 Pretendard,sans-serif;padding:0;margin-left:7px;vertical-align:2px;cursor:pointer;flex:none}.qb[hidden]{display:none}.qb:after{content:"";position:absolute;inset:-11px}.me .qb{background:none;border-color:rgba(255,255,255,.45);color:#fff}.pw,.st{display:inline-flex;align-items:center;min-width:0}
+.sheet-top .qb{padding:0;font-size:12.5px;border:1.5px solid #CDB8E6}.hl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}.hl li{position:relative;padding-left:16px;font-size:15px;line-height:1.55;color:var(--ink)}.hl li:before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--violet)}.hl b{color:var(--plum)}.hg{align-self:flex-start;color:var(--violet);font-weight:700;font-size:14px;text-decoration:none;padding:6px 0}#sheet-hp{background:#F3ECFB;border-radius:14px;padding:13px 14px}#sheet-hp .hl li{font-size:14px}.rk.club{background:#F3ECFB!important;color:var(--violet)}.rk.club .flame{width:17px;height:17px}</style>
+<style>.due{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:14px;padding:12px 14px;border:0;border-radius:14px;background:#A6E8D5;color:#2B0A3D;font:500 13px/1.45 Pretendard,sans-serif;text-align:left;cursor:pointer}.due[hidden]{display:none}.due b{display:block;font-size:14.5px;font-weight:800}.due em{font-style:normal;font-weight:800;font-size:14px;white-space:nowrap}.vw{display:block;font-size:13px;font-weight:700;color:var(--violet);line-height:1.3}.vl{display:block;color:var(--plum);font-size:14px;margin-bottom:6px}</style>
+<style>.td-open{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:14px;padding:13px 14px;border:1.5px solid rgba(255,255,255,.28);border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font:600 14.5px/1.3 Pretendard,sans-serif;cursor:pointer}.td-open b{color:var(--mint);font-weight:800}.fan.f50,.fan.f50>b{animation-duration:1.5s}.f50>b{text-align:center;line-height:1.05}.f50>b i{display:block;font-style:normal;font-size:21px;letter-spacing:0}</style>
+<style>#quest h2{margin:0}.td-n{font-size:13px;font-weight:700;color:var(--violet);white-space:nowrap}.td{list-style:none;margin:8px 0 0;padding:0}.td li{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #EFE9F6}.td li:first-child{border-top:0}.td i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #CDB8E6;display:flex;align-items:center;justify-content:center;font:800 14px/1 Pretendard,sans-serif}.td li>div{flex:1;min-width:0}.td b{font-size:15.5px;font-weight:700;color:var(--ink)}.td b em{font-style:normal;font-size:12.5px;font-weight:800;color:var(--violet);margin-left:3px}.td li>div>span{display:block;font-size:13px;line-height:1.5;color:var(--sub);margin-top:2px}.td li>div>span b{font-size:13px;color:var(--plum)}.td-b{flex:none;border:0;border-radius:99px;background:var(--plum);color:#fff;font:800 14px/1 Pretendard,sans-serif;padding:13px 16px;cursor:pointer}.td-x{border:0;background:none;padding:8px 0 2px;font:500 12.5px/1 Pretendard,sans-serif;color:var(--sub);text-decoration:underline;cursor:pointer}.td .ok i{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}.td .ok b{color:var(--sub);font-weight:600}.td .lk i{border-style:dashed}.td .lk b{color:var(--sub)}</style>
+<style>.td .ck{flex:none;border:0;background:none;padding:10px;margin:-10px;cursor:pointer}.td .ck i{border-color:var(--violet)}.td .ok .ck i{border-color:var(--mint)}</style>
+<style>.hl li,.td,.cf,.sheet-msg,.top-note{word-break:keep-all}</style>
+<style>.hot{font-size:1.12em;line-height:1}</style>
 </head>
 <body>
+<div id="tb" hidden><b>테스트용</b><label>오늘을 <input type="date" id="tb-d" min="2027-01-01" max="2027-03-31"> 로 바꾸기</label><button type="button" id="tb-x">처음 온 사람처럼 다시</button></div>
+<style>#tb{position:relative;z-index:5;background:#FFF3C9;color:#4A3200;font:600 13px/1.4 Pretendard,sans-serif;padding:9px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}#tb[hidden]{display:none}#tb input{font:inherit;padding:4px 6px;border:1px solid #C9A84A;border-radius:8px;background:#fff;color:#222}#tb button{font:inherit;padding:6px 10px;border:1px solid #C9A84A;border-radius:99px;background:#fff;color:#4A3200;cursor:pointer}</style>
+
 <style>
 .gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;z-index:10;color:#fff}
 .gate-box{width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px;text-align:center;padding:28px 22px;border-radius:24px;background:rgba(42,15,61,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -61,7 +96,7 @@ h2{margin:0;font-size:16px;font-weight:800}
 .rw.on{background:var(--plum);color:#fff}.rw.on b{color:var(--mint)}
 .rc-all{display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer}.rc-all.on{border-color:var(--plum);color:var(--plum)}
 </style>
-<div class="gate" id="gate"><form class="gate-box" id="gate-form"><div class="t">크리에이터 하우스</div><div class="sub" id="gate-msg">불러오는 중이에요</div><input id="gate-in" maxlength="12" placeholder="비밀코드" aria-label="비밀코드" hidden><button class="btn" type="submit" id="gate-btn" hidden>들어가기</button></form></div>
+<div class="gate" id="gate"><form class="gate-box" id="gate-form"><div class="t">크리에이터 하우스</div><div class="sub" id="gate-msg">불러오는 중이에요</div><input id="gate-in" maxlength="12" placeholder="입장코드" aria-label="입장코드" hidden><button class="btn" type="submit" id="gate-btn" hidden>들어가기</button></form></div>
 
 <div id="app" hidden><div class="wrap">
 <style>
@@ -94,7 +129,7 @@ h2{margin:0;font-size:16px;font-weight:800}
 .wide{width:100%;border:none;border-radius:14px;padding:14px;font-weight:800;background:var(--mint);color:var(--mint-ink);cursor:pointer}
 .linkcard{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:2px solid var(--violet);text-align:left;cursor:pointer;background:linear-gradient(120deg,#E4F8F1,#F0E8FB);border-radius:20px;padding:18px}
 .linkcard b{font-size:15px}.linkcard>span{font-size:22px;color:var(--violet);font-weight:800}
-.acts{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px max(16px,calc(50% - 244px)) calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 -6px 24px rgba(60,20,90,.1)}
+.acts{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:10px max(16px,calc(50% - 244px)) calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 -6px 24px rgba(60,20,90,.1)}
 .acts button,.acts a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:6px 4px;border-radius:16px;font-weight:800;font-size:14px;line-height:1.3;border:none;cursor:pointer;text-decoration:none}
 #b-cert{background:linear-gradient(135deg,var(--plum),var(--violet));color:#fff}
 #b-ref{background:var(--mint);color:var(--mint-ink)}
@@ -106,35 +141,40 @@ h2{margin:0;font-size:16px;font-weight:800}
   <button type="button" class="wide" id="views-btn" hidden>오늘은 조회수 입력일! 입력하기</button>
   <div class="first">
   <section class="card me">
-    <div id="me-empty" class="me-hint"><b class="me-title">이번 주 내 달성률</b><span class="me-msg">인스타 ID를 한 번만 인증하면<br>내 달성률이 여기 보여요</span><button type="button" id="me-start">인스타 ID 인증하기</button></div>
+    <div id="me-empty" class="me-hint"><b class="me-title">내 현황</b><span class="me-msg">내 폰 뒷자리 4개만 입력하면<br>내 현황이 여기 보여요</span><span class="pt0" id="pt0w" hidden>내 점수 <b class="num ptn" id="pt0">1<small>점</small></b></span><button type="button" id="me-start">내 페이지 열기</button></div>
     <div id="me-box" hidden data-go="mine" role="button" tabindex="0" aria-label="내 업로드 달력 보기">
-      <div class="me-top"><div><b class="me-title">이번 주 내 달성률</b><div class="me-sub" id="me-streak"></div></div><div class="me-r"><div class="me-name" id="me-name"></div><span class="me-go">내 업로드 달력 ›</span></div></div>
+      <div class="me-top"><div><b class="me-title">이번 주 내 달성률</b><button type="button" class="qb" data-h="me" aria-label="도움말">?</button><div class="me-sub" id="me-streak"></div></div><div class="me-r"><div class="me-name" id="me-name"></div><span class="me-go">내 업로드 달력 ›</span></div></div>
       <div class="me-main">
         <div class="ring"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="52" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12"/><circle id="ring-p" cx="64" cy="64" r="52" fill="none" stroke="#A6E8D5" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400"/></svg>
-          <div class="ring-c"><b class="num"><span id="ring-n">0</span><small>/3</small></b><span>릴스 업로드</span></div></div>
-        <div class="stats">
-          <div class="stat"><span>이번 주 레퍼런스</span><b class="num"><span id="me-refw"></span><small>/3개</small></b></div>
-          <div class="stat"><span>이번 주 점수</span><b class="num"><span id="me-wpts"></span><small>점</small></b></div>
-          <div class="stat"><span>누적 점수</span><b class="num"><span id="me-pts"></span><small>점</small></b></div>
+          <div class="ring-c"><b class="num"><span id="ring-n">0</span><small id="ring-u">%</small></b><span id="ring-l">달성</span></div></div>
+        <div class="stats" id="me-stats">
+          <div class="stat"><span>이번 주 릴스</span><b class="num"><span id="me-cnt"></span><small>/2개</small></b></div>
+          
+          <div class="stat ptrow" role="button" tabindex="0"><span>누적 점수 <u>내역 ›</u></span><b class="num"><span id="me-pts" class="ptn">0</span><small>점</small></b></div>
           <div class="stat"><span>전체 순위</span><b class="num"><span id="me-rank"></span><small>위</small></b></div>
         </div>
+        <div class="stats" id="prep-stats" hidden></div>
       </div>
-      <div id="me-goal" hidden></div>
+      <div id="me-goal" hidden></div><button type="button" class="ps-btn" id="me-reg" hidden style="width:100%;margin-top:12px">프로필 등록하기 <em>+2점</em></button><button type="button" class="due" id="due" hidden></button><button type="button" class="td-open" id="td-open"></button>
     </div>
   </section>
   <button type="button" class="vban" id="vban" hidden></button>
-  <section class="card ov">
-    <div class="head-row"><span class="pill">이번 주 우리 기수 달성률</span><button type="button" class="more" data-go="weeks">자세히 →</button></div>
+  <section class="card" id="quest" hidden></section>
+  <section class="card ov" id="prep-ov" hidden></section>
+  <section class="card ov" id="ov">
+    <div class="head-row"><span class="pw"><span class="pill">이번 주 우리 기수 달성률</span><button type="button" class="qb" data-h="team" aria-label="도움말">?</button></span><button type="button" class="more" data-go="weeks">자세히 →</button></div>
     <div class="ov-row"><span class="big num" id="pct"></span><span class="ov-cnt num" id="pct-count"></span></div>
     <div class="bar"><i id="pct-bar"></i></div>
     <div class="ov-foot"><span id="pct-last"></span><span id="left"></span></div>
   </section>
-  <div class="tiles"><div class="tile"><b class="num" id="t-up"></b><span>함께 올린 릴스</span></div><div class="tile"><b class="num" id="t-view"></b><span id="t-view-l">누적 조회수</span></div><div class="tile"><b class="num" id="t-rate"></b><span>주 평균 달성률</span></div></div>
+  <div class="tiles" id="prep-tiles" hidden></div>
+  <div class="tiles" id="tiles"><div class="tile"><b class="num" id="t-up"></b><span>함께 올린 릴스</span></div><div class="tile"><b class="num" id="t-view"></b><span id="t-view-l">터진 릴스 조회수</span></div><div class="tile"><b class="num" id="t-rate"></b><span>주 평균 달성률</span></div></div>
   </div>
-  <section class="card" id="today-card"><div class="head-row"><h2>오늘 릴스 올린 사람 <span class="num" id="today-n" style="color:var(--violet)"></span></h2></div><div class="chips" id="today-chips"></div></section>
-  <section class="card" id="top-card"><div class="head-row"><h2 id="top-title">누적 점수 TOP 3</h2><button type="button" class="more" data-go="rank">카테고리별 순위 →</button></div><div class="ttabs" id="ttabs"><button type="button" data-tt="pts" aria-pressed="true">점수</button><button type="button" data-tt="views" aria-pressed="false">조회수</button><button type="button" data-tt="fol" aria-pressed="false">팔로워 증가</button></div><ol class="rank" id="top3"></ol><p class="sub top-note" id="top-note" hidden></p></section>
-  <button type="button" class="linkcard" data-go="refs"><div><b>터진 레퍼런스 모아보기</b><div class="sub">주간별, 카테고리별 터진 영상</div></div><span>→</span></button>
-  <nav class="acts"><button type="button" id="b-cert">릴스<br>출석체크</button><button type="button" id="b-ref">레퍼런스<br>올리기</button><button type="button" id="l-worry">릴스<br>고민상담소<span class="wbadge" id="wbadge" hidden>💌 1회 남음</span></button></nav>
+  <section class="card" id="plan-card" hidden></section>
+  <section class="card" id="today-card"><div class="head-row"><h2>오늘 릴스 올린 사람 <span class="num" id="today-n" style="color:var(--violet)"></span><button type="button" class="qb" data-h="today" aria-label="도움말">?</button></h2></div><div class="chips" id="today-chips"></div></section>
+  <section class="card" id="top-card"><div class="head-row"><span class="pw"><h2 id="top-title">누적 점수 TOP 3</h2><button type="button" class="qb" data-h="top" aria-label="도움말">?</button></span><button type="button" class="more" data-go="rank">카테고리별 순위 →</button></div><div class="ttabs" id="ttabs"><button type="button" data-tt="pts" aria-pressed="true">점수</button><button type="button" data-tt="views" aria-pressed="false">주간 조회수</button><button type="button" data-tt="fol" aria-pressed="false">팔로워 증가</button></div><ol class="rank" id="top3"></ol><p class="sub top-note" id="top-note" hidden></p></section>
+  <button type="button" class="linkcard" data-go="reels" id="reels-link"><div><b>룸메이트 릴스 모아보기</b><div class="sub" id="reels-sub">조회수 1만 넘은 릴스만 모았어요</div></div><span>→</span></button>
+  <nav class="acts"><button type="button" id="b-cert">릴스 출석체크</button><button type="button" id="l-worry">릴스 고민상담소<span class="wbadge" id="wbadge" hidden>💌 1회 남음</span></button></nav>
 </main>
 
 <style>
@@ -154,22 +194,30 @@ h2{margin:0;font-size:16px;font-weight:800}
 .ref iframe{width:100%;aspect-ratio:9/17;border:none;border-radius:14px;background:var(--lav)}.ref-meta{font-size:12px;line-height:1.35}
 </style>
 <main id="view-weeks" class="col" hidden>
-  <div class="subhead"><button type="button" class="back" data-go="">← 홈</button><h1>주차별 달성률</h1></div>
-  <section class="card"><div class="weeks" id="weeks"></div><p class="sub" style="margin:8px 0 0">막대는 그 주에 올라온 릴스 개수, 아래 %는 그 주 달성률이에요. 한 주에 2개 이상 올리면 달성이에요.</p></section>
+  <div class="subhead"><button type="button" class="back" data-go="">← 홈</button><h1>주차별 달성률<button type="button" class="qb" data-h="weeks" aria-label="도움말">?</button></h1></div>
+  <section class="card"><div class="weeks" id="weeks"></div><p class="sub" style="margin:8px 0 0">막대는 그 주에 올라온 릴스 개수, 아래 %는 그 주 달성률이에요. 1개 올리면 50%, 2개 이상이면 100%로 계산해서 룸메이트 전체를 평균 내요.</p></section>
   <section class="card"><ul class="wkl" id="wk-list"></ul></section>
 </main>
 <main id="view-rank" class="col" hidden>
-  <div class="subhead"><button type="button" class="back" data-go="">← 홈</button><h1>카테고리별 순위</h1></div>
-  <section class="card"><div class="head-row"><h2 id="rank-title">누적 점수 상위 10명</h2></div><div class="ttabs" id="rtabs"><button type="button" data-tt="pts" aria-pressed="true">점수</button><button type="button" data-tt="views" aria-pressed="false">조회수</button><button type="button" data-tt="fol" aria-pressed="false">팔로워 증가</button></div><div class="cats" id="rank-cats"></div><ol class="rank" id="rank"></ol><p class="sub" id="rank-note" style="margin:10px 0 0;font-size:12px"></p></section>
+  <div class="subhead"><button type="button" class="back" data-go="">← 홈</button><h1>카테고리별 순위<button type="button" class="qb" data-h="top" aria-label="도움말">?</button></h1></div>
+  <section class="card"><div class="head-row"><h2 id="rank-title">누적 점수 상위 10명</h2></div><div class="ttabs" id="rtabs"><button type="button" data-tt="pts" aria-pressed="true">점수</button><button type="button" data-tt="views" aria-pressed="false">주간 조회수</button><button type="button" data-tt="fol" aria-pressed="false">팔로워 증가</button></div><div class="cats" id="rank-cats"></div><ol class="rank" id="rank"></ol><p class="sub" id="rank-note" style="margin:10px 0 0;font-size:12px"></p></section>
 </main>
 <main id="view-mine" class="col" hidden>
   <div class="subhead"><button type="button" class="back" data-go="">← 홈</button><h1>내 업로드 달력</h1></div>
-  <section class="card"><div class="legend"><span><i class="dr"></i>릴스 올린 날</span><span><i class="df"></i>레퍼런스 올린 날</span></div><div id="cal"></div></section>
+  <section class="card" id="myl" hidden></section>
+  <section class="card"><div class="legend"><span><i class="dr"></i>릴스 올린 날</span></div><div id="cal"></div></section>
 </main>
-<main id="view-refs" class="col" hidden>
-  <div class="subhead"><button type="button" class="back" data-go="">← 홈</button><h1>터진 레퍼런스</h1></div>
-  <section class="card"><p class="sub" style="margin:0 0 12px">달력을 클릭하면 그 주에 올라온 영상만 보여요</p><div id="ref-lock" class="ref-lock" hidden></div><div id="ref-cal" class="rc"></div><div class="cats" id="ref-cats"></div><div class="refs" id="refs"></div>
-    <p class="sub" id="ref-count" style="text-align:center;margin:14px 0 10px"></p><div style="display:flex;justify-content:center"><button class="btn" id="ref-more" type="button">12개 더 보기</button></div></section>
+<main id="view-reels" class="col" hidden>
+  <div class="subhead"><button type="button" class="back" data-go="">← 홈</button><h1>룸메이트 릴스<button type="button" class="qb" data-h="reels" aria-label="도움말">?</button></h1></div>
+  <section class="card">
+    <div class="ttabs" id="rl-sort"><button type="button" data-k="v" aria-pressed="true">조회수순</button><button type="button" data-k="d" aria-pressed="false">최신순</button></div>
+    <div class="rl-row"><div class="seg" id="rl-min" role="group" aria-label="조회수 기준"><button type="button" data-k="0" aria-pressed="true">전체</button><button type="button" data-k="50000" aria-pressed="false">5만 이상</button><button type="button" data-k="100000" aria-pressed="false">10만 이상</button></div>
+    <select id="rl-day" aria-label="업로드 기간"><option value="0">전체 기간</option><option value="30">최근 30일</option><option value="14">최근 2주</option></select></div>
+    <div class="cats" id="rl-cats"></div>
+    <p class="sub rl-note" id="rl-note"></p>
+    <div class="refs" id="reels"></div>
+    <p class="sub" id="rl-count" style="text-align:center;margin:14px 0 10px"></p><div style="display:flex;justify-content:center"><button class="btn" id="rl-more" type="button">12개 더 보기</button></div>
+  </section>
 </main>
 </div></div>
 
@@ -235,31 +283,32 @@ h2{margin:0;font-size:16px;font-weight:800}
 .dc em.on{background:var(--plum);color:#fff;font-weight:800}.dc i{width:6px;height:6px;border-radius:50%;background:#3FBF98}
 .dc.td em{box-shadow:inset 0 0 0 2px var(--violet)}.dc.off{opacity:.3}
 </style>
-<div class="sheet" id="sheet" hidden><form class="sheet-box" id="sheet-form"><div class="sheet-top"><b id="sheet-title"></b><button type="button" id="sheet-x" aria-label="닫기">✕</button></div><div class="sub" id="sheet-who"></div><div id="sheet-fields" class="sheet-fields"></div><div class="sheet-msg" id="sheet-msg"></div><button class="btn" type="submit" id="sheet-go">제출</button></form></div>
+<div class="sheet" id="sheet" hidden><form class="sheet-box" id="sheet-form"><div class="sheet-top"><span class="st"><b id="sheet-title"></b><button type="button" class="qb" id="sheet-q" aria-label="도움말" hidden>?</button></span><button type="button" id="sheet-x" aria-label="닫기">✕</button></div><div id="sheet-hp" hidden></div><div class="sub" id="sheet-who"></div><div id="sheet-fields" class="sheet-fields"></div><div class="sheet-msg" id="sheet-msg"></div><button class="btn" type="submit" id="sheet-go">제출</button><button type="button" class="btn2" id="sheet-2" hidden></button></form></div>
 
 <script>
-var API='https://script.google.com/macros/s/AKfycbzOC4CqFNZE_YKtkxWkPOH34x_PbR-ICMP9lsG2UEonBxXA7dTnfezbEaSEhdZ03rp8Gg/exec';
+var API='https://script.google.com/macros/s/AKfycbyUbdfl7ECsXGYICZkpA3zRucqUfxqK54kSJkpwm0EJesbcFzvUDPKlmRiM5hc-4QYg/exec',TEST=/[?&]test\b/.test(location.search),PRE=TEST?'t-':'b-';function tx(o){if(TEST){o.t=1;var d=get('day');if(d)o.day=d}return JSON.stringify(o)}
 var $=function(id){return document.getElementById(id)};
-var FLAME='<svg class="flame" viewBox="0 0 24 24" role="img" aria-label="4주 연속 달성"><path d="M12 2c1 3.6 5.2 5.6 5.2 11.2a5.2 5.2 0 0 1-10.4 0c0-2 .8-3.3 1.9-4.4.6 1.5 1.4 2.2 2 2.4C10.3 8.3 11 5.5 12 2z"/></svg>';
+var FLAME='<span class="hot" role="img" aria-label="이번 주 릴스 3개 이상">🔥</span>';
 function esc(s){return String(s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;')}
 function fmt(n){return Number(n).toLocaleString('ko-KR')}
 function man(n){return n>=10000?Number((n/10000).toFixed(n>=1000000?0:1)).toLocaleString('ko-KR')+'만':fmt(n)}
-function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-var D=null,M=[],R=[],CODE=get('rc-code')||'',REFS=null,refCat='전체',refN=12,rankCat='전체',rankBar=false,refBar=false,ID=null,MODE='';
+var MEMO={};function get(k){try{var v=localStorage.getItem(PRE+k);return v===null&&PRE+k in MEMO?MEMO[PRE+k]:v}catch(e){return PRE+k in MEMO?MEMO[PRE+k]:null}}
+function set(k,v){MEMO[PRE+k]=v;try{localStorage.setItem(PRE+k,v)}catch(e){}}
+var D=null,M=[],R=[],CODE=get('rc-code')||'',rankCat='전체',rankBar=false,ID=null,MODE='';
 try{ID=JSON.parse(get('rc-id')||'null')}catch(e){}
-var WHO=0,MINE=null;var PV=/preview=banner/.test(location.search)?'banner':/preview=gate/.test(location.search)?'gate':/preview=guest/.test(location.search)?'guest':'';if(PV==='guest')ID=null;
+var WHO=0,MINE=null;var PV=/preview=banner/.test(location.search)?'banner':/preview=gate/.test(location.search)?'gate':'';if(PV==='guest')ID=null;
 
-function call(a,ok,fail){var n=0;(function go(){fetch(API,{method:'POST',body:JSON.stringify({a:a,code:CODE})}).then(function(r){return r.json()}).then(ok).catch(function(){if(++n<4)setTimeout(go,700*n+Math.random()*900);else if(fail)fail()})})()}
+function call(a,ok,fail){var n=0;(function go(){fetch(API,{method:'POST',body:tx({a:a,code:CODE})}).then(function(r){return r.json()}).then(ok).catch(function(){if(++n<4)setTimeout(go,700*n+Math.random()*900);else if(fail)fail()})})()}
 function ask(msg){$('gate').hidden=false;$('app').hidden=true;$('gate-msg').textContent=msg;$('gate-in').hidden=false;$('gate-btn').hidden=false;$('gate-in').focus()}
 function show(d){D=d;M=d.members;$('gate').hidden=true;$('app').hidden=false;draw()}
 function load(){call('data',function(d){
-    if(!d||!d.ok){set('rc-data','');D=null;ask(CODE?'코드가 달라요. 오카방 공지의 이번 달 비밀코드를 확인해 주세요.':'멤버 전용 페이지에요.\n비밀코드를 입력해주세요. 🪄✨');return}
+    if(!d||!d.ok){set('rc-data','');D=null;ask(CODE?'앗, 입장코드가 아니에요.\n오카방 공지에 있는 코드 4자리를 넣어주세요.':'멤버 전용 페이지예요.\n입장코드를 입력해주세요. 🪄✨');return}
     set('rc-code',CODE);set('rc-data',JSON.stringify(d));show(d)},
   function(){if(!D)ask('잠시 연결이 안 됐어요. 다시 시도해 주세요.')})}
 
-function label(m){return esc(m.nick)+' <small>· '+esc(m.goal)+'</small>'+(m.fire?' '+FLAME:'')}
-function li(m,i){return '<li><span class="rk num">'+(i+1)+'</span><span class="rn">'+label(m)+'</span><span class="rp num">'+m.pts+'점'+(m.reels!=null?' <small>/ 릴스 '+m.reels+'개</small>':'')+'</span></li>'}
+function label(m){return esc(m.nick)+(m.fire?' '+FLAME:'')}
+function rkOf(m){for(var i=0;i<R.length;i++)if(R[i].pts===m.pts)return i+1}
+function li(m,i,L){var k=i,t;while(k>0&&L[k-1].pts===m.pts)k--;t=(i>0&&L[i-1].pts===m.pts)||(L[i+1]&&L[i+1].pts===m.pts);return '<li><span class="rk num">'+(k+1)+'</span><span class="rn">'+label(m)+'</span><span class="rp num">'+m.pts+'점'+(m.reels!=null?' <small>/ 총 릴스 '+m.reels+'개</small>':'')+'</span></li>'}
 function empty(t){return '<li><span></span><span class="sub">'+t+'</span><span></span></li>'}
 function draw(){
   R=M.slice().sort(function(a,b){return b.pts-a.pts});
@@ -268,26 +317,85 @@ function draw(){
   $('eye').innerHTML='<i></i>'+(D.started?'WEEK '+(D.cur<10?'0':'')+D.cur+' 진행 중':'곧 시작해요');
 
   $('views-btn').hidden=!(D.next&&D.next.isToday);
-  var pct=D.total?Math.round(D.ach/D.total*100):0;
-  $('pct').textContent=pct+'%';$('pct-count').innerHTML='<b>'+fmt(D.ach)+'</b> / '+fmt(D.total)+'명 달성';$('pct-bar').style.width=pct+'%';
-  $('pct-last').textContent=D.lastRate===null?'한 주에 2개 이상 올리면 달성':'지난 주 달성률 '+D.lastRate+'%';
+  var prep=D.cur<D.upW||!D.started,pct=D.rate;drawPrep(prep);
+  $('pct').textContent=pct+'%';$('pct-count').innerHTML='<b>'+fmt(D.upN)+'명</b> / '+fmt(D.total)+'명 업로드';$('pct-bar').style.width=pct+'%';
+  $('pct-last').textContent=D.lastRate===null?'1개 올리면 50%, 2개면 100%':'지난 주 달성률 '+D.lastRate+'%';
   var sun=String(D.range).split(' ~ ')[1]||'일요일';$('left').textContent=D.daysLeft===0?sun+' 오늘 마감':sun+' 마감까지 '+D.daysLeft+'일';
   $('today-card').hidden=!D.today.length;$('today-n').textContent=D.today.length+'명';
-  $('today-chips').innerHTML=D.today.length?D.today.slice(0,14).map(function(n){return '<span class="chip">'+esc(n)+'</span>'}).join('')+(D.today.length>14?'<span class="chip">+'+(D.today.length-14)+'명</span>':''):'<span class="sub">아직 없어요. 오늘 첫 릴스를 올려보세요.</span>';
+  $('today-chips').innerHTML=D.today.length?D.today.slice(0,14).map(function(n){return '<span class="chip">'+esc(n)+(M.some(function(x){return x.nick===n&&x.fire})?' '+FLAME:'')+'</span>'}).join('')+(D.today.length>14?'<span class="chip">+'+(D.today.length-14)+'명</span>':''):'<span class="sub">아직 없어요. 오늘 첫 릴스를 올려보세요.</span>';
   drawTop();drawBan();
   drawMe();setTimeout(fit,0);
-  $('t-up').textContent=fmt(D.totalUp)+'개';$('t-view').textContent=D.round?man(D.viewsTot!=null?D.viewsTot:D.viewsSum):'-';$('t-rate').textContent=D.avgRate===null?'-':D.avgRate+'%';
+  $('t-up').textContent=fmt(D.totalUp)+'개';$('t-view').textContent=D.hitSum?man(Math.floor(D.hitSum/1e4)*1e4)+'+':'-';$('t-rate').textContent=D.avgRate===null?'-':D.avgRate+'%';
   if(!$('view-weeks').hidden)drawWeeks();if(!$('view-rank').hidden)drawRankView();
 }
+var PLAN=[['1주차','계정 주제 정하기'],['2주차','프로필 세팅하기'],['3주차부터','매주 릴스 2개 올리기']];
+var GO3=[['이용 가이드','<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h5M9 13h5"/>','https://app.notion.com/p/4330e463d24281a1bfa3f810378d5e42'],['자료실','<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>','https://app.notion.com/p/4330e463d242810fa27fd07102a25be2'],['내 달력','<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>','']];
+function dday(){return Math.max(0,dnum(D.upDay)-dnum(D.todayY))}
+function drawPrep(on){
+  ['ov','tiles','top-card','reels-link'].forEach(function(i){$(i).hidden=on});['prep-ov','prep-tiles','plan-card'].forEach(function(i){$(i).hidden=!on});
+  if(!on)return;var n=dday(),B=D.prep>0,w=Math.round(B?D.prep/D.total*100:(1-n/14)*100);
+  $('prep-ov').innerHTML='<div class="head-row"><span class="pw"><span class="pill">'+(B?'프로필 등록한 룸메이트':'함께 준비하는 룸메이트')+'</span><button type="button" class="qb" data-h="prep" aria-label="도움말">?</button></span></div><div class="ov-row"><span class="big num">'+fmt(B?D.prep:D.total)+'<small>명</small></span><span class="ov-cnt num">'+(B?'전체 '+fmt(D.total)+'명':'업로드 시작 <b>D-'+n+'</b>')+'</span></div><div class="bar"><i style="width:'+Math.max(4,w)+'%"></i></div><div class="ov-foot"><span>'+(B?'프로필 세팅을 끝냈다면 등록해 주세요':'달성률은 '+md(D.upDay)+'부터 열려요')+'</span>'+(B?'<span>업로드 시작 D-'+n+'</span>':'')+'</div>';
+  $('prep-tiles').innerHTML=GO3.map(function(x){var b='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7B3FC4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x[1]+'</svg><b>'+x[0]+'</b>';return x[2]?'<a class="tile go3" target="_blank" rel="noopener" href="'+x[2]+'">'+b+'</a>':'<button type="button" class="tile go3" data-go="mine">'+b+'</button>'}).join('');
+  $('plan-card').innerHTML='<h2 style="margin-bottom:6px">이렇게 진행돼요<button type="button" class="qb" data-h="plan" aria-label="도움말">?</button></h2><ol class="plan">'+PLAN.map(function(p,i){return '<li'+(i+1===Math.max(1,D.cur)?' class="on"':'')+'><span>'+p[0]+'</span><b>'+p[1]+'</b>'+(i+1===Math.max(1,D.cur)?'<em>이번 주</em>':'')+'</li>'}).join('')+'</ol>';
+}
+/* 점수가 오를 때 숫자에 팡파레 */
+var FAN=[],FANON=false,FANX=false;
+function ptEl(){var L=['pt0','pt','me-pts'];for(var i=0;i<3;i++){var e=$(L[i]);if(e&&e.offsetParent)return e}return null}
+function fan(list){FAN=FAN.concat(list);if(!FANON)runFan()}
+function runFan(){var s=FAN.shift();if(!s){FANON=false;drawMe();return}FANON=true;window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(function(){var e=ptEl();if(!e||FANX){FANON=false;FANX=false;FAN=[];drawMe();return}var q=e.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2;
+    e.firstChild.nodeValue=s.to;var b=document.createElement('div');b.className='fan';b.innerHTML='<canvas></canvas><b class="num" style="left:'+Math.max(64,Math.min(innerWidth-64,x))+'px;top:'+y+'px">'+s.to+'<small>점</small></b><span class="sr">'+s.t+' '+(s.to-s.from)+'점을 받았어요</span>';b.setAttribute('role','status');document.body.appendChild(b);
+    if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))fire(b.firstChild,x,y);
+    setTimeout(function(){b.remove()},1500);setTimeout(runFan,1520)},260)}
+/* 밤하늘 불꽃놀이: 금빛 큰 꽃 + 보라·분홍 작은 꽃 */
+function fire(cv,x,y,plan,end){end=end||1.35;var W=innerWidth,H=innerHeight,k=Math.min(2,window.devicePixelRatio||1),c=cv.getContext('2d'),P=[],t0=performance.now(),last=t0;cv.width=W*k;cv.height=H*k;c.scale(k,k);x=Math.max(70,Math.min(W-70,x));
+  var G=[[255,250,220],[255,196,70],[255,120,30]],V=[[255,235,255],[226,120,235],[130,60,200]],R=[[255,240,240],[255,120,165],[190,50,120]];
+  function burst(at,bx,by,rad,n,col){for(var i=0;i<n;i++){var a=Math.PI*2*i/n+Math.random()*.12,v=rad*(i%3?1:.62)*(.86+Math.random()*.22);P.push({at:at,x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:col,l:.72+Math.random()*.28,w:rad>400?2.2:1.6,tip:Math.random()<.4})}}
+  if(plan)plan.forEach(function(q){burst(q[0],W*q[1],H*q[2],q[3],q[3]>600?104:60,q[4]==='G'?G:q[4]==='V'?V:R)});else{burst(0,x,y,620,96,G);burst(.1,x-W*.3,y+70,370,54,V);burst(.17,x+W*.2,y+105,350,50,R);burst(.25,x-W*.12,y+150,380,56,V);burst(.33,x-W*.42,y-20,300,44,R);}
+  (function step(now){var T=(now-t0)/1000,dt=Math.min(.04,(now-last)/1000);last=now;if(T>end||!cv.isConnected)return;
+    c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,'+(T>end-.4?.2:.1)+')';c.fillRect(0,0,W,H);c.globalCompositeOperation='lighter';c.lineCap='round';
+    P.forEach(function(p){var a=T-p.at;if(a<0||a>p.l)return;var u=a/p.l,o=[p.x,p.y],d=Math.pow(.006,dt);p.vx*=d;p.vy=p.vy*d+46*dt;p.x+=p.vx*dt*1.9;p.y+=p.vy*dt*1.9;
+      var m=u<.35?0:1,f=u<.35?u/.35:(u-.35)/.65,q=p.c[m],z=p.c[m+1],C=[0,1,2].map(function(i){return Math.round(q[i]+(z[i]-q[i])*f)});
+      c.strokeStyle='rgba('+C+','+(1-u*u).toFixed(2)+')';c.lineWidth=p.w*(1-u*.5);c.beginPath();c.moveTo(o[0],o[1]);c.lineTo(p.x,p.y);c.stroke();
+      if(p.tip&&u>.55){c.fillStyle='rgba(255,246,214,'+((1-u)*1.7*Math.random()).toFixed(2)+')';c.beginPath();c.arc(p.x,p.y,1.9,0,7);c.fill()}});
+    requestAnimationFrame(step)})(t0)}
+function hold(n){var e=ptEl();if(e)e.firstChild.nodeValue=n}
+function hello(){post({a:'hello'},function(r){if(r&&r.ok&&r.got){var f=r.pts-r.got,L=D.cur<D.upW?[{t:'내 페이지 열기',from:1,to:3}]:[{t:'첫 입장',from:f,to:f+1},{t:'내 페이지 열기',from:f+1,to:f+3}];refresh(function(){hold(L[0].from);fan(L)})}})}
+function prepMe(m,C){
+  var n=dday();$('me-stats').hidden=true;$('me-reg').hidden=true;$('prep-stats').hidden=false;$('me-goal').hidden=true;
+  var c=Math.min(m.cur,2);$('me-box').querySelector('.me-title').textContent=c?'이번 주 내 릴스':'내 준비 현황';$('me-streak').textContent=c?(c===2?'일주일 목표 2개를 다 올렸어요!':'일주일 목표는 2개예요. 1개만 더!'):'1월 셋째 주('+md(D.upDay)+')부터 릴스를 올려요';
+  $('me-name').innerHTML=esc(m.nick)+(m.fire?' '+FLAME:'');
+  $('ring-p').setAttribute('stroke-dasharray',(C*Math.max(.04,1-n/14))+' '+C);$('ring-p').style.opacity=1;$('ring-n').innerHTML='<i class="dd">D-'+n+'</i>';$('ring-u').textContent='';$('ring-l').textContent='첫 릴스까지';$('ring-n').parentNode.style.fontSize='';
+  if(c){$('ring-p').setAttribute('stroke-dasharray',(C*c/2)+' '+C);$('ring-n').textContent=c*50;$('ring-n').parentNode.style.fontSize=c===2?'29px':'';$('ring-u').textContent='%';$('ring-l').textContent='릴스 '+c+'/2개'}
+  $('prep-stats').innerHTML='<div class="stat ptrow" role="button" tabindex="0"><span>내 점수 <u>내역 보기 ›</u></span><b class="num ptn" id="pt">'+(m.pts||0)+'<small>점</small></b></div><div class="stat"><span>이번 주</span><b class="ps">'+PLAN[Math.max(1,D.cur)-1][1]+'</b></div><div class="stat"><span>내 계정</span><b class="ps">'+(m.reg?'@'+esc(m.ig):'등록 전')+'</b></div>'+(m.reg?'<div class="stat"><span>준비</span><b class="ps ok">완료 ✓ <button type="button" class="ps-ed" id="ig-ed">아이디 바꾸기</button></b></div>':'<button type="button" class="ps-btn" id="ig-btn">프로필 등록하기 <em>+2점</em></button>');
+}
+var TD='';function todo(m){var pre=D.cur<D.upW||!D.started,L=[],sun=String(D.range).split(' ~ ')[1]||'일요일',due=m.due&&get('rc-nd')!==D.cur+'-'+m.due;
+  $('due').hidden=!due;$('due').innerHTML='<span><b>조회수를 적을 수 있는 릴스 '+m.due+'개</b>1만 회 이상만 적어주세요</span><em>조회수 적기 ›</em>';
+  var ck=function(k,t,s){var d=!!get('rc-ck-'+k);if(D.cur<2||!d)L.push({t:t,s:s,k:k,done:d})},rg={t:'프로필 등록하기',s:'인스타 아이디와 카테고리를 적어요',p:2,done:m.reg,b:'등록',a:'ig'};
+  if(pre){ck('topic','계정 주제 정하기','다 정했으면 동그라미를 눌러요');ck('pro','프로페셔널 계정으로 전환하기','인스타에서 바꾼 뒤 동그라미를 눌러요');L.push(rg);if(D.cur>1)L.push({t:'첫 릴스 올리기',s:'먼저 올려보면 시작이 쉬워요',done:m.cur>0,b:'올리기',a:'cert'})}
+  else{if(!m.reg)L.push(rg);L.push({t:'이번 주 릴스 2개 올리기',s:m.cur+'/2개 · '+sun+'까지',done:m.cur>1,b:'올리기',a:'cert'})}
+  if(due)L.push({t:'조회수 입력하기',s:'릴스 '+m.due+'개 · '+m.dueBy+'까지<br><b>1만 회 이상만 적어주세요</b>',b:'입력',a:'due',x:1});
+  var n=L.filter(function(x){return !x.done&&!x.lock}).length;
+  $('td-open').innerHTML='<span>이번 주 내 할 일</span><b>'+(n?n+'개 남았어요 ›':'다 했어요 🎉 ›')+'</b>';
+  TD='<ul class="td">'+L.map(function(x){return '<li class="'+(x.done?'ok':x.lock?'lk':'')+'">'+(x.k?'<button type="button" class="ck" data-td="ck-'+x.k+'" aria-pressed="'+!!x.done+'" aria-label="'+x.t+'">':'')+'<i aria-hidden="true">'+(x.done?'✓':'')+'</i>'+(x.k?'</button>':'')+'<div><b>'+x.t+(x.p&&!x.done?' <em>+'+x.p+'점</em>':'')+(x.done?'<span class="sr"> 완료</span>':'')+'</b>'+(x.s&&!x.done?'<span>'+x.s+'</span>':'')+(x.x?'<button type="button" class="td-x" data-td="no">1만 넘은 릴스가 없어요</button>':'')+'</div>'+(x.b&&!x.done&&!x.lock?'<button type="button" class="td-b" data-td="'+x.a+'" aria-label="'+x.t+'">'+x.b+'</button>':'')+'</li>'}).join('')+'</ul>'}
+function openTodo(){MODE='done';$('sheet-title').textContent='이번 주 내 할 일';$('sheet-who').textContent='';$('sheet-2').hidden=true;$('sheet-go').hidden=false;$('sheet-go').disabled=false;$('sheet-go').textContent='닫기';$('sheet-fields').innerHTML=TD;say('');$('sheet').hidden=false}
+function doTodo(a){if(a.slice(0,3)==='ck-'){var c='rc-'+a;set(c,get(c)?'':'1');drawMe();openTodo();return}if(a==='no'){var s=get('rc-me');M.forEach(function(x){if(x.nick===s)set('rc-nd',D.cur+'-'+x.due)});drawMe();openTodo();return}$('sheet').hidden=true;if(a==='due'){TOMYL=1;location.hash='mine'}else openSheet(a)}
+/* 3개째: 화면 가운데 불꽃 */
+function fan3(got){location.hash='';window.scrollTo({top:0,behavior:'smooth'});var x=innerWidth/2,y=innerHeight*.36,b=document.createElement('div');b.className='fan f50';b.setAttribute('role','status');b.innerHTML='<canvas></canvas><b class="num" style="left:'+x+'px;top:'+y+'px">3<small>개째!</small><i>'+(got?'+'+got+'점 · 목표 초과 달성':'목표 초과 달성')+'</i></b>';document.body.appendChild(b);if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))fire(b.firstChild,x,y,[[0,.5,.36,640,'G'],[.08,.2,.22,400,'V'],[.14,.82,.26,400,'R'],[.22,.24,.58,420,'R'],[.3,.8,.6,420,'V'],[.4,.5,.16,440,'G']],1.55);setTimeout(function(){b.remove()},1500)}
+function cheer(f){f.n===3?fan3(f.g):fan50(f.g)}
+/* 첫 릴스: 달성률 50% 자리에서 불꽃 */
+var F50=null;function fan50(got){location.hash='';window.scrollTo({top:0,behavior:'smooth'});$('ring-n').textContent=0;$('ring-p').style.opacity=0;setTimeout(function(){var q=document.querySelector('.ring').getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,b=document.createElement('div');drawMe();b.className='fan f50';b.setAttribute('role','status');b.innerHTML='<canvas></canvas><b class="num" style="left:'+Math.max(92,x)+'px;top:'+y+'px">50<small>%</small><i>'+(got?'+'+got+'점':'')+'</i></b>';document.body.appendChild(b);if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))fire(b.firstChild,x,y,null,1.55);setTimeout(function(){b.remove()},1500)},420)}
 function drawMe(){
   if(!$('me-box'))return;
   var s=PV==='guest'?'':get('rc-me'),m=null;M.forEach(function(x){if(x.nick===s)m=x});
-  if(!m&&ID&&!WHO){WHO=1;post({a:'who'},function(r){if(r&&r.ok){ID.nick=r.nick;set('rc-id',JSON.stringify(ID));set('rc-me',r.nick);drawMe()}})}
-  $('me-empty').hidden=!!m;$('me-box').hidden=!m;if(!m)return;
-  var C=2*Math.PI*52,c=Math.min(m.cur,3);
-  $('ring-p').setAttribute('stroke-dasharray',(C*c/3)+' '+C);$('ring-p').style.opacity=c?1:0;
-  $('ring-n').textContent=c;$('me-name').innerHTML=esc(m.nick)+' / '+esc(m.goal)+(m.fire?' '+FLAME:'');$('me-streak').innerHTML=m.streak?'연속 <b class="me-hl">'+m.streak+'주</b> 달성 중':'이번 주 릴스 2개 올리면 달성';
-  $('me-pts').textContent=m.pts;$('me-wpts').textContent=m.wPts||0;$('me-refw').textContent=m.refW||0;$('me-rank').textContent=R.indexOf(m)+1;
+  $('me-empty').hidden=!!m;$('pt0w').hidden=!(D.cur<D.upW||!D.started);if(!m&&!$('pt0w').hidden&&!get('rc-hi')){set('rc-hi','1');setTimeout(function(){hold(0);fan([{t:'첫 입장',from:0,to:1}])},500)}$('me-box').hidden=!m;if(!m)return;
+  var C=2*Math.PI*52,c=Math.min(m.cur,2),prep=D.cur<D.upW||!D.started;
+  todo(m);
+  if(prep){prepMe(m,C);return}
+  $('me-stats').hidden=false;$('prep-stats').hidden=true;document.querySelectorAll('#me-box .me-title').forEach(function(x){x.textContent='이번 주 내 달성률'});$('ring-u').textContent='%';$('ring-l').textContent='릴스 '+c+'/2개';
+  $('ring-p').setAttribute('stroke-dasharray',(C*c/2)+' '+C);$('ring-p').style.opacity=c?1:0;
+  $('ring-n').textContent=c*50;$('ring-n').parentNode.style.fontSize=c===2?'29px':'';$('me-cnt').textContent=m.cur;$('me-cnt').nextElementSibling.textContent=m.cur>2?'개':'/2개';$('me-reg').hidden=!!m.reg;$('me-name').innerHTML=esc(m.nick)+(m.fire?' '+FLAME:'');$('me-streak').innerHTML=m.streak?'연속 <b class="me-hl">'+m.streak+'주</b> 달성 중':''+['릴스 1개 올리면 50%, 2개면 100%','릴스 1개만 더 올리면 100%','이번 주 릴스 2개, 100% 달성!','목표보다 더 올렸어요!'][Math.min(3,m.cur)];
+  $('me-pts').firstChild.nodeValue=m.pts;$('me-rank').textContent=rkOf(m);
   var f=m.fol===null?m.startFol:m.fol,p=m.goalN?Math.min(100,Math.round(f/m.goalN*100)):0;
   $('me-goal').hidden=!m.goalN;
   $('me-goal').innerHTML='<div class="goal-row"><span>팔로워 목표 '+esc(m.goal)+'까지 <span class="num">('+fmt(f)+'명)</span></span><b class="num">'+p+'%</b></div><div class="bar"><i style="width:'+p+'%"></i></div>';
@@ -298,7 +406,7 @@ function catBar(el,onPick){
   el.innerHTML=['전체'].concat(D.cats).map(function(c,i){return '<button type="button" aria-pressed="'+(i===0)+'">'+c+'</button>'}).join('');
   el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     [].forEach.call(el.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b)});onPick(b.textContent)})}
-function drawRank(){press($('rtabs'),RT);$('rank-title').textContent=TTL[RT]+' 상위 10명';$('rank').innerHTML=rows(RT,rankCat,10);$('rank-note').innerHTML=RT==='pts'?'릴스 1개: 3점, 레퍼런스 1개: 1점<br>(한 주에 최대 3개까지 업로드 가능)':noteHtml(RT)}
+function drawRank(){press($('rtabs'),RT);$('rank-title').innerHTML=RT==='views'?vwk()+'주간 조회수 성적':TTL[RT]+' 상위 10명';$('rank').innerHTML=rows(RT,rankCat,10);$('rank-note').innerHTML=RT==='pts'?'릴스 1개에 5점, 한 주에 15점까지 받을 수 있어요<br>릴스 점수는 1월 셋째 주('+md(D.upDay)+')부터 올라갑니다<br>첫 입장 1점, 내 페이지 열기 2점, 프로필 등록 2점도 더해요':noteHtml(RT)}
 function drawWeeks(){
   if(!D)return;
   var mx=Math.max.apply(null,D.weeks.map(function(x){return x.up}).concat([1]));
@@ -314,92 +422,129 @@ function drawRankView(){
 
 function code(u){var p=String(u).split('?')[0].split('/');for(var i=0;i<p.length-1;i++)if(p[i]==='reel'||p[i]==='reels'||p[i]==='p')return p[i+1];return ''}
 function md(s){var p=String(s).split('-');return p.length===3?(+p[1])+'/'+(+p[2]):''}
-var refMon='',refWk='';
-function wkS(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return '';var p=s.split('-'),x=Date.UTC(+p[0],+p[1]-1,+p[2]);return new Date(x-((new Date(x).getUTCDay()+6)%7)*864e5).toISOString().slice(0,10)}
-function drawRefCal(base){
-  var el=$('ref-cal');if(!REFS||!REFS.length){el.innerHTML='';return}
-  if(!refMon)refMon=(REFS[0].d||'').slice(0,7);
-  var y=+refMon.slice(0,4),m=+refMon.slice(5,7),cnt={};base.forEach(function(r){var k=wkS(r.d);if(k)cnt[k]=(cnt[k]||0)+1});
-  var F=Date.UTC(y,m-1,1),Lt=Date.UTC(y,m,0),w=F-((new Date(F).getUTCDay()+6)%7)*864e5,rows='';
-  for(;w<=Lt;w+=7*864e5){var k=new Date(w).toISOString().slice(0,10),c=cnt[k]||0,ds='';
-    for(var i=0;i<7;i++){var dd=new Date(w+i*864e5);ds+='<span'+(dd.getUTCMonth()+1!==m?' class="om"':'')+'>'+dd.getUTCDate()+'</span>'}
-    rows+='<button type="button" class="rw'+(k===refWk?' on':'')+(c?'':' zero')+'" data-wk="'+k+'"><span class="rd">'+ds+'</span><b class="num">'+c+'개</b></button>'}
-  el.innerHTML='<div class="rc-top"><button type="button" class="rc-nav" data-mv="-1" aria-label="이전 달">‹</button><b>'+y+'년 '+m+'월</b><button type="button" class="rc-nav" data-mv="1" aria-label="다음 달">›</button></div>'
-    +'<div class="rd rc-wd"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div>'+rows
-    +'<button type="button" class="rc-all'+(refWk?'':' on')+'" data-wk="">전체 기간 보기</button>';
+var REELS=null,rl={s:'v',m:0,d:0,c:'전체',n:12},rlBar=false;
+function ago(d){return dnum(D.todayY)-dnum(d)}
+function emFit(){var e=document.querySelector('#reels .em');if(e&&e.offsetWidth)$('reels').style.setProperty('--s',e.offsetWidth/400)}
+window.addEventListener('resize',emFit);
+function drawReels(){
+  if(!REELS){$('reels').innerHTML='';$('rl-count').textContent='불러오는 중이에요';$('rl-more').hidden=true;return}
+  var L=REELS.filter(function(r){return r.v>=1e4&&(rl.c==='전체'||r.c===rl.c)&&(!rl.m||(r.v!=null&&r.v>=rl.m))&&(!rl.d||ago(r.d)<rl.d)});
+  var key={v:function(r){return r.v==null?-1:r.v},d:function(r){return dnum(r.d)}}[rl.s];
+  L.sort(function(a,b){return key(b)-key(a)});var S=L.slice(0,rl.n);
+  $('rl-note').textContent='조회수 1만을 넘긴 릴스만 모았어요';
+  $('reels').innerHTML=S.map(function(r,i){var k=code(r.u);
+    return '<div class="ref'+(r.v>=1e5?' hot':'')+'"><div class="rl-th">'+(r.ne?noEmb(k):window.THUMB?THUMB(r):k?'<div class="em"><iframe loading="lazy" scrolling="no" src="https://www.instagram.com/reel/'+encodeURIComponent(k)+'/embed/" title="'+esc(r.by)+' 님의 릴스"></iframe></div>':'')+(rl.s!=='d'&&i<3&&r.v!=null?'<span class="rl-no num">'+(i+1)+'</span>':'')+'</div>'
+     +'<div class="ref-meta"><b class="rl-v num">'+(r.v!=null?man(r.v)+'회':'')+'</b>'+'<br><b>'+esc(r.by)+'</b> <span class="sub">· '+esc(r.c)+' · '+md(r.d)+'</span></div></div>'}).join('');
+  emFit();$('rl-count').textContent=L.length?L.length+'개 중 '+S.length+'개 보는 중':(REELS.length?(true?'아직 '+((rl.m||1e4)/10000)+'만 회를 넘은 릴스가 없어요. 첫 주인공을 기다려요!':'조건에 맞는 릴스가 없어요'):'첫 릴스는 '+md(D.upDay)+'부터 올라와요');
+  $('rl-more').hidden=S.length>=L.length;
 }
-$('ref-cal').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-  if(b.hasAttribute('data-mv')){var y=+refMon.slice(0,4),m=+refMon.slice(5,7)+(+b.getAttribute('data-mv'));if(m<1){m=12;y--}if(m>12){m=1;y++}refMon=y+'-'+(m<10?'0':'')+m;drawRefs();return}
-  var k=b.getAttribute('data-wk');refWk=(k&&k!==refWk)?k:'';refN=12;drawRefs()});
-function refLock(){
-  if(!D||!D.todayY||D.cur<2)return null;
-  var s=get('rc-me'),m=null;M.forEach(function(x){if(x.nick===s)m=x});
-  if(ID&&m&&m.refW>=1)return null;
-  var p=D.todayY.split('-'),x=Date.UTC(+p[0],+p[1]-1,+p[2]);return {mon:new Date(x-((new Date(x).getUTCDay()+6)%7)*864e5).toISOString().slice(0,10)};
-}
-function drawRefs(){
-  if(!REFS){$('refs').innerHTML='';$('ref-cal').innerHTML='';$('ref-count').textContent='불러오는 중이에요';$('ref-more').hidden=true;return}
-  var LK=refLock(),base=REFS.filter(function(r){return (refCat==='전체'||r.c===refCat)&&!(LK&&r.s>=LK.mon)}),list=refWk?base.filter(function(r){return wkS(r.d)===refWk}):base,showL=list.slice(0,refN);
-  drawRefCal(base);
-  var lb=$('ref-lock');if(LK){var ln=REFS.filter(function(r){return r.s>=LK.mon}).length;lb.innerHTML='<b>🔒 이번 주 새 영상 '+ln+'개가 잠겨 있어요</b><span>레퍼런스 1개를 올리면 바로 열려요</span><button type="button" class="btn" onclick="openSheet(\'ref\')">레퍼런스 올리기</button>';lb.hidden=!ln}else lb.hidden=true;
-  $('refs').innerHTML=showL.map(function(r){var k=code(r.u);
-    return '<div class="ref">'+(k?'<iframe loading="lazy" scrolling="no" src="https://www.instagram.com/reel/'+encodeURIComponent(k)+'/embed/" title="레퍼런스 영상"></iframe>':'')
-     +'<div class="ref-meta"><b class="num">'+md(r.d)+' 업로드</b> · '+esc(r.c)+(r.v!=null?'<br><b class="num">조회수 '+man(r.v)+'</b> <span class="sub">('+md(r.s)+' 기준)</span>':'')+'<br><span class="sub">'+esc(r.by)+' 님이 올림</span></div></div>'}).join('');
-  var wl=refWk?md(refWk)+' ~ '+md(new Date(Date.parse(refWk)+6*864e5).toISOString().slice(0,10))+' 업로드 ':'';
-  $('ref-count').textContent=list.length?wl+list.length+'개 중 '+showL.length+'개 보는 중':(refWk?'이 주에 업로드된 레퍼런스가 없어요':'아직 올라온 레퍼런스가 없어요');
-  $('ref-more').hidden=showL.length>=list.length;
-}
-$('ref-more').addEventListener('click',function(){refN+=12;drawRefs()});
-function loadRefs(){drawRefs();call('refs',function(d){REFS=d&&d.ok?d.list:[];drawRefs()},function(){REFS=[];drawRefs()})}
+function pickIn(id,f){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call($(id).children,function(x){x.setAttribute('aria-pressed',x===b)});f(b.getAttribute('data-k'));rl.n=12;drawReels()})}
+pickIn('rl-sort',function(k){rl.s=k});pickIn('rl-min',function(k){rl.m=+k});
+$('rl-day').addEventListener('change',function(){rl.d=+this.value;rl.n=12;drawReels()});
+$('rl-more').addEventListener('click',function(){rl.n+=12;drawReels()});
+function loadReels(){drawReels();call('reels',function(d){REELS=d&&d.ok?d.list:[];drawReels()},function(){REELS=[];drawReels()})}
 function route(){
-  var h=location.hash.slice(1),v=(['weeks','rank','refs','mine'].indexOf(h)>-1)?h:'home';
-  ['home','weeks','rank','refs','mine'].forEach(function(k){$('view-'+k).hidden=k!==v});
+  var h=location.hash.slice(1),v=(['weeks','rank','reels','mine'].indexOf(h)>-1)?h:'home';
+  ['home','weeks','rank','reels','mine'].forEach(function(k){$('view-'+k).hidden=k!==v});
   if(v==='weeks')drawWeeks();if(v==='mine')loadMine();if(v==='rank')drawRankView();
-  if(v==='refs'&&D){if(!refBar){refBar=true;catBar($('ref-cats'),function(c){refCat=c;refN=12;drawRefs()})}if(!REFS)loadRefs();else drawRefs()}
+  if(v==='reels'&&D){if(!rlBar){rlBar=true;catBar($('rl-cats'),function(c){rl.c=c;rl.n=12;drawReels()})}if(!REELS)loadReels();else drawReels()}
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
-document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash=g.getAttribute('data-go')}});
-function refresh(){call('data',function(d){if(d&&d.ok){set('rc-data',JSON.stringify(d));D=d;M=d.members;draw()}});REFS=null;if(!$('view-refs').hidden)loadRefs()}
+document.addEventListener('input',function(e){if(e.target.id==='f-l4'){$('f-who').innerHTML='';$('sheet-go').hidden=false}});
+var TOMYL=0;document.addEventListener('click',function(e){if(e.target.closest('#due')){TOMYL=1}var hq=e.target.closest('[data-h]');if(hq){e.stopPropagation();e.preventDefault();openHelp(hq.getAttribute('data-h'));return}if(e.target.closest('#td-open')){e.stopPropagation();openTodo();return}var td=e.target.closest('[data-td]');if(td){doTodo(td.getAttribute('data-td'));return}if(e.target.closest('.ptrow')){e.stopPropagation();openLog();return}if(e.target.id==='ig-btn'||e.target.id==='me-reg'||e.target.id==='ig-ed'){e.stopPropagation();openSheet('ig');return}var g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash=g.getAttribute('data-go')}});
+function refresh(cb){MINE=null;call('data',function(d){if(d&&d.ok){set('rc-data',JSON.stringify(d));D=d;M=d.members;draw();if(cb)cb()}});REELS=null;if(!$('view-reels').hidden)loadReels()}
 
-function post(o,ok){o.code=CODE;if(ID&&!o.ig)o.ig=ID.ig;var n=0;(function go(){fetch(API,{method:'POST',body:JSON.stringify(o)}).then(function(r){return r.json()}).then(ok).catch(function(){if(++n<3)setTimeout(go,900*n);else ok({ok:false,msg:'연결이 안 됐어요. 다시 시도해 주세요.'})})})()}
+function post(o,ok){o.code=CODE;if(ID)o.id=ID.id;var n=0;(function go(){fetch(API,{method:'POST',body:tx(o)}).then(function(r){return r.json()}).then(ok).catch(function(){if(++n<3)setTimeout(go,900*n);else ok({ok:false,msg:'연결이 안 됐어요. 다시 시도해 주세요.'})})})()}
 function say(t,bad){var e=$('sheet-msg');e.textContent=t;e.className='sheet-msg'+(bad?' bad':'')}
 function field(id,lb,attrs){return '<label>'+lb+'<input id="'+id+'" '+attrs+'></label>'}
 function openSheet(mode){
-  var f='';say('');$('sheet-go').disabled=false;
-  if(!ID){MODE='who:'+mode;$('sheet-title').textContent='처음 한 번만 본인 확인';$('sheet-who').textContent='등록 폼에 적은 인스타그램 아이디를 입력해 주세요. 이 폰에 기억돼요.';
-    f=field('f-ig','내 인스타그램 아이디','type="text" autocapitalize="off" autocomplete="off" placeholder="@ 없이 아이디만"');$('sheet-go').textContent='확인'}
-  else{MODE=mode;$('sheet-who').innerHTML=esc(ID.nick)+' 님으로 제출해요 · <button type="button" class="linkbtn" id="sheet-reset">내 아이디가 아니라면!</button>';$('sheet-go').textContent='제출';
-    if(mode==='cert'){$('sheet-title').textContent='릴스 출석체크';f=field('f-link','업로드한 릴스 링크','type="url" inputmode="url" placeholder="인스타에서 공유 → 링크 복사 → 붙여넣기"')}
-    if(mode==='ref'){$('sheet-title').textContent='레퍼런스 올리기';f=field('f-link','레퍼런스 릴스 링크','type="url" inputmode="url" placeholder="릴스 링크 붙여넣기"')+field('f-date','그 영상이 인스타에 올라온 날짜','type="date"')+'<div class="sub" id="f-date-h" style="margin-top:-6px;font-size:12px">링크를 넣으면 날짜가 자동으로 채워져요.</div>'+'<label>영상 카테고리<select id="f-cat"><option value="">선택</option>'+D.cats.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></label>'+field('f-v','오늘 자 조회수','type="text" inputmode="text" autocomplete="off" placeholder="예: 12.5만 또는 125000"')}
-    if(mode==='worry'&&get('rc-worry')===D.cur+':'+ID.ig){$('sheet-title').textContent='고민을 부탁해 💌';$('sheet-fields').innerHTML='';say('고민은 한 주에 1번까지 보낼 수 있어요.\n다음 주 월요일에 다시 보내주세요 😊',1);$('sheet-go').textContent='닫기';MODE='done';$('sheet').hidden=false;return}
-    if(mode==='worry'){$('sheet-who').innerHTML='<span class="mail"><b>From.</b> '+esc(ID.nick)+'<button type="button" class="linkbtn" id="sheet-reset">내 아이디가 아니라면!</button></span><span class="mail"><b>To.</b> 헬리</span>';$('sheet-title').textContent='고민을 부탁해 💌';f='<div class="sub" style="font-size:12.5px">한 주에 1번씩 보낼 수 있어요. 다른 사람은 볼 수 없어요.</div><label>고민 카테고리<select id="f-wcat"><option value="">선택</option>'+["계정 주제","프로필","릴스 주제","후킹","대본","촬영","편집","조회수 정체","팔로워 전환","찐팬","멘탈·동기부여","수익화","멤버십","기타"].map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></label><label>고민 내용<textarea id="f-wtext" maxlength="500" rows="5" placeholder="지금 막힌 부분을 구체적으로 적어주세요 (10~500자)"></textarea></label>'+field('f-wlink','관련 링크 (선택)','type="url" inputmode="url" placeholder="고민하는 릴스나 계정 링크"')+'<label>이미 해본 것 (선택)<textarea id="f-wtried" maxlength="300" rows="2" placeholder="예: 후킹을 바꿔봤는데 3초 이탈률이 그대로예요"></textarea></label><label class="chk"><input type="checkbox" id="f-wok"> 제 계정을 피드백 사례로 활용해도 괜찮아요!</label>'}
+  var f='';say('');$('sheet-2').hidden=true;$('sheet-go').disabled=false;$('sheet-go').hidden=false;
+  if(!ID){MODE='who:'+mode;$('sheet-title').textContent='내 페이지 열기';$('sheet-who').textContent='신청서에 적은 휴대폰 번호 뒷자리 4개를 입력해 주세요. 한 번만 하면 이 폰에 기억돼요.';
+    f=field('f-l4','휴대폰 뒷자리 4개','type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="예: 1234"')+'<div id="f-who"></div>';$('sheet-go').textContent='확인'}
+  else{MODE=mode;$('sheet-who').innerHTML=esc(ID.nick)+' 님으로 제출해요 · <button type="button" class="linkbtn" id="sheet-reset">내가 아니라면!</button>';$('sheet-go').textContent='제출';
+    if(mode==='cert'){$('sheet-title').textContent='릴스 출석체크';f=field('f-link','업로드한 릴스 링크','type="text" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="인스타에서 공유 → 링크 복사 → 붙여넣기"')}
+    if(mode==='ig'){$('sheet-title').textContent='프로필 등록하기';var me0=M.filter(function(x){return x.nick===ID.nick})[0]||{};f='<div class="note"><b>🔓 계정을 꼭 "공개"로 해주세요!</b><span>비공개면 내 릴스 조회수가 집계되지 않아요.</span></div>'+field('f-ig','인스타그램 아이디','type="text" autocapitalize="off" autocomplete="off" placeholder="@ 없이 아이디만"')+'<label>계정 카테고리<select id="f-cat"><option value="">선택</option>'+D.cats.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></label>'+field('f-fol','지금 팔로워 수','type="number" inputmode="numeric" min="0" placeholder="새 계정이면 0"')}
+    if(mode==='worry'&&get('rc-worry')===D.cur+':'+ID.id){$('sheet-title').textContent='고민을 부탁해 💌';$('sheet-fields').innerHTML='';say('고민은 한 주에 1번까지 보낼 수 있어요.\n다음 주 월요일에 다시 보내주세요 😊',1);$('sheet-go').textContent='닫기';MODE='done';$('sheet').hidden=false;return}
+    if(mode==='worry'){$('sheet-who').innerHTML='<span class="mail"><b>From.</b> '+esc(ID.nick)+'<button type="button" class="linkbtn" id="sheet-reset">내가 아니라면!</button></span><span class="mail"><b>To.</b> 헬리</span>';$('sheet-title').textContent='고민을 부탁해 💌';f='<div class="sub" style="font-size:12.5px">한 주에 1번씩 보낼 수 있어요. 다른 사람은 볼 수 없어요.</div><label>고민 카테고리<select id="f-wcat"><option value="">선택</option>'+["계정 주제","프로필","릴스 주제","후킹","대본","촬영","편집","조회수 정체","팔로워 전환","찐팬","멘탈·동기부여","수익화","멤버십","기타"].map(function(c){return '<option>'+c+'</option>'}).join('')+'</select></label><label>고민 내용<textarea id="f-wtext" maxlength="500" rows="5" placeholder="지금 막힌 부분을 구체적으로 적어주세요 (10~500자)"></textarea></label>'+field('f-wlink','관련 링크 (선택)','type="text" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="고민하는 릴스나 계정 링크"')+'<label>이미 해본 것 (선택)<textarea id="f-wtried" maxlength="300" rows="2" placeholder="예: 후킹을 바꿔봤는데 3초 이탈률이 그대로예요"></textarea></label><label class="chk"><input type="checkbox" id="f-wok"> 제 계정을 피드백 사례로 활용해도 괜찮아요!</label>'}
     if(mode==='views'){$('sheet-title').textContent='조회수 입력';f='<div class="sub">'+D.next.from+' ~ '+D.next.to+'에 올린 릴스의 조회수를 모두 더해서 적어주세요.</div>'+field('f-views','조회수 합계','type="number" inputmode="numeric" min="0" placeholder="예: 48200"')+field('f-fol','현재 팔로워 수','type="number" inputmode="numeric" min="0" placeholder="예: 3100"')}
   }
   $('sheet-fields').innerHTML=f;$('sheet').hidden=false;
+  if(MODE==='ig'){$('sheet-go').textContent='다음';if(me0.reg&&me0.ig)$('f-ig').value=me0.ig;if(me0.cat&&me0.reg)$('f-cat').value=me0.cat;if(me0.reg)$('f-fol').value=me0.startFol}
+  if(MODE==='cert')$('sheet-go').textContent='다음';
 }
+function party(){var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,b=document.createElement('div');b.className='party'+(calm?' calm':'');b.setAttribute('aria-hidden','true');b.innerHTML='<div class="sky"><canvas></canvas></div><img class="stamp" alt="" src="'+(window.STAMP||'stamp.webp')+'">';document.body.appendChild(b);
+  if(!calm){var W=innerWidth,H=innerHeight;fire(b.querySelector('canvas'),W/2,H*.4,[[0.0,.5,.4,680,'G'],[0.08,.16,.2,400,'V'],[0.14,.86,.26,420,'R'],[0.22,.2,.66,430,'R'],[0.27,.82,.7,440,'V'],[0.34,.5,.13,480,'G'],[0.43,.12,.42,390,'V'],[0.49,.9,.46,400,'R'],[0.55,.5,.62,660,'G'],[0.63,.26,.16,380,'R'],[0.68,.76,.14,390,'V']],1.55)}
+  setTimeout(function(){b.remove()},1500)}
+var GUIDE='https://app.notion.com/p/4330e463d24281a1bfa3f810378d5e42';
+var HELP={
+ me0:['내 준비 현황',['D-숫자는 첫 릴스를 올리는 날까지 남은 날이에요.','프로필을 등록하면 준비 끝이에요.','1/18 전에 올린 릴스도 달성률에는 들어가요. 릴스 점수는 1월 셋째 주(1/18)부터 올라갑니다.','이번 주 내 할 일을 누르면 지금 해야 할 일이 보여요.','내 점수를 누르면 무엇으로 받았는지 볼 수 있어요.']],
+ me:['이번 주 내 달성률',['한 주에 릴스 2개가 목표예요.','1개 올리면 50%, 2개 올리면 100%예요.','월요일마다 새로 시작해요.','이번 주 내 할 일을 누르면 해야 할 일이 보여요.','릴스 1개에 5점, 한 주에 15점까지 받을 수 있어요.','누적 점수를 누르면 내역을 볼 수 있어요.']],
+ prep:['프로필 등록한 룸메이트',['프로필 등록을 끝낸 룸메이트 수예요.','계정이 이미 있어도 등록해야 숫자에 들어가요.']],
+ team:['우리 기수 달성률',['룸메이트 전체의 이번 주 달성률을 평균 낸 숫자예요.','1개 올린 사람은 50%, 2개 이상은 100%, 안 올린 사람은 0%로 계산해요.','터진 릴스 조회수는 1만 회를 넘긴 릴스만 더한 숫자예요.']],
+ plan:['이렇게 진행돼요',['1주차에는 계정 주제를 정해요.','2주차에는 프로필을 세팅해요.','3주차부터 매주 릴스를 2개씩 올려요.']],
+ today:['오늘 릴스 올린 사람',['오늘 릴스 출석체크를 한 룸메이트예요.','자정이 지나면 새로 시작해요.','🔥는 이번 주에 릴스를 3개 이상 올린 룸메이트예요.']],
+ top:['순위',['점수: 지금까지 모은 점수예요. 점수가 같으면 순위도 같고, 먼저 채운 사람이 위에 보여요.','주간 조회수: 2주 전에 올린 릴스의 조회수 순위예요. 조회수가 쌓일 시간을 주고 비교해서, 무슨 요일에 올려도 괜찮아요.','팔로워 증가: 프로필을 등록한 뒤 늘어난 팔로워 수예요. 릴스를 올릴 때마다 업데이트돼요.']],
+ weeks:['주차별 달성률',['막대는 그 주에 올라온 릴스 개수예요.','%는 룸메이트 전체의 달성률이에요.']],
+ reels:['룸메이트 릴스 모아보기',['조회수 1만 회를 넘긴 룸메이트 릴스만 모았어요.','조회수, 기간, 카테고리로 골라볼 수 있어요.','인스타에서 밖으로 보여주지 않는 릴스는 인스타에서 보기를 누르면 볼 수 있어요.']],
+ myl:['내가 올린 릴스',['올린 지 5일이 지나면 조회수 적기 버튼이 자동으로 생겨요.','1만 회를 넘은 릴스만 적으면 돼요.','조회수는 나중에 고칠 수 있어요.','지웠다가 다시 올리면 처음 올린 날로 기록돼요.']],
+ cert:['',['인스타에서 내 릴스를 열어요.','공유 버튼을 누르고 링크 복사를 눌러요.','여기에 붙여넣어요.','같은 릴스는 한 번만 올릴 수 있어요.']],
+ ig:['',['아이디는 @ 없이 적어요.','비즈니스 계정은 비공개가 없어서 따로 바꿀 게 없어요.','아이디는 나중에 바꿀 수 있어요.']],
+ worry:['',['한 주에 1번 보낼 수 있어요.','헬리만 볼 수 있어요.','상황을 자세히 적을수록 좋아요.']],
+ rv:['',['인스타에서 내 릴스를 열면 조회수가 보여요.','3.6만이나 36000처럼 적으면 돼요.']]};
+function hl(k){return '<ul class="hl">'+HELP[k][1].map(function(t){return '<li>'+t.replace(/^([^:]{1,8}): /,'<b>$1</b> ')+'</li>'}).join('')+'</ul>'}
+function openHelp(k){if(k==='me'&&(D.cur<D.upW||!D.started))k='me0';MODE='done';$('sheet-title').textContent=HELP[k][0];$('sheet-who').textContent='';$('sheet-2').hidden=true;$('sheet-go').hidden=false;$('sheet-go').disabled=false;$('sheet-go').textContent='알겠어요';$('sheet-fields').innerHTML=hl(k)+'<a class="hg" target="_blank" rel="noopener" href="'+GUIDE+'">이용 가이드 전체 보기 ↗</a>';say('');$('sheet').hidden=false}
+$('sheet-q').addEventListener('click',function(){var o=$('sheet-hp');if(!o.hidden){o.hidden=true;return}o.innerHTML=hl(MODE);o.hidden=false});
+new MutationObserver(function(){var on=!!HELP[MODE]&&!HELP[MODE][0]&&!!ID;$('sheet-q').hidden=!on;$('sheet-hp').hidden=true}).observe($('sheet-title'),{childList:true,characterData:true,subtree:true});
+function openLog(){MODE='done';$('sheet-title').textContent='내 점수 내역';$('sheet-who').textContent='';$('sheet-2').hidden=true;$('sheet-go').hidden=false;$('sheet-go').disabled=false;$('sheet-go').textContent='닫기';$('sheet-fields').innerHTML='<p class="sub">불러오는 중이에요</p>';say('');$('sheet').hidden=false;
+  post({a:'log'},function(r){if(MODE!=='done')return;if(!r||!r.ok){$('sheet-fields').innerHTML='';say('불러오지 못했어요. 다시 눌러주세요.',1);return}
+    $('sheet-fields').innerHTML='<div class="lgt"><span>모두 합쳐서</span><b class="num">'+fmt(r.total)+'<small>점</small></b></div><ul class="lg">'+r.list.map(function(x){return '<li><div><b>'+esc(x.t)+'</b>'+(x.n?'<span>'+esc(x.n)+'</span>':'')+'</div><em class="num'+(x.p<0?' mi':x.p?'':' ze')+'">'+(x.p>0?'+':'')+x.p+'점</em></li>'}).join('')+'</ul><p class="sub" style="margin:0;font-size:12.5px">릴스 1개에 5점, 한 주에 15점까지 받을 수 있어요.</p>'})}
+function second(t){$('sheet-2').textContent=t;$('sheet-2').hidden=false}
+function noEmb(k){return '<div class="noemb"><span>영상 미리보기가<br>안 되는 릴스예요</span><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/'+encodeURIComponent(k)+'/">인스타에서 보기 ↗</a></div>'}
+function lookHtml(k,ne,u){return ne?'<div class="look">'+noEmb(k)+'</div>':'<div class="look">'+(window.LOOK?LOOK(u):'<iframe scrolling="no" src="https://www.instagram.com/reel/'+encodeURIComponent(k)+'/embed/" title="올릴 릴스"></iframe>')+'</div>'}
+function confirmIg(o){DRAFT=o;MODE='ig2';$('sheet-title').textContent='이 계정이 맞나요?';$('sheet-who').textContent='';$('sheet-fields').innerHTML='<div class="cf"><span class="idn">@'+esc(o.ig)+'</span>버튼을 눌러 내 계정이 열리는지 확인해 주세요.<br>안 열리면 아이디에 오타가 있는 거예요.</div><a class="btn2" target="_blank" rel="noopener" href="https://www.instagram.com/'+encodeURIComponent(o.ig)+'/">인스타에서 확인하기 ↗</a>';$('sheet-go').textContent='네, 맞아요';second('아이디 다시 적기');say('')}
+function confirmCert(o,k,ne){DRAFT=o;MODE='cert2';$('sheet-title').textContent='이 릴스가 맞나요?';$('sheet-fields').innerHTML=lookHtml(k,ne,o.link)+'<div class="cf">내 계정에 올린 릴스만 인정돼요.<br><b>다른 사람 릴스나 가짜 링크는 불이익(-10점)이 있어요.</b></div>';$('sheet-go').textContent='네, 제 릴스예요';second('링크 다시 넣기');say('')}
+function askFol(){MODE='fol';$('sheet-title').textContent='인증 완료! 🎉';$('sheet-who').textContent='';$('sheet-fields').innerHTML='<div class="cf">지금 일시적으로 팔로워 집계가 안 돼요.<br>오늘은 직접 입력해주세요!</div>'+field('f-fol2','지금 팔로워 수','type="text" inputmode="numeric" autocomplete="off" placeholder="예: 320"');$('sheet-go').textContent='저장';$('sheet-2').hidden=true;say('')}
+function openRv(k){var x=MINE.list.filter(function(r){return r.k===k})[0];if(!x)return;RV=x;MODE='rv';$('sheet-title').textContent=x.v?'조회수 수정하기':'조회수 적기';$('sheet-who').textContent=md(x.d)+'에 올린 릴스';$('sheet-fields').innerHTML=lookHtml(k,x.ne,x.u)+field('f-rv','지금 조회수','type="text" inputmode="text" autocomplete="off" placeholder="예: 3.6만 또는 36000"')+'<div class="cf" style="font-size:13.5px">'+(x.v?'지금은 '+man(x.v)+'회로 적혀 있어요.':'<b>1만 회 이상인 릴스만 적어주세요.</b><br>더 오르면 나중에 고칠 수 있어요.')+'<br><b>실제와 다르게 적으면 불이익(-10점)이 있어요.</b></div>';$('sheet-go').hidden=false;$('sheet-go').disabled=false;$('sheet-go').textContent=x.v?'수정하기':'올리기';$('sheet-2').hidden=true;say('');$('sheet').hidden=false}
+var DELK='';
+function drawMyl(){var el=$('myl'),L=MINE&&MINE.list||[];el.hidden=!L.length;if(!L.length)return;if(TOMYL){TOMYL=0;setTimeout(function(){el.scrollIntoView({block:'start'})},60)}
+  el.innerHTML='<h2 style="margin:0 0 4px">내가 올린 릴스<button type="button" class="qb" data-h="myl" aria-label="도움말">?</button></h2><p class="sub" style="margin:0 0 10px;line-height:1.5">올린 지 5일이 지나면 조회수 적기 버튼이 생겨요.<br><b>1만 회 이상인 릴스만 적어주세요!</b><br>주간 조회수 성적과 모아보기에 올라가요.</p>'+L.slice().reverse().map(function(r){var a=dnum(MINE.today)-dnum(r.d),dl=13-(((dnum(r.d)-dnum(MINE.start))%7+7)%7),dd=new Date((dnum(r.d)+5)*864e5),de=new Date((dnum(r.d)+7)*864e5),D2=function(x){return (x.getUTCMonth()+1)+'/'+x.getUTCDate()};
+    if(DELK===r.k)return '<div class="mr mq"><p><b>이 릴스를 정말 지울까요?</b>지우면 그 주 달성률과 점수에서도 빠져요.'+(r.v?'<br>룸메이트 릴스 모아보기에서도 내려가요.':'')+'<br>인스타에 올린 릴스는 그대로 있어요.</p><div class="mb"><button type="button" class="dn">아니요</button><button type="button" class="dy" data-k="'+esc(r.k)+'">네, 지울게요</button></div></div>';return '<div class="mr"><div><b><a target="_blank" rel="noopener" href="'+esc(r.u||'https://www.instagram.com/reel/'+r.k+'/')+'">'+md(r.d)+' 릴스 <i>보기 ↗</i></a></b><span>'+(r.v?'모아보기에 올라갔어요':a>=5?(r.d>=D.upDay&&a<=dl?'1만 회를 넘었다면 '+D2(new Date((dnum(r.d)+dl)*864e5))+'(일)까지 적어주세요':'지금 적으면 모아보기에만 올라가요'):D2(dd)+'부터 조회수를 적을 수 있어요')+'</span></div>'+(r.v?'<b class="vv num">'+man(r.v)+'회</b>':a<5?'<button type="button" class="dl" data-k="'+esc(r.k)+'">지우기</button>':'')+'</div>'+(a>=5||r.v?'<div class="ma"><button type="button" class="'+(r.v?'rve':'rvb')+'" data-k="'+esc(r.k)+'">조회수 '+(r.v?'수정하기':'적기')+'</button><button type="button" class="dl" data-k="'+esc(r.k)+'">지우기</button></div>':'')}).join('')}
+$('myl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-k');if(b.className==='rvb'||b.className==='rve'){openRv(k);return}
+  if(b.className==='dl'){DELK=k;drawMyl();return}if(b.className==='dn'){DELK='';drawMyl();return}b.disabled=true;DELK='';post({a:'del',k:k},function(){MINE=null;refresh();loadMine()})});
+$('sheet-2').addEventListener('click',function(){var d=DRAFT;if(MODE==='ig2'){openSheet('ig');$('f-ig').value=d.ig;$('f-cat').value=d.cat;$('f-fol').value=d.fol}else if(MODE==='cert2')openSheet('cert')});
 $('b-cert').addEventListener('click',function(){openSheet('cert')});
-$('b-ref').addEventListener('click',function(){openSheet('ref')});
 $('l-worry').addEventListener('click',function(){openSheet('worry')});
 $('views-btn').addEventListener('click',function(){openSheet('views')});
-$('sheet-x').addEventListener('click',function(){$('sheet').hidden=true});
-$('sheet').addEventListener('click',function(e){if(e.target.id==='sheet-reset'){ID=null;set('rc-id','null');openSheet(MODE)}});
+function unparty(){document.querySelectorAll('.party').forEach(function(x){x.remove()})}
+$('sheet-x').addEventListener('click',function(){$('sheet').hidden=true;unparty();if(F50){var fg=F50;F50=null;cheer(fg)}});
+$('sheet').addEventListener('click',function(e){var w=e.target.closest('.who-b');if(w){ID={id:w.getAttribute('data-id'),nick:w.getAttribute('data-n')};set('rc-id',JSON.stringify(ID));set('rc-me',ID.nick);MINE=null;var nx=MODE.split(':')[1];drawMe();if(nx==='none')$('sheet').hidden=true;else openSheet(nx);hello();return}if(e.target.id==='sheet-reset'){ID=null;set('rc-id','null');openSheet(MODE)}});
 $('sheet-form').addEventListener('submit',function(e){e.preventDefault();
-  if(MODE==='done'){$('sheet').hidden=true;return}
+  if(MODE==='done'){$('sheet').hidden=true;unparty();return}
   var go=$('sheet-go'),val=function(id){var x=$(id);return x?x.value.trim():''};
   go.disabled=true;say('보내는 중이에요');
-  if(!ID){var ig=val('f-ig'),next=MODE.split(':')[1];if(!ig){say('인스타그램 아이디를 입력해 주세요.',1);go.disabled=false;return}
-    post({a:'who',ig:ig},function(r){go.disabled=false;if(!r.ok){say(r.msg||'확인이 안 됐어요.',1);return}
-      ID={ig:ig,nick:r.nick};set('rc-id',JSON.stringify(ID));set('rc-me',r.nick);drawMe();if(next==='none'){$('sheet').hidden=true;return}openSheet(next);say(r.nick+' 님 확인됐어요. 이어서 제출해 주세요.')});return}
+  if(!ID){var l4=val('f-l4');if(!/^\d{4}$/.test(l4)){say('숫자 4개를 입력해 주세요.',1);go.disabled=false;return}
+    post({a:'find',l4:l4},function(r){go.disabled=false;if(!r.ok||!r.list.length){say(r.msg||'닉네임 뒤 숫자 말고,\n실제 휴대폰 번호 뒷자리 4개를 넣어주세요.',1);return}
+      say('');go.hidden=true;$('f-who').innerHTML='<p class="who-q">'+(r.list.length>1?'뒷자리가 같은 룸메이트가 있어요. 내 닉네임을 골라주세요.':'이 닉네임이 맞나요?')+'</p>'+r.list.map(function(x){return '<button type="button" class="who-b" data-id="'+esc(x.id)+'" data-n="'+esc(x.nick)+'">'+esc(x.nick)+(r.list.length>1?'':'<span>네, 맞아요</span>')+'</button>'}).join('')});return}
   var o={a:MODE};
-  if(MODE==='cert')o.link=val('f-link');
-  if(MODE==='ref'){o.link=val('f-link');o.date=val('f-date');o.cat=val('f-cat');o.v=pv(val('f-v'));if(o.v===null){say('오늘 자 조회수를 숫자로 입력해주세요. 예: 12.5만',1);go.disabled=false;return}}
+  if(MODE==='cert'){var lk=/(?:https?:\/\/)?(?:www\.)?instagram\.com\/[^\s]+/i.exec(val('f-link'));if(!lk){say(val('f-link')?'인스타그램 릴스 링크만 올릴 수 있어요.':'릴스 링크를 붙여넣어 주세요.',1);go.disabled=false;return}o.link=lk[0].replace(/^(https?:\/\/)?/i,'https://')}
+  if(MODE==='ig'){o.ig=val('f-ig').replace(/^@/,'');o.cat=val('f-cat');o.fol=val('f-fol');if(!/^[A-Za-z0-9._]{2,30}$/.test(o.ig)||!o.cat||o.fol===''){say('아이디, 카테고리, 팔로워 수를 모두 적어주세요.',1);go.disabled=false;return}}
   if(MODE==='views'){o.views=val('f-views');o.fol=val('f-fol')}
   if(MODE==='worry'){o.cat=val('f-wcat');o.text=val('f-wtext');o.link=val('f-wlink');o.tried=val('f-wtried');o.ok=$('f-wok').checked;if(!o.cat){say('고민 카테고리를 선택해 주세요.',1);go.disabled=false;return}if(o.text.length<10){say('고민 내용을 10자 이상 적어주세요.',1);go.disabled=false;return}if(!o.ok){say('맨 아래 체크박스에 동의해야 보낼 수 있어요.',1);go.disabled=false;return}}
-  post(o,function(r){go.disabled=false;say(r.msg||(r.ok?'완료!':'다시 시도해 주세요.'),!r.ok);
+  if(MODE==='ig'){go.disabled=false;confirmIg(o);return}
+  if(MODE==='cert'){post({a:'look',link:o.link},function(r){go.disabled=false;if(!r.ok){say(r.msg,1);return}confirmCert(o,r.k,r.ne)});return}
+  if(MODE==='ig2'||MODE==='cert2')o=DRAFT;
+  if(MODE==='fol'){var fv=pv(val('f-fol2'));if(fv===null){go.disabled=false;say('숫자로 적어주세요.',1);return}o={a:'fol',fol:fv}}
+  if(MODE==='rv'){var rv=pv(val('f-rv'));go.disabled=false;if(rv===null){say('3.6만 또는 36000처럼 적어주세요.',1);return}if(rv<1e4){say('조회수가 1만을 넘었을 때만 적을 수 있어요.',1);return}go.disabled=true;o={a:'rv',k:RV.k,v:rv}}
+  post(o,function(r){go.disabled=false;$('sheet-2').hidden=true;say(MODE==='cert2'&&r.ok&&D.cur<D.upW?r.msg+'\n릴스 점수는 1월 셋째 주('+md(D.upDay)+')부터 올라갑니다.':r.msg||(r.ok?'완료!':'다시 시도해 주세요.'),!r.ok);
     if(r.who===false){ID=null;set('rc-id','null')}
-    if(MODE==='worry'&&(r.ok||/한 주에 1번/.test(r.msg||''))){set('rc-worry',D.cur+':'+ID.ig);drawWB()}
-    if(r.ok){$('sheet-fields').innerHTML='';go.textContent='닫기';MODE='done';refresh()}});
+    if(MODE==='worry'&&(r.ok||/한 주에 1번/.test(r.msg||''))){set('rc-worry',D.cur+':'+ID.id);drawWB()}
+    if(r.ok&&MODE==='cert2'&&r.n===2){say(D.cur<D.upW?'릴스 2개를 모두 올렸어요.\n이번 주 100% 달성이에요!\n릴스 점수는 1월 셋째 주('+md(D.upDay)+')부터 올라갑니다.':'릴스 2개를 모두 올렸어요.\n이번 주 100% 달성이에요!');party()}
+    if(r.ok&&(MODE==='cert2'||MODE==='ig2')){$('sheet-title').textContent=MODE==='ig2'?'프로필 등록 완료':r.n===2?'이번 주 목표 달성! 🎉':'릴스 출석체크 완료';$('sheet-who').textContent=''}
+    if(r.ok&&MODE==='cert2'){if(r.n===1||r.n===3)F50={g:r.got||0,n:r.n};else if(r.got)say($('sheet-msg').textContent+'\n+'+r.got+'점 올라갔어요!')}
+    if(r.ok&&r.askFol){askFol();refresh();return}
+    if(r.ok&&F50&&(MODE==='cert2'||MODE==='fol')){var fg=F50;F50=null;MODE='done';$('sheet').hidden=true;refresh(function(){cheer(fg)});return}
+    if(r.ok){$('sheet-fields').innerHTML='';go.textContent='닫기';var rv1=MODE==='rv',g2=MODE==='ig2'&&r.got?r:null;MODE='done';if(g2)$('sheet').hidden=true;refresh(g2&&function(){hold(g2.pts-g2.got);fan([{t:'프로필 등록',from:g2.pts-g2.got,to:g2.pts}])});if(rv1){REELS=null;loadMine()}}});
 });
 
 $('gate-form').addEventListener('submit',function(e){e.preventDefault();CODE=$('gate-in').value.trim();if(CODE){$('gate-msg').textContent='불러오는 중이에요';load()}});
@@ -408,35 +553,34 @@ function fit(){var r=document.documentElement.style,hr=$('hero'),dk=document.que
 window.addEventListener('resize',fit);
 function pad(n){return (n<10?'0':'')+n}
 function loadMine(){
-  if(!ID){$('cal').innerHTML='<p class="sub">인스타 ID를 인증하면 내 업로드 달력이 보여요.</p>';return}
+  if(!ID){$('cal').innerHTML='<p class="sub">홈에서 내 페이지를 열면 업로드 달력이 보여요.</p>';return}
   if(MINE){drawCal();return}
   $('cal').innerHTML='<p class="sub">불러오는 중이에요</p>';
   post({a:'mine'},function(r){MINE=r&&r.ok?r:null;drawCal()});
 }
 function pv(s){s=String(s).replace(/[,\s회]/g,'');var m=s.match(/^(\d+(?:\.\d+)?)(만|천|k|K)?$/);if(!m)return null;var n=parseFloat(m[1])*(m[2]==='만'?10000:m[2]?1000:1);return Math.round(n)}
-function igDate(u){var k=code(u);if(!k||k.length<10||k.length>12)return '';var A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',id=0n;for(var i=0;i<k.length;i++){var p=A.indexOf(k[i]);if(p<0)return '';id=id*64n+BigInt(p)}var ms=Number(id>>23n)+1314220021721;if(ms<1325376000000||ms>Date.now()+864e5)return '';return new Date(ms+9*3600000).toISOString().slice(0,10)}
-document.addEventListener('input',function(e){if(e.target.id==='f-link'&&MODE==='ref'){var d=igDate(e.target.value.trim()),f=$('f-date');if(d&&f){f.value=d;var h=$('f-date-h');if(h)h.textContent='링크에서 날짜를 자동으로 채웠어요. 다르면 고쳐주세요.'}}});
 var TT='pts',RT='pts';
 function dnum(s){var p=String(s).split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])/864e5}
-var TTL={pts:'누적 점수',views:'조회수',fol:'팔로워 증가'};
+function vwk(){return '<span class="vw num">'+(D.vw||'')+'</span>'}
+var TTL={pts:'누적 점수',views:'주간 조회수 성적',fol:'팔로워 증가'};
 function waitHtml(){var left=D.first&&D.todayY?dnum(D.first)-dnum(D.todayY):null;return '<li class="top-wait" style="display:block">첫 조회수 발표는 '+(D.first?md(D.first):'첫 입력일')+'이에요'+(left!=null&&left>0?'<b class="num">D-'+left+'</b>':'')+'</li>'}
 function rows(tab,cat,n){
   var f=function(m){return cat==='전체'||m.cat===cat};
-  if(tab==='pts')return R.filter(f).slice(0,n).map(li).join('')||empty('아직 없어요');
-  if(!D.rinfo)return waitHtml();
-  var L=tab==='views'?M.filter(function(m){return f(m)&&m.views!=null}).sort(function(a,b){return b.views-a.views}).map(function(m){return {m:m,v:man(m.views)+'회'}})
+  if(tab==='pts'){var A=R.filter(f),z=A[n-1],e=z?A.filter(function(x){return x.pts===z.pts}).length-A.slice(0,n).filter(function(x){return x.pts===z.pts}).length:0;return (A.slice(0,n).map(function(m,i){return li(m,i,A)}).join('')||empty('아직 없어요'))+(e?'<li class="tmore">같은 '+(A.findIndex(function(x){return x.pts===z.pts})+1)+'위가 '+fmt(e)+'명 더 있어요</li>':'')}
+  if(D.cur<D.upW)return empty('릴스를 올리기 시작하면 보여요');
+  var L=tab==='views'?M.filter(function(m){return f(m)&&m.best}).sort(function(a,b){return b.best-a.best}).map(function(m){return {m:m,v:man(m.best)+'회'}})
     :M.filter(function(m){return f(m)&&m.fol!=null&&m.startFol!=null}).map(function(m){return {m:m,g:m.fol-m.startFol}}).sort(function(a,b){return b.g-a.g}).map(function(x){return {m:x.m,v:(x.g>=0?'+':'')+fmt(x.g)+'명'}});
-  return L.slice(0,n).map(function(x,i){return '<li><span class="rk num">'+(i+1)+'</span><span class="rn">'+label(x.m)+'</span><span class="rp num">'+x.v+'</span></li>'}).join('')||empty('아직 입력한 멤버가 없어요');
+  return L.slice(0,n).map(function(x,i){return '<li><span class="rk num">'+(i+1)+'</span><span class="rn">'+label(x.m)+'</span><span class="rp num">'+x.v+'</span></li>'}).join('')||empty(tab==='views'?(D.vw?'이 주에는 1만 회를 넘은 릴스가 없어요':'첫 성적은 '+(D.vfirst||'')+'에 나와요'):'아직 늘어난 기록이 없어요');
 }
-function noteHtml(tab){if(tab==='pts'||!D.rinfo)return '';return (tab==='fol'?'':D.rinfo.from+' ~ '+D.rinfo.to+' 업로드 기준<br>')+'멤버가 직접 입력한 값이에요'}
+function noteHtml(tab){return tab==='pts'?'':tab==='fol'?'<span class="must"><b>릴스를 안 올리면 팔로워 수 업뎃이 멈춰요.</b></span>':'2주 전에 올린 릴스의 조회수 순위예요<br>월요일마다 바뀌어요'}
 function press(el,tab){[].forEach.call(el.children,function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-tt')===tab))})}
 function drawTop(){
-  press($('ttabs'),TT);$('top-title').textContent=TTL[TT]+' TOP 3';
+  press($('ttabs'),TT);$('top-title').innerHTML=TT==='views'?vwk()+'주간 조회수 성적':TTL[TT]+' TOP 3';
   $('top3').innerHTML=rows(TT,'전체',3);var nt=noteHtml(TT);$('top-note').innerHTML=nt;$('top-note').hidden=!nt;
 }
 $('ttabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;TT=b.getAttribute('data-tt');drawTop()});
 $('rtabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;RT=b.getAttribute('data-tt');drawRank()});
-function drawWB(){var b=$('wbadge');if(!b||!D)return;b.hidden=!!(ID&&get('rc-worry')===D.cur+':'+ID.ig)}
+function drawWB(){var b=$('wbadge');if(!b||!D)return;b.hidden=!!(ID&&get('rc-worry')===D.cur+':'+ID.id)}
 function drawBan(){drawWB();
   var el=$('vban'),r=D.rinfo,on=r&&D.todayY&&(PV==='banner'||(dnum(D.todayY)-dnum(r.day)>=0&&dnum(D.todayY)-dnum(r.day)<=2));
   if(!on){el.hidden=true;return}
@@ -444,22 +588,23 @@ function drawBan(){drawWB();
   el.innerHTML='<span>🏆 '+r.to.split('/')[0]+'월 조회수 TOP 3 발표!<br><em>'+esc(top.nick)+'</em> 님 '+man(top.views)+'회</span><b>→</b>';el.hidden=false;
 }
 $('vban').addEventListener('click',function(){TT='views';drawTop();$('top-card').scrollIntoView({behavior:'smooth',block:'center'})});
-function drawCal(){
+function drawCal(){drawMyl();
   if(!MINE){$('cal').innerHTML='<p class="sub">불러오지 못했어요. 새로고침해 주세요.</p>';return}
-  var cR={},cF={};MINE.reels.forEach(function(d){cR[d]=(cR[d]||0)+1});MINE.refs.forEach(function(d){cF[d]=(cF[d]||0)+1});
-  var DAY=864e5,s=MINE.start.split('-'),S=Date.UTC(+s[0],+s[1]-1,+s[2]),E=S+(13*7-1)*DAY,iso=function(x){return new Date(x).toISOString().slice(0,10)};
+  var cR={};MINE.reels.forEach(function(d){cR[d]=(cR[d]||0)+1});
+  var DAY=864e5,s=MINE.start.split('-'),S=Date.UTC(+s[0],+s[1]-1,+s[2]),E=Math.min(S+(13*7-1)*DAY,Date.UTC(2027,2,31)),iso=function(x){return new Date(x).toISOString().slice(0,10)};
   var y=+s[0],mo=+s[1],ey=y+Math.floor((mo+1)/12),em=(mo+1)%12+1,out='<p class="sub cal-range">멤버십 기간 '+md(MINE.start)+' ~ '+md(iso(E))+'</p>';
   while(y<ey||(y===ey&&mo<=em)){
-    var A=Math.max(Date.UTC(y,mo-1,1),S),B=Math.min(Date.UTC(y,mo,0),E),nr=0,nf=0,cells='';
-    for(var x=A;x<=B;x+=DAY){var k=iso(x);nr+=cR[k]||0;nf+=cF[k]||0;cells+='<span class="dc'+(k===MINE.today?' td':'')+(k>MINE.today?' off':'')+'"><em'+(cR[k]?' class="on"':'')+'>'+new Date(x).getUTCDate()+'</em>'+(cF[k]?'<span class="dots">'+'<i></i>'.repeat(Math.min(cF[k],3))+'</span>':'')+'</span>'}
-    var lead=(new Date(A).getUTCDay()+6)%7,g='<div class="mon"><b>'+y+'년 '+mo+'월<small>릴스 '+nr+'개 · 레퍼런스 '+nf+'개</small></b><div class="cal-g">'+['월','화','수','목','금','토','일'].map(function(w){return '<span class="wd">'+w+'</span>'}).join('');
+    var A=Math.max(Date.UTC(y,mo-1,1),S),B=Math.min(Date.UTC(y,mo,0),E),nr=0,cells='';
+    for(var x=A;x<=B;x+=DAY){var k=iso(x);nr+=cR[k]||0;cells+='<span class="dc'+(k===MINE.today?' td':'')+(k>MINE.today?' off':'')+'"><em'+(cR[k]?' class="on"':'')+'>'+new Date(x).getUTCDate()+'</em>'+'</span>'}
+    var lead=(new Date(A).getUTCDay()+6)%7,g='<div class="mon"><b>'+y+'년 '+mo+'월<small>릴스 '+nr+'개</small></b><div class="cal-g">'+['월','화','수','목','금','토','일'].map(function(w){return '<span class="wd">'+w+'</span>'}).join('');
     for(var i=0;i<lead;i++)g+='<span></span>';
     out+=g+cells+'</div></div>';mo++;if(mo>12){mo=1;y++}
   }
   $('cal').innerHTML=out;
 }
-if(PV==='gate')ask('멤버 전용 페이지에요.\n비밀코드를 입력해주세요. 🪄✨');else if(CODE){try{var c0=JSON.parse(get('rc-data')||'null');if(c0&&c0.ok)show(c0)}catch(e){}load()}else ask('멤버 전용 페이지에요.\n비밀코드를 입력해주세요. 🪄✨');
+if(PV==='gate')ask('멤버 전용 페이지예요.\n입장코드를 입력해주세요. 🪄✨');else if(CODE){try{var c0=JSON.parse(get('rc-data')||'null');if(c0&&c0.ok)show(c0)}catch(e){}load()}else ask('멤버 전용 페이지예요.\n입장코드를 입력해주세요. 🪄✨');
 route();
+if(TEST){$('tb').hidden=false;if(!get('day'))set('day','2027-01-04');$('tb-d').value=get('day');$('tb-d').addEventListener('change',function(){if(!this.value)return;set('day',this.value);set('rc-data','');location.hash='';location.reload()});$('tb-x').addEventListener('click',function(){var go=function(){['rc-id','rc-me','rc-hi','rc-code','rc-data','rc-worry','rc-nd','rc-ck-topic','rc-ck-pro'].forEach(function(k){try{localStorage.removeItem(PRE+k)}catch(e){}});location.hash='';location.reload()};$('tb-x').disabled=true;if(ID)post({a:'reset'},go);else go()})}
 </script>
 </body>
 </html>
