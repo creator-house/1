@@ -368,7 +368,7 @@ function prepMe(m,C){
   $('me-name').innerHTML=esc(m.nick)+(m.fire?' '+FLAME:'');
   $('ring-p').setAttribute('stroke-dasharray',(C*Math.max(.04,1-n/14))+' '+C);$('ring-p').style.opacity=1;$('ring-n').innerHTML='<i class="dd">D-'+n+'</i>';$('ring-u').textContent='';$('ring-l').textContent='첫 릴스까지';$('ring-n').parentNode.style.fontSize='';
   if(c){$('ring-p').setAttribute('stroke-dasharray',(C*c/2)+' '+C);$('ring-n').textContent=c*50;$('ring-n').parentNode.style.fontSize=c===2?'29px':'';$('ring-u').textContent='%';$('ring-l').textContent='릴스 '+c+'/2개'}
-  $('prep-stats').innerHTML='<div class="stat ptrow" role="button" tabindex="0"><span>내 점수 <u>내역 보기 ›</u></span><b class="num ptn" id="pt">'+(m.pts||0)+'<small>점</small></b></div><div class="stat"><span>이번 주</span><b class="ps">'+PLAN[Math.max(1,D.cur)-1][1]+'</b></div><div class="stat"><span>내 계정</span><b class="ps">'+(m.reg?'@'+esc(m.ig):'등록 전')+'</b></div>'+(m.reg?'<div class="stat"><span>준비</span><b class="ps ok">완료 ✓ <button type="button" class="ps-ed" id="ig-ed">아이디 바꾸기</button></b></div>':'<button type="button" class="ps-btn" id="ig-btn">프로필 등록하기 <em>+2점</em></button>');
+  $('prep-stats').innerHTML='<div class="stat ptrow" role="button" tabindex="0"><span>내 점수 <u>내역 보기 ›</u></span><b class="num ptn" id="pt">'+(m.pts||0)+'<small>점</small></b></div><div class="stat"><span>이번 주</span><b class="ps">'+PLAN[Math.max(1,D.cur)-1][1]+'</b></div><div class="stat"><span>내 계정</span><b class="ps">'+(m.reg?'@'+esc(m.ig):'등록 전')+'</b></div>'+folRow(m)+(m.reg?'<div class="stat"><span>준비</span><b class="ps ok">완료 ✓ <button type="button" class="ps-ed" id="ig-ed">아이디 바꾸기</button></b></div>':'<button type="button" class="ps-btn" id="ig-btn">프로필 등록하기 <em>+2점</em></button>');
 }
 var TD='';function todo(m){var pre=D.cur<D.upW||!D.started,L=[],sun=String(D.range).split(' ~ ')[1]||'일요일',due=m.due&&get('rc-nd')!==D.cur+'-'+m.due;
   $('due').hidden=!due;$('due').innerHTML='<span><b>조회수를 적을 수 있는 릴스 '+m.due+'개</b>1만 회 이상만 적어주세요</span><em>조회수 적기 ›</em>';
@@ -387,6 +387,8 @@ var NEEDF=0;function needF(){if(NEEDF&&$('sheet').hidden){NEEDF=0;askFol();$('sh
 function cheer(f){f.n===3?fan3(f.g):fan50(f.g)}
 /* 첫 릴스: 달성률 50% 자리에서 불꽃 */
 var F50=null;function fan50(got){location.hash='';window.scrollTo({top:0,behavior:'smooth'});$('ring-n').textContent=0;$('ring-p').style.opacity=0;setTimeout(function(){var q=document.querySelector('.ring').getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,b=document.createElement('div');drawMe();b.className='fan f50';b.setAttribute('role','status');b.innerHTML='<canvas></canvas><b class="num" style="left:'+Math.max(92,x)+'px;top:'+y+'px">50<small>%</small><i>'+(got?'+'+got+'점':'')+'</i></b>';document.body.appendChild(b);if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))fire(b.firstChild,x,y,null,1.55);setTimeout(function(){b.remove()},1500)},scrollY>8?420:40)}
+function folRow(m){return m.reg?'<div class="stat fol-r"><span>내 팔로워</span><b class="ps num">'+fmt(m.fol==null?m.startFol||0:m.fol)+'명 <button type="button" class="ps-ed" id="fol-ed">직접 고치기</button></b></div>':''}
+function editFol(){var m=curMe();if(!m)return;MODE='fol';$('sheet-title').textContent='내 팔로워 수 고치기';$('sheet-who').textContent='';$('sheet-fields').innerHTML='<div class="cf">지금 팔로워 수를 적어주세요.<br>보드도 2주에 한 번 자동으로 업데이트해요.</div>'+field('f-fol2','지금 팔로워 수','type="text" inputmode="numeric" autocomplete="off" placeholder="예: 320"')+'<button type="button" class="linkbtn" id="ig-ed">인스타 아이디가 바뀌었다면? 아이디 바꾸기</button>';$('sheet-go').textContent='저장';$('sheet-go').hidden=false;$('sheet-go').disabled=false;$('sheet-2').hidden=true;say('');$('sheet').hidden=false}
 function drawMe(){
   if(!$('me-box'))return;
   var s=PV==='guest'?'':get('rc-me'),m=null;M.forEach(function(x){if(x.nick===s)m=x});
@@ -394,6 +396,7 @@ function drawMe(){
   var C=2*Math.PI*52,c=Math.min(m.cur,2),prep=D.cur<D.upW||!D.started;
   todo(m);
   if(prep){prepMe(m,C);return}
+  var fr=document.querySelector('#me-stats .fol-r');if(fr)fr.remove();$('me-stats').insertAdjacentHTML('beforeend',folRow(m));
   $('me-stats').hidden=false;$('prep-stats').hidden=true;document.querySelectorAll('#me-box .me-title').forEach(function(x){x.textContent='이번 주 내 달성률'});$('ring-u').textContent='%';$('ring-l').textContent='릴스 '+c+'/2개';
   $('ring-p').setAttribute('stroke-dasharray',(C*c/2)+' '+C);$('ring-p').style.opacity=c?1:0;
   $('ring-n').textContent=c*50;$('ring-n').parentNode.style.fontSize=c===2?'29px':'';$('me-cnt').textContent=m.cur;$('me-cnt').nextElementSibling.textContent=m.cur>2?'개':'/2개';$('me-reg').hidden=!!m.reg;$('me-name').innerHTML=esc(m.nick)+(m.fire?' '+FLAME:'');$('me-streak').innerHTML=m.streak?'연속 <b class="me-hl">'+m.streak+'주</b> 달성 중':''+['릴스 1개 올리면 50%, 2개면 100%','릴스 1개만 더 올리면 100%','이번 주 릴스 2개, 100% 달성!','목표보다 더 올렸어요!'][Math.min(3,m.cur)];
@@ -457,7 +460,7 @@ document.addEventListener('input',function(e){if(e.target.id==='f-l4'){$('f-who'
 var FN=null;function findN(l,ok){if(!FN||FN.l!==l){var q=FN={l:l,r:null,w:null};post({a:'find',l4:l},function(r){q.r=r;if(!r.ok&&FN===q)FN=null;if(q.w)q.w(r)})}if(ok){if(FN&&FN.r)ok(FN.r);else FN.w=ok}}
 function insta(v){var k=/(?:https?:\/\/)?(?:www\.)?instagram\.com\/[^\s]+/i.exec(v);return k?k[0].replace(/^(https?:\/\/)?/i,'https://'):''}
 var LK=null;function look(l,ok){if(!LK||LK.l!==l||LK.t<Date.now()-6e4){var q=LK={l:l,t:Date.now(),r:null,w:[]};post({a:'look',link:l},function(r){q.r=r;if(!r.ok&&LK===q)LK=null;q.w.forEach(function(f){f(r)})})}if(ok){if(LK.r)ok(LK.r);else LK.w.push(ok)}}
-var TOMYL=0;document.addEventListener('click',function(e){if(e.target.closest('#due')){TOMYL=1}var hq=e.target.closest('[data-h]');if(hq){e.stopPropagation();e.preventDefault();openHelp(hq.getAttribute('data-h'));return}if(e.target.closest('#td-open')){e.stopPropagation();openTodo();return}var td=e.target.closest('[data-td]');if(td){doTodo(td.getAttribute('data-td'));return}if(e.target.closest('.ptrow')){e.stopPropagation();openLog();return}if(e.target.id==='ig-btn'||e.target.id==='me-reg'||e.target.id==='ig-ed'){e.stopPropagation();openSheet('ig');return}var g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash=g.getAttribute('data-go')}});
+var TOMYL=0;document.addEventListener('click',function(e){if(e.target.closest('#due')){TOMYL=1}var hq=e.target.closest('[data-h]');if(hq){e.stopPropagation();e.preventDefault();openHelp(hq.getAttribute('data-h'));return}if(e.target.closest('#td-open')){e.stopPropagation();openTodo();return}var td=e.target.closest('[data-td]');if(td){doTodo(td.getAttribute('data-td'));return}if(e.target.closest('.ptrow')){e.stopPropagation();openLog();return}if(e.target.id==='fol-ed'){e.stopPropagation();editFol();return}if(e.target.id==='ig-btn'||e.target.id==='me-reg'||e.target.id==='ig-ed'){e.stopPropagation();openSheet('ig');return}var g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash=g.getAttribute('data-go')}});
 function refresh(cb){if(SQ.length){MINE=null;if(cb)cb();return}var s=++RS;MINE=null;if(!$('view-mine').hidden)loadMine();call('data',function(d){if(d&&d.ok&&s===RS){set('rc-data',JSON.stringify(d));D=d;M=d.members;draw();if(cb)cb()}});REELS=null;if(!$('view-reels').hidden)loadReels()}
 
 var SQ=[],RS=0,SB=false,ST=0;try{SQ=(JSON.parse(get('rc-out')||'[]')||[]).map(function(o){return {o:o}})}catch(e){}
@@ -486,7 +489,7 @@ function openSheet(mode){
     if(mode==='views'){$('sheet-title').textContent='조회수 입력';f='<div class="sub">'+D.next.from+' ~ '+D.next.to+'에 올린 릴스의 조회수를 모두 더해서 적어주세요.</div>'+field('f-views','조회수 합계','type="number" inputmode="numeric" min="0" placeholder="예: 48200"')+field('f-fol','현재 팔로워 수','type="number" inputmode="numeric" min="0" placeholder="예: 3100"')}
   }
   $('sheet-fields').innerHTML=f;$('sheet').hidden=false;
-  if(MODE==='ig'){$('sheet-go').textContent='다음';if(me0.reg&&me0.ig)$('f-ig').value=me0.ig;if(me0.cat&&me0.reg)$('f-cat').value=me0.cat;if(me0.reg)$('f-fol').value=me0.startFol}
+  if(MODE==='ig'){$('sheet-go').textContent='다음';if(me0.reg&&me0.ig)$('f-ig').value=me0.ig;if(me0.cat&&me0.reg)$('f-cat').value=me0.cat;if(me0.reg)$('f-fol').value=me0.fol==null?me0.startFol:me0.fol}
   if(MODE==='cert')$('sheet-go').textContent='다음';
 }
 function party(){var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,b=document.createElement('div');b.className='party'+(calm?' calm':'');b.setAttribute('aria-hidden','true');b.innerHTML='<div class="sky"><canvas></canvas></div><img class="stamp" alt="" src="'+(window.STAMP||'stamp.webp')+'">';document.body.appendChild(b);
@@ -500,7 +503,7 @@ var HELP={
  team:['우리 기수 달성률',['룸메이트 전체의 이번 주 달성률을 평균 낸 숫자예요.','1개 올린 사람은 50%, 2개 이상은 100%, 안 올린 사람은 0%로 계산해요.','터진 릴스 조회수는 1만 회를 넘긴 릴스만 더한 숫자예요.']],
  plan:['이렇게 진행돼요',['1주차에는 계정 주제를 정해요.','2주차에는 프로필을 세팅해요.','3주차부터 매주 릴스를 2개씩 올려요.']],
  today:['오늘 릴스 올린 사람',['오늘 릴스 출석체크를 한 룸메이트예요.','자정이 지나면 새로 시작해요.','🔥는 이번 주에 릴스를 3개 이상 올린 룸메이트예요.']],
- top:['순위',['점수: 지금까지 모은 점수예요. 점수가 같으면 순위도 같고, 먼저 채운 사람이 위에 보여요.','주간 조회수: 2주 전에 올린 릴스의 조회수 순위예요. 조회수가 쌓일 시간을 주고 비교해서, 무슨 요일에 올려도 괜찮아요.','팔로워 증가: 프로필을 등록한 뒤 늘어난 팔로워 수예요. 2주에 한 번, 릴스를 올릴 때 업데이트돼요.']],
+ top:['순위',['점수: 지금까지 모은 점수예요. 점수가 같으면 순위도 같고, 먼저 채운 사람이 위에 보여요.','주간 조회수: 2주 전에 올린 릴스의 조회수 순위예요. 조회수가 쌓일 시간을 주고 비교해서, 무슨 요일에 올려도 괜찮아요.','팔로워 증가: 프로필을 등록한 뒤 늘어난 팔로워 수예요. 2주에 한 번, 릴스를 올릴 때 자동으로 업데이트돼요. 내 카드의 직접 고치기를 눌러 바꿀 수도 있어요.']],
  weeks:['주차별 달성률',['막대는 그 주에 올라온 릴스 개수예요.','%는 룸메이트 전체의 달성률이에요.']],
  reels:['룸메이트 릴스 모아보기',['조회수 1만 회를 넘긴 룸메이트 릴스만 모았어요.','조회수, 기간, 카테고리로 골라볼 수 있어요.','인스타에서 밖으로 보여주지 않는 릴스는 인스타에서 보기를 누르면 볼 수 있어요.']],
  myl:['내가 올린 릴스',['올린 지 5일이 지나면 조회수 적기 버튼이 자동으로 생겨요.','1만 회를 넘은 릴스만 적으면 돼요.','조회수는 나중에 고칠 수 있어요.','지웠다가 다시 올리면 처음 올린 날로 기록돼요.']],
@@ -553,7 +556,7 @@ $('sheet-form').addEventListener('submit',function(e){e.preventDefault();
   if(MODE==='fol'){var fv=pv(val('f-fol2'));if(fv===null){go.disabled=false;say('숫자로 적어주세요.',1);return}o={a:'fol',fol:fv}}
   if(MODE==='rv'){var rv=pv(val('f-rv'));go.disabled=false;if(rv===null){say('3.6만 또는 36000처럼 적어주세요.',1);return}if(rv<1e4){say('조회수가 1만을 넘었을 때만 적을 수 있어요.',1);return}go.disabled=true;o={a:'rv',k:RV.k,v:rv}}
   var me=curMe();
-  if(MODE==='ig2'&&me){go.disabled=false;$('sheet-2').hidden=true;var f1=!me.reg,p0=me.pts;if(f1){D.prep++;me.pts+=2;me.startFol=+o.fol;me.fol=+o.fol}me.reg=true;me.ig=o.ig.toLowerCase();me.cat=o.cat;local();MODE='done';
+  if(MODE==='ig2'&&me){go.disabled=false;$('sheet-2').hidden=true;var f1=!me.reg,p0=me.pts;if(f1){D.prep++;me.pts+=2;me.startFol=+o.fol}else if(me.ig!==o.ig.toLowerCase())me.startFol=+o.fol;me.fol=+o.fol;me.reg=true;me.ig=o.ig.toLowerCase();me.cat=o.cat;local();MODE='done';
     if(f1){$('sheet').hidden=true;hold(p0);fan([{t:'프로필 등록',from:p0,to:p0+2}])}else{$('sheet-title').textContent='내 정보';$('sheet-fields').innerHTML='';go.textContent='닫기';say('새 정보로 바꿨어요.')}
     save(o,function(r){if(r.ok)refresh();else oops(r.msg)});return}
   if(MODE==='cert2'&&me&&!o.old){go.disabled=false;$('sheet-2').hidden=true;var up=D.cur>=D.upW,n=me.cur+1,g=up&&n<=3?5:0;
@@ -603,7 +606,7 @@ function rows(tab,cat,n){
     :M.filter(function(m){return f(m)&&m.fol!=null&&m.startFol!=null}).map(function(m){return {m:m,g:m.fol-m.startFol}}).sort(function(a,b){return b.g-a.g}).map(function(x){return {m:x.m,v:(x.g>=0?'+':'')+fmt(x.g)+'명'}});
   return L.slice(0,n).map(function(x,i){return '<li><span class="rk num">'+(i+1)+'</span><span class="rn">'+label(x.m)+'</span><span class="rp num">'+x.v+'</span></li>'}).join('')||empty(tab==='views'?(D.vw?'이 주에는 1만 회를 넘은 릴스가 없어요':'첫 성적은 '+(D.vfirst||'')+'에 나와요'):'아직 늘어난 기록이 없어요');
 }
-function noteHtml(tab){return tab==='pts'?'':tab==='fol'?'<span class="must"><b>릴스를 안 올리면 팔로워 수 업뎃이 멈춰요.</b></span>':'2주 전에 올린 릴스의 조회수 순위예요<br>월요일마다 바뀌어요'}
+function noteHtml(tab){return tab==='pts'?'':tab==='fol'?'<span class="must"><b>릴스를 안 올리면 팔로워 수 자동 업뎃이 멈춰요.</b></span>':'2주 전에 올린 릴스의 조회수 순위예요<br>월요일마다 바뀌어요'}
 function press(el,tab){[].forEach.call(el.children,function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-tt')===tab))})}
 function drawTop(){
   press($('ttabs'),TT);$('top-title').innerHTML=TT==='views'?vwk()+'주간 조회수 성적':TTL[TT]+' TOP 3';
