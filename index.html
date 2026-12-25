@@ -298,13 +298,14 @@ var D=null,M=[],R=[],CODE=get('rc-code')||'',rankCat='전체',rankBar=false,ID=n
 try{ID=JSON.parse(get('rc-id')||'null')}catch(e){}
 var WHO=0,MINE=null;var PV=/preview=banner/.test(location.search)?'banner':/preview=gate/.test(location.search)?'gate':'';if(PV==='guest')ID=null;
 
-function call(a,ok,fail){var n=0;(function go(){fetch(API,{method:'POST',body:tx({a:a,code:CODE})}).then(function(r){return r.json()}).then(ok).catch(function(){if(++n<4)setTimeout(go,700*n+Math.random()*900);else if(fail)fail()})})()}
+function call(a,ok,fail,cd){var n=0;(function go(){fetch(API,{method:'POST',body:tx({a:a,code:cd||CODE})}).then(function(r){return r.json()}).then(function(d){if(d&&d.retry)throw 0;return d}).then(ok,function(){if(++n<7)setTimeout(go,700*n+Math.random()*900);else if(fail)fail()})})()}
+var PG=null;function pre(c){if(PG&&PG.c===c)return;var q=PG={c:c,d:null,w:null};call('data',function(d){q.d=d;if(q.w)q.w(d)},function(){if(PG===q)PG=null;if(q.w)q.w(null)},c)}
 function ask(msg){$('gate').hidden=false;$('app').hidden=true;$('gate-msg').textContent=msg;$('gate-in').hidden=false;$('gate-btn').hidden=false;$('gate-in').focus()}
 function show(d){D=d;M=d.members;$('gate').hidden=true;$('app').hidden=false;draw()}
-function load(){var s=++RS;call('data',function(d){if(D&&s!==RS)return;
+function load(){var s=++RS,no=function(){if(!D)ask('잠시 연결이 안 됐어요. 다시 시도해 주세요.')},got=function(d){if(d===null){no();return}if(D&&s!==RS)return;
     if(!d||!d.ok){set('rc-data','');D=null;ask(CODE?'앗, 입장코드가 아니에요.\n오카방 공지에 있는 코드 4자리를 넣어주세요.':'멤버 전용 페이지예요.\n입장코드를 입력해주세요. 🪄✨');return}
-    set('rc-code',CODE);set('rc-data',JSON.stringify(d));show(d)},
-  function(){if(!D)ask('잠시 연결이 안 됐어요. 다시 시도해 주세요.')})}
+    set('rc-code',CODE);if(D&&SQ.length)return;set('rc-data',JSON.stringify(d));show(d);nextSave()};
+  var q=PG;PG=null;if(q&&q.c===CODE){if(q.d)got(q.d);else q.w=got}else call('data',got,no)}
 
 function label(m){return esc(m.nick)+(m.fire?' '+FLAME:'')}
 function rkOf(m){for(var i=0;i<R.length;i++)if(R[i].pts===m.pts)return i+1}
@@ -360,7 +361,7 @@ function fire(cv,x,y,plan,end){end=end||1.35;var W=innerWidth,H=innerHeight,k=Ma
       if(p.tip&&u>.55){c.fillStyle='rgba(255,246,214,'+((1-u)*1.7*Math.random()).toFixed(2)+')';c.beginPath();c.arc(p.x,p.y,1.9,0,7);c.fill()}});
     requestAnimationFrame(step)})(t0)}
 function hold(n){var e=ptEl();if(e)e.firstChild.nodeValue=n}
-function hello(){var m=curMe();if(!m||m.hi)return;var f=m.pts;m.hi=true;m.pts+=3;local();var L=D.cur<D.upW?[{t:'내 페이지 열기',from:f+1,to:f+3}]:[{t:'첫 입장',from:f,to:f+1},{t:'내 페이지 열기',from:f+1,to:f+3}];hold(L[0].from);fan(L);save({a:'hello'},function(r){if(r&&r.who===false){ID=null;set('rc-id','null')}refresh()})}
+function hello(){var m=curMe();if(!m||m.hi)return;var f=m.pts;m.hi=true;m.pts+=3;local();hold(f+1);fan([{t:'내 페이지 열기',from:f+1,to:f+3}]);save({a:'hello'},function(r){if(r&&r.who===false){ID=null;set('rc-id','null')}refresh()})}
 function prepMe(m,C){
   var n=dday();$('me-stats').hidden=true;$('me-reg').hidden=true;$('prep-stats').hidden=false;$('me-goal').hidden=true;
   var c=Math.min(m.cur,2);$('me-box').querySelector('.me-title').textContent=c?'이번 주 내 릴스':'내 준비 현황';$('me-streak').textContent=c?(c===2?'일주일 목표 2개를 다 올렸어요!':'일주일 목표는 2개예요. 1개만 더!'):'1월 셋째 주('+md(D.upDay)+')부터 릴스를 올려요';
@@ -389,7 +390,7 @@ var F50=null;function fan50(got){location.hash='';window.scrollTo({top:0,behavio
 function drawMe(){
   if(!$('me-box'))return;
   var s=PV==='guest'?'':get('rc-me'),m=null;M.forEach(function(x){if(x.nick===s)m=x});
-  $('me-empty').hidden=!!m;$('pt0w').hidden=!(D.cur<D.upW||!D.started);if(!m&&!$('pt0w').hidden&&!get('rc-hi')){set('rc-hi','1');setTimeout(function(){hold(0);fan([{t:'첫 입장',from:0,to:1}])},500)}$('me-box').hidden=!m;if(!m)return;
+  $('me-empty').hidden=!!m;$('pt0w').hidden=false;if(!m&&!get('rc-hi')){set('rc-hi','1');setTimeout(function(){hold(0);fan([{t:'첫 입장',from:0,to:1}])},0)}$('me-box').hidden=!m;if(!m)return;
   var C=2*Math.PI*52,c=Math.min(m.cur,2),prep=D.cur<D.upW||!D.started;
   todo(m);
   if(prep){prepMe(m,C);return}
@@ -452,20 +453,25 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
-document.addEventListener('input',function(e){if(e.target.id==='f-l4'){$('f-who').innerHTML='';$('sheet-go').hidden=false;if(/^\d{4}$/.test(e.target.value)&&!$('sheet-go').disabled)$('sheet-go').click()}if(e.target.id==='f-link'){var l=insta(e.target.value);if(l)look(l)}if(e.target.id==='gate-in'&&/^\d{4}$/.test(e.target.value.trim())&&$('gate-msg').textContent!=='처리 중이에요')$('gate-btn').click()});
+document.addEventListener('input',function(e){if(e.target.id==='f-l4'){$('f-who').innerHTML='';$('sheet-go').hidden=false;if(/^\d{4}$/.test(e.target.value)){findN(e.target.value)}}if(e.target.id==='f-link'){var l=insta(e.target.value);if(l)look(l)}if(e.target.id==='gate-in'&&/^\d{4}$/.test(e.target.value.trim()))pre(e.target.value.trim())});
+var FN=null;function findN(l,ok){if(!FN||FN.l!==l){var q=FN={l:l,r:null,w:null};post({a:'find',l4:l},function(r){q.r=r;if(!r.ok&&FN===q)FN=null;if(q.w)q.w(r)})}if(ok){if(FN&&FN.r)ok(FN.r);else FN.w=ok}}
 function insta(v){var k=/(?:https?:\/\/)?(?:www\.)?instagram\.com\/[^\s]+/i.exec(v);return k?k[0].replace(/^(https?:\/\/)?/i,'https://'):''}
 var LK=null;function look(l,ok){if(!LK||LK.l!==l||LK.t<Date.now()-6e4){var q=LK={l:l,t:Date.now(),r:null,w:[]};post({a:'look',link:l},function(r){q.r=r;if(!r.ok&&LK===q)LK=null;q.w.forEach(function(f){f(r)})})}if(ok){if(LK.r)ok(LK.r);else LK.w.push(ok)}}
 var TOMYL=0;document.addEventListener('click',function(e){if(e.target.closest('#due')){TOMYL=1}var hq=e.target.closest('[data-h]');if(hq){e.stopPropagation();e.preventDefault();openHelp(hq.getAttribute('data-h'));return}if(e.target.closest('#td-open')){e.stopPropagation();openTodo();return}var td=e.target.closest('[data-td]');if(td){doTodo(td.getAttribute('data-td'));return}if(e.target.closest('.ptrow')){e.stopPropagation();openLog();return}if(e.target.id==='ig-btn'||e.target.id==='me-reg'||e.target.id==='ig-ed'){e.stopPropagation();openSheet('ig');return}var g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash=g.getAttribute('data-go')}});
 function refresh(cb){if(SQ.length){MINE=null;if(cb)cb();return}var s=++RS;MINE=null;if(!$('view-mine').hidden)loadMine();call('data',function(d){if(d&&d.ok&&s===RS){set('rc-data',JSON.stringify(d));D=d;M=d.members;draw();if(cb)cb()}});REELS=null;if(!$('view-reels').hidden)loadReels()}
 
-var SQ=[],RS=0;
+var SQ=[],RS=0,SB=false,ST=0;try{SQ=(JSON.parse(get('rc-out')||'[]')||[]).map(function(o){return {o:o}})}catch(e){}
+function keepQ(){set('rc-out',JSON.stringify(SQ.map(function(j){return j.o})))}
+function pack(o){var x={};for(var k in o)x[k]=o[k];x.code=CODE;x.ago=Date.now()-(o.at||Date.now());if(TEST)x.t=1;return JSON.stringify(x)}
+function send(o,cb){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},40000);fetch(API,{method:'POST',keepalive:true,signal:c?c.signal:undefined,body:pack(o)}).then(function(r){return r.json()}).then(function(r){clearTimeout(t);cb(r)},function(){clearTimeout(t);cb(null)})}
 function curMe(){var s=get('rc-me');return M.filter(function(x){return x.nick===s})[0]}
-function save(o,ok){RS++;SQ.push([o,ok]);if(SQ.length===1)nextSave()}
-function nextSave(){var j=SQ[0];post(j[0],function(r){SQ.shift();if(j[1])j[1](r);if(SQ.length)nextSave()})}
+function save(o,ok){RS++;o.at=Date.now();if(ID)o.id=ID.id;if(TEST)o.day=get('day');SQ.push({o:o,ok:ok});keepQ();nextSave()}
+function nextSave(){if(SB||!SQ.length||!CODE)return;SB=true;clearTimeout(ST);var j=SQ[0];send(j.o,function(r){SB=false;if(SQ[0]!==j)return;if(!r||r.retry||r.code===false){j.n=(j.n||0)+1;ST=setTimeout(nextSave,Math.min(30000,700*Math.pow(1.7,j.n))*(.7+Math.random()*.6));return}SQ.shift();keepQ();(j.ok||function(r){if(!r.ok&&r.dup!=='me'&&r.msg)oops(r.msg);else refresh()})(r);nextSave()})}
 function local(){MINE=null;RS++;set('rc-data',JSON.stringify(D));draw()}
-function oops(msg){MODE='done';$('sheet-title').textContent='앗, 저장이 안 됐어요';$('sheet-who').textContent='';$('sheet-fields').innerHTML='';$('sheet-2').hidden=true;$('sheet-go').hidden=false;$('sheet-go').disabled=false;$('sheet-go').textContent='닫기';say(msg||'다시 시도해 주세요.',1);$('sheet').hidden=false;refresh()}
-window.addEventListener('beforeunload',function(e){if(SQ.length){e.preventDefault();e.returnValue=''}});
-function post(o,ok){o.code=CODE;if(ID)o.id=ID.id;var n=0;(function go(){fetch(API,{method:'POST',keepalive:true,body:tx(o)}).then(function(r){return r.json()}).then(ok).catch(function(){if(++n<3)setTimeout(go,900*n);else ok({ok:false,msg:'연결이 안 됐어요. 다시 시도해 주세요.'})})})()}
+function oops(msg){MODE='done';$('sheet-title').textContent='확인해 주세요';$('sheet-who').textContent='';$('sheet-fields').innerHTML='';$('sheet-2').hidden=true;$('sheet-go').hidden=false;$('sheet-go').disabled=false;$('sheet-go').textContent='닫기';say(msg||'다시 시도해 주세요.',1);$('sheet').hidden=false;refresh()}
+['online','focus','pageshow'].forEach(function(e){window.addEventListener(e,function(){nextSave()})});document.addEventListener('visibilitychange',function(){if(!document.hidden)nextSave()});
+window.addEventListener('pagehide',function(){SQ.forEach(function(j,i){if((i||!SB)&&navigator.sendBeacon)navigator.sendBeacon(API,pack(j.o))})});
+function post(o,ok){o.code=CODE;if(ID)o.id=ID.id;var n=0,ok0=ok;ok=function(r){if(r&&r.retry&&++n<7){setTimeout(go,700*n);return}ok0(r)};go();function go(){fetch(API,{method:'POST',keepalive:true,body:tx(o)}).then(function(r){return r.json()}).then(ok,function(){if(++n<7)setTimeout(go,700*n);else ok0({ok:false,msg:'연결이 안 됐어요. 다시 시도해 주세요.'})})}}
 function say(t,bad){var e=$('sheet-msg');e.textContent=t;e.className='sheet-msg'+(bad?' bad':'')}
 function field(id,lb,attrs){return '<label>'+lb+'<input id="'+id+'" '+attrs+'></label>'}
 function openSheet(mode){
@@ -534,7 +540,7 @@ $('sheet-form').addEventListener('submit',function(e){e.preventDefault();
   var go=$('sheet-go'),val=function(id){var x=$(id);return x?x.value.trim():''};
   go.disabled=true;say('처리 중이에요');
   if(!ID){var l4=val('f-l4');if(!/^\d{4}$/.test(l4)){say('숫자 4개를 입력해 주세요.',1);go.disabled=false;return}
-    post({a:'find',l4:l4},function(r){go.disabled=false;if(!r.ok||!r.list.length){say(r.msg||'닉네임 뒤 숫자 말고,\n실제 휴대폰 번호 뒷자리 4개를 넣어주세요.',1);return}
+    findN(l4,function(r){go.disabled=false;if(!r.ok||!r.list.length){say(r.msg||'닉네임 뒤 숫자 말고,\n실제 휴대폰 번호 뒷자리 4개를 넣어주세요.',1);return}
       say('');go.hidden=true;$('f-who').innerHTML='<p class="who-q">'+(r.list.length>1?'뒷자리가 같은 룸메이트가 있어요. 내 닉네임을 골라주세요.':'이 닉네임이 맞나요?')+'</p>'+r.list.map(function(x){return '<button type="button" class="who-b" data-id="'+esc(x.id)+'" data-n="'+esc(x.nick)+'">'+esc(x.nick)+(r.list.length>1?'':'<span>네, 맞아요</span>')+'</button>'}).join('')});return}
   var o={a:MODE};
   if(MODE==='cert'){var lk=/(?:https?:\/\/)?(?:www\.)?instagram\.com\/[^\s]+/i.exec(val('f-link'));if(!lk){say(val('f-link')?'인스타그램 릴스 링크만 올릴 수 있어요.':'릴스 링크를 붙여넣어 주세요.',1);go.disabled=false;return}o.link=lk[0].replace(/^(https?:\/\/)?/i,'https://')}
@@ -556,6 +562,8 @@ $('sheet-form').addEventListener('submit',function(e){e.preventDefault();
     else if(n===2){$('sheet-title').textContent='이번 주 목표 달성! 🎉';say('릴스 2개를 모두 올렸어요.\n이번 주 100% 달성이에요!'+(up?'\n+5점 올라갔어요!':'\n릴스 점수는 1월 셋째 주('+md(D.upDay)+')부터 올라갑니다.'));party()}
     else{$('sheet-title').textContent='릴스 출석체크 완료';say('인증 완료! 이번 주 '+n+'개째예요.'+(up?'\n점수는 한 주에 15점까지 받을 수 있어요.':''))}
     save(o,function(r){if(!r.ok&&r.dup!=='me'){unparty();oops(r.msg);return}refresh();if(me.reg)post({a:'fsync'},function(f){if(f&&f.ask){NEEDF=1;if($('sheet').hidden)setTimeout(needF,1200)}else if(f&&f.ok)refresh()})});return}
+  if(MODE==='fol'){go.disabled=false;$('sheet-2').hidden=true;MODE='done';$('sheet-fields').innerHTML='';go.textContent='닫기';say('저장했어요!');if(me){me.fol=o.fol;local()}save(o);return}
+  if(MODE==='worry'){go.disabled=false;$('sheet-2').hidden=true;MODE='done';$('sheet-fields').innerHTML='';go.textContent='닫기';say('고민이 접수됐어요! 이번 주 고민은 다 보냈어요.');set('rc-worry',D.cur+':'+ID.id);drawWB();save(o);return}
   if(MODE==='rv'&&RV&&MINE){go.disabled=false;var x=RV,a1=dnum(MINE.today)-dnum(x.d),dl1=13-(((dnum(x.d)-dnum(MINE.start))%7+7)%7),on=x.d>=D.upDay&&a1<=dl1,was=x.v;x.v=o.v;if(me&&!was&&me.due)me.due--;RS++;set('rc-data',JSON.stringify(D));draw();drawCal();MODE='done';$('sheet-fields').innerHTML='';go.textContent='닫기';
     say((was?'고쳤어요!':'고마워요! 모아보기에 올라갔어요 🎉')+(on?'\n주간 성적은 '+md(new Date((dnum(x.d)+dl1+1)*864e5).toISOString().slice(0,10))+'(월)에 나와요.':''));
     save(o,function(r){REELS=null;if(r.ok)refresh();else oops(r.msg)});return}
@@ -627,7 +635,7 @@ function drawCal(){drawMyl();
 }
 if(PV==='gate')ask('멤버 전용 페이지예요.\n입장코드를 입력해주세요. 🪄✨');else if(CODE){try{var c0=JSON.parse(get('rc-data')||'null');if(c0&&c0.ok)show(c0)}catch(e){}load()}else post({a:'warm'},function(){}),ask('멤버 전용 페이지예요.\n입장코드를 입력해주세요. 🪄✨');
 route();
-if(TEST){$('tb').hidden=false;if(!get('day'))set('day','2027-01-04');$('tb-d').value=get('day');$('tb-d').addEventListener('change',function(){if(!this.value)return;set('day',this.value);set('rc-data','');location.hash='';location.reload()});$('tb-x').addEventListener('click',function(){var go=function(){['rc-id','rc-me','rc-hi','rc-code','rc-data','rc-worry','rc-nd','rc-ck-topic','rc-ck-pro'].forEach(function(k){try{localStorage.removeItem(PRE+k)}catch(e){}});location.hash='';location.reload()};$('tb-x').disabled=true;if(ID)post({a:'reset'},go);else go()})}
+if(TEST){$('tb').hidden=false;if(!get('day'))set('day','2027-01-04');$('tb-d').value=get('day');$('tb-d').addEventListener('change',function(){if(!this.value)return;set('day',this.value);set('rc-data','');location.hash='';location.reload()});$('tb-x').addEventListener('click',function(){var go=function(){SQ=[];['rc-out','rc-id','rc-me','rc-hi','rc-code','rc-data','rc-worry','rc-nd','rc-ck-topic','rc-ck-pro'].forEach(function(k){try{localStorage.removeItem(PRE+k)}catch(e){}});location.hash='';location.reload()};$('tb-x').disabled=true;if(ID)post({a:'reset'},go);else go()})}
 </script>
 </body>
 </html>
