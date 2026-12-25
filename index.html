@@ -456,7 +456,7 @@ document.addEventListener('input',function(e){if(e.target.id==='f-l4'){$('f-who'
 function insta(v){var k=/(?:https?:\/\/)?(?:www\.)?instagram\.com\/[^\s]+/i.exec(v);return k?k[0].replace(/^(https?:\/\/)?/i,'https://'):''}
 var LK=null;function look(l,ok){if(!LK||LK.l!==l||LK.t<Date.now()-6e4){var q=LK={l:l,t:Date.now(),r:null,w:[]};post({a:'look',link:l},function(r){q.r=r;if(!r.ok&&LK===q)LK=null;q.w.forEach(function(f){f(r)})})}if(ok){if(LK.r)ok(LK.r);else LK.w.push(ok)}}
 var TOMYL=0;document.addEventListener('click',function(e){if(e.target.closest('#due')){TOMYL=1}var hq=e.target.closest('[data-h]');if(hq){e.stopPropagation();e.preventDefault();openHelp(hq.getAttribute('data-h'));return}if(e.target.closest('#td-open')){e.stopPropagation();openTodo();return}var td=e.target.closest('[data-td]');if(td){doTodo(td.getAttribute('data-td'));return}if(e.target.closest('.ptrow')){e.stopPropagation();openLog();return}if(e.target.id==='ig-btn'||e.target.id==='me-reg'||e.target.id==='ig-ed'){e.stopPropagation();openSheet('ig');return}var g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash=g.getAttribute('data-go')}});
-function refresh(cb){var s=++RS;MINE=null;if(!$('view-mine').hidden)loadMine();call('data',function(d){if(d&&d.ok&&s===RS){set('rc-data',JSON.stringify(d));D=d;M=d.members;draw();if(cb)cb()}});REELS=null;if(!$('view-reels').hidden)loadReels()}
+function refresh(cb){if(SQ.length){MINE=null;if(cb)cb();return}var s=++RS;MINE=null;if(!$('view-mine').hidden)loadMine();call('data',function(d){if(d&&d.ok&&s===RS){set('rc-data',JSON.stringify(d));D=d;M=d.members;draw();if(cb)cb()}});REELS=null;if(!$('view-reels').hidden)loadReels()}
 
 var SQ=[],RS=0;
 function curMe(){var s=get('rc-me');return M.filter(function(x){return x.nick===s})[0]}
@@ -625,7 +625,7 @@ function drawCal(){drawMyl();
   }
   $('cal').innerHTML=out;
 }
-if(PV==='gate')ask('멤버 전용 페이지예요.\n입장코드를 입력해주세요. 🪄✨');else if(CODE){try{var c0=JSON.parse(get('rc-data')||'null');if(c0&&c0.ok)show(c0)}catch(e){}load()}else ask('멤버 전용 페이지예요.\n입장코드를 입력해주세요. 🪄✨');
+if(PV==='gate')ask('멤버 전용 페이지예요.\n입장코드를 입력해주세요. 🪄✨');else if(CODE){try{var c0=JSON.parse(get('rc-data')||'null');if(c0&&c0.ok)show(c0)}catch(e){}load()}else post({a:'warm'},function(){}),ask('멤버 전용 페이지예요.\n입장코드를 입력해주세요. 🪄✨');
 route();
 if(TEST){$('tb').hidden=false;if(!get('day'))set('day','2027-01-04');$('tb-d').value=get('day');$('tb-d').addEventListener('change',function(){if(!this.value)return;set('day',this.value);set('rc-data','');location.hash='';location.reload()});$('tb-x').addEventListener('click',function(){var go=function(){['rc-id','rc-me','rc-hi','rc-code','rc-data','rc-worry','rc-nd','rc-ck-topic','rc-ck-pro'].forEach(function(k){try{localStorage.removeItem(PRE+k)}catch(e){}});location.hash='';location.reload()};$('tb-x').disabled=true;if(ID)post({a:'reset'},go);else go()})}
 </script>
