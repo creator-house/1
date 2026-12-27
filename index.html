@@ -372,8 +372,8 @@ function prepMe(m,C){
 }
 var TD='';function todo(m){var pre=D.cur<D.upW||!D.started,L=[],sun=String(D.range).split(' ~ ')[1]||'일요일',due=m.due&&get('rc-nd')!==D.cur+'-'+m.due;
   $('due').hidden=!due;$('due').innerHTML='<span><b>조회수를 적을 수 있는 릴스 '+m.due+'개</b>1만 회 이상만 적어주세요</span><em>조회수 적기 ›</em>';
-  var ck=function(k,t,s){var d=!!get('rc-ck-'+k);if(D.cur<2||!d)L.push({t:t,s:s,k:k,done:d})},rg={t:'프로필 등록하기',s:'인스타 아이디와 카테고리를 적어요',p:2,done:m.reg,b:'등록',a:'ig'};
-  if(pre){ck('topic','계정 주제 정하기','다 정했으면 동그라미를 눌러요');ck('pro','프로페셔널 계정으로 전환하기','인스타에서 바꾼 뒤 동그라미를 눌러요');L.push(rg);if(D.cur>1)L.push({t:'첫 릴스 올리기',s:'먼저 올려보면 시작이 쉬워요',done:m.cur>0,b:'올리기',a:'cert'})}
+  var ck=function(k,t,s){var d=!!get('rc-ck-'+k);if(D.cur<2||(pre&&k==='pro')||!d)L.push({t:t,s:s,k:k,done:d})},rg={t:'프로필 등록하기',s:'인스타 아이디와 카테고리를 적어요',p:2,done:m.reg,b:'등록',a:'ig'};
+  if(pre){ck('topic','계정 주제 정하기','다 정했으면 동그라미를 눌러요');if(D.cur>1){ck('pro','프로페셔널 계정으로 전환하기','인스타에서 바꾼 뒤 동그라미를 눌러요');L.push(rg)}}
   else{if(!m.reg)L.push(rg);if(!D.ended)L.push({t:'이번 주 릴스 '+(D.goal||2)+'개 올리기',s:m.cur+'/'+(D.goal||2)+'개 · '+sun+'까지',done:m.cur>=(D.goal||2),b:'올리기',a:'cert'})}
   if(due)L.push({t:'조회수 입력하기',s:'릴스 '+m.due+'개 · '+m.dueBy+'까지<br><b>1만 회 이상만 적어주세요</b>',b:'입력',a:'due',x:1});
   var n=L.filter(function(x){return !x.done&&!x.lock}).length;
